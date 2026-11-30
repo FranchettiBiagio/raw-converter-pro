@@ -32,6 +32,30 @@ Conseguenza immediata: la menzione «certificato di SignPath Foundation» è
 stata **rimossa dal sito**, perché non più vera. Il workflow, la politica e
 tutto il resto restano: pronti per il giorno in cui la firma sarà possibile.
 
+### Secondo esito — 30 novembre 2026
+
+Risposta di Filippo Deng all'email di integrazione del 23 novembre (thread
+Juza, Sergio Pedone, valutazioni Store, TrackingID Microsoft). Testo, in
+sintesi: *«non riscontriamo ancora una reputazione pubblica e un
+riconoscimento indipendente sufficienti… continuate a rafforzare la presenza
+pubblica, in particolare attraverso articoli indipendenti, recensioni,
+discussioni nella comunità e una più ampia diffusione… sarete i benvenuti a
+ripresentare la candidatura tra qualche settimana o mese»*.
+
+Nessun elemento nuovo contestato: la risposta ripete la prima, con le stesse
+parole d'ordine. Le tre informazioni aggiuntive non hanno spostato la
+valutazione, quindi **non vanno ripetute** in una terza email.
+
+Conseguenze operative:
+
+- nessuna nuova candidatura prima di aver cambiato **almeno due** indicatori
+  della tabella qui sotto (in particolare: articoli indipendenti e
+  installazioni, che sono quelli nominati esplicitamente);
+- nessun sollecito e nessuna email di cortesia: la pratica è chiusa, e una
+  risposta di ringraziamento non aggiunge nulla;
+- la prossima candidatura va scritta **in inglese**, con un solo registro e
+  senza rimandi a numeri che non siano verificabili da terzi.
+
 ## Per ripresentare la candidatura
 
 Obiettivi misurabili, da raggiungere prima di un nuovo invio:
@@ -80,7 +104,10 @@ Azioni che portano lì, in ordine di efficacia:
 5. **Recensioni sullo Store**: invitare gli utenti soddisfatti, senza incentivi
    (vietati dalla policy Microsoft).
 
-Riapplicare non prima di 3-6 mesi, e solo con i numeri sopra raggiunti.
+Riapplicare non prima di 3-6 mesi (quindi **non prima di fine febbraio 2027**),
+e solo con i numeri sopra raggiunti. Un invio con gli stessi numeri del
+30 novembre otterrebbe la stessa risposta: la seconda email lo ha già
+dimostrato.
 
 ## Cosa non toccare in attesa
 
