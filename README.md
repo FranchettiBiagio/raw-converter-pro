@@ -3,10 +3,12 @@
 [![Version](https://img.shields.io/badge/version-2.58.2-blue.svg)](https://github.com/FranchettiBiagio/raw-converter-pro/releases)
 [![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11-lightgrey.svg)](https://www.microsoft.com/windows)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
-[![Code signing](https://img.shields.io/badge/code%20signing-SignPath%20Foundation-2f6f4e.svg)](CODE_SIGNING_POLICY.md)
+[![Code signing](https://img.shields.io/badge/code%20signing-not%20signed%20(SHA--256%20published)-grey.svg)](CODE_SIGNING_POLICY.md)
 [![Build](https://img.shields.io/badge/build-passing-brightgreen.svg)](https://github.com/FranchettiBiagio/raw-converter-pro/actions)
 [![Size](https://img.shields.io/badge/size-92%20MB-orange.svg)](https://github.com/FranchettiBiagio/raw-converter-pro/releases)
 [![Python](https://img.shields.io/badge/python-3.12+-blue.svg)](https://python.org)
+
+> **English:** [README.en.md](README.en.md) — the same project, described for an international reader.
 
 > **Guida completa:** [GUIDA_COMPLETA.md](GUIDA_COMPLETA.md) - ogni funzione spiegata in modo elementare, con le impostazioni consigliate per web, stampa, ritratto, paesaggio e foto notturne. Versione HTML: [docs/guida.html](docs/guida.html).
 
