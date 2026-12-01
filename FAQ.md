@@ -1,6 +1,6 @@
 # Domande Frequenti (FAQ)
 
-**Franchetti Raw Converter Pro v2.58.0**
+**Franchetti Raw Converter Pro v2.59.0**
 
 ---
 

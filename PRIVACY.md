@@ -1,8 +1,8 @@
 # Privacy Policy
 
 **Effective Date**: January 25, 2025  
-**Last Updated**: November 2, 2026  
-**Version**: 2.58.0
+**Last Updated**: December 1, 2026  
+**Version**: 2.59.0
 
 ---
 
@@ -88,9 +88,9 @@ The application does not target children under 13 (or 16 in EU). No age verifica
 
 ## Third-Party Services
 
-**None.** The application:
+**None by default.** The application:
 - Does not embed web views/browsers
-- Does not use cloud APIs
+- Does not contact any server on its own
 - Does not integrate with social media
 - Does not use advertising SDKs
 - Does not use analytics platforms (Google Analytics, Mixpanel, etc.)
@@ -117,9 +117,14 @@ These libraries run **locally** within the application process. They have no net
 | Source RAW files | Read-only | User-selected via dialog |
 | Output folder | Write | User-selected via dialog |
 | Application folder | Read-only | Executable and bundled resources |
-| Temp (%TEMP%) | None | Not used |
-| AppData/LocalAppData | None | Not used |
+| Temp (%TEMP%) | Write | Benchmark scratch folder, removed afterwards |
+| AppData (`%APPDATA%\FranchettiRawConverterPro`) | Write | Log file and one settings file (language only) |
 | Registry | None | Not used |
+
+The settings file is `impostazioni.json` and contains a single key, `lingua`
+(`it` or `en`). It exists so the program can reopen in the language you chose.
+Delete it and the program returns to the Windows language. It contains no file
+paths, no file names, no credentials and no history.
 
 ---
 
@@ -129,7 +134,8 @@ These libraries run **locally** within the application process. They have no net
 |------|-----------|
 | In-memory image data | Released immediately after each conversion |
 | Log messages (GUI) | Session only, cleared on close |
-| User settings (UI) | Session only, not persisted |
+| Log file (`franchetti_log.txt`) | Kept in the app data folder until you delete it |
+| Language preference | Kept until you change it or delete `impostazioni.json` |
 | Output JPEGs | Forever (your files, your control) |
 
 ---
@@ -208,4 +214,4 @@ You can verify our claims:
 
 ---
 
-*This policy reflects the actual behavior of Franchetti Raw Converter Pro v2.58.0. If you observe any discrepancy, please contact privacy@franchetti.dev immediately.*
+*This policy reflects the actual behavior of Franchetti Raw Converter Pro v2.59.0. If you observe any discrepancy, please contact privacy@franchetti.dev immediately.*

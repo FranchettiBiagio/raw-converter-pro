@@ -1,11 +1,11 @@
-# Franchetti Raw Converter Pro v2.58.2
+# Franchetti Raw Converter Pro v2.59.0
 
-[![Version](https://img.shields.io/badge/version-2.58.2-blue.svg)](https://github.com/FranchettiBiagio/raw-converter-pro/releases)
+[![Version](https://img.shields.io/badge/version-2.59.0-blue.svg)](https://github.com/FranchettiBiagio/raw-converter-pro/releases)
 [![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11-lightgrey.svg)](https://www.microsoft.com/windows)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Code signing](https://img.shields.io/badge/code%20signing-not%20signed%20(SHA--256%20published)-grey.svg)](CODE_SIGNING_POLICY.md)
 [![Build](https://img.shields.io/badge/build-passing-brightgreen.svg)](https://github.com/FranchettiBiagio/raw-converter-pro/actions)
-[![Size](https://img.shields.io/badge/size-92%20MB-orange.svg)](https://github.com/FranchettiBiagio/raw-converter-pro/releases)
+[![Size](https://img.shields.io/badge/size-96%20MB-orange.svg)](https://github.com/FranchettiBiagio/raw-converter-pro/releases)
 [![Python](https://img.shields.io/badge/python-3.12+-blue.svg)](https://python.org)
 
 > **English:** [README.en.md](README.en.md) — the same project, described for an international reader.
@@ -15,6 +15,17 @@
 > **Guida illustrata 2.58.0:** [HTML](docs/guida_illustrata/guida.html) - ogni schermata reale spiegata campo per campo, con procedure numerate. Versione stampabile: [PDF A4](docs/guida_illustrata/Guida_Illustrata_2.58.0.pdf).
 
 > **Enterprise RAW Suite** — Pipeline Y/Cb/Cr e denoise ISO, Tethering automatico multi-marca, Cloud Dispatch multi-canale, Watermark professionale, EXIF preservation. Portable, Open Source (MIT), Zero telemetria.
+
+---
+
+## 🚀 Novità v2.59.0 — interfaccia inglese, stesso motore
+
+- **Tutta l'interfaccia in inglese**: finestra principale, regolazioni avanzate, anteprima, Wi-Fi FTP, tethering, prestazioni, analisi batch, preset e messaggi d'errore. L'italiano resta completo e predefinito.
+- **La lingua segue Windows al primo avvio**: un PC con Windows in inglese apre il programma in inglese; un PC in italiano lo apre in italiano. La scelta si cambia in *Avanzate → Lingua / Language* e si applica al riavvio.
+- **Preferenza salvata in `%APPDATA%\FranchettiRawConverterPro\impostazioni.json`**: è l'unico dato scritto fuori dalla cartella del programma, e serve solo a ricordare la lingua.
+- **Installer bilingue**: il setup chiede la propria lingua e localizza anche le voci del menu Start e i messaggi di sistema.
+- **Nessuna regressione nel motore**: la verifica automatica confronta i pixel decodificati di due conversioni dello stesso RAW e li confronta con un hash di riferimento.
+- **`tools/smoke_test.py`**: un comando per controllare compilazione, apertura/chiusura della finestra e stabilità della conversione.
 
 ---
 
@@ -277,12 +288,12 @@ Telegram e Dropbox vengono eseguiti al completamento di ogni elaborazione; i can
 
 ## 🚀 Quick Start
 
-### Download v2.58.2
+### Download v2.59.0
 | Metodo | Link |
 |--------|------|
-| **GitHub Releases** | [Download v2.58.2](https://github.com/FranchettiBiagio/raw-converter-pro/releases/tag/v2.58.2) |
+| **GitHub Releases** | [Download v2.59.0](https://github.com/FranchettiBiagio/raw-converter-pro/releases/tag/v2.59.0) |
 | **Portable (consigliato)** | [FranchettiRawConverterPro.exe](https://github.com/FranchettiBiagio/raw-converter-pro/releases/latest/download/FranchettiRawConverterPro.exe) |
-| **Installer Windows** | [Setup v2.58.2](https://github.com/FranchettiBiagio/raw-converter-pro/releases/latest/download/Franchetti_Raw_Converter_Setup_v2.58.2.exe) |
+| **Installer Windows** | [Setup v2.59.0](https://github.com/FranchettiBiagio/raw-converter-pro/releases/latest/download/Franchetti_Raw_Converter_Setup_v2.59.0.exe) |
 | **FileCR** | [FileCR Page](https://filecr.com/windows/franchetti-raw-converter-pro/) |
 | **Itch.io** | [Itch.io Page](https://franchetti.itch.io/franchetti-raw-converter-pro) |
 | **SourceForge** | [SourceForge Project](https://sourceforge.net/projects/franchetti-raw-converter-pro/) |
@@ -316,7 +327,7 @@ FranchettiRawConverterPro.exe
 | **Display** | 1024×768 | 1920×1080+ |
 | **Rete** | Solo per Wi-Fi FTP e Cloud | LAN Wi-Fi/Ethernet per il tethering |
 
-*Singolo `.exe` ~92 MB (include OpenCV headless per la ricezione FTP). Nessun .NET Framework, VC++ Redistributables o diritti admin richiesti.*
+*Singolo `.exe` ~96 MB (include OpenCV headless per la ricezione FTP). Nessun .NET Framework, VC++ Redistributables o diritti admin richiesti.*
 
 ---
 
@@ -325,7 +336,7 @@ FranchettiRawConverterPro.exe
 ```
 ┌─────────────────────────────────────────────────────────────┐
 │              FranchettiRawConverterPro.exe                  │
-│  (PyInstaller --onefile --windowed, ~92 MB)                 │
+│  (PyInstaller --onefile --windowed, ~96 MB)                 │
 ├─────────────────────────────────────────────────────────────┤
 │  GUI Layer (CustomTkinter - Dark Mode)                      │
 │  ├── Tab Batch: preset, formati, anteprima, correzioni      │
@@ -431,15 +442,15 @@ pip install pyinstaller
 ### Build
 ```cmd
 python build_exe.py
-# Output: dist/FranchettiRawConverterPro.exe (~92 MB)
+# Output: dist/FranchettiRawConverterPro.exe (~96 MB)
 ```
 
 ### Pacchetto MSIX per il Microsoft Store
 ```cmd
 python tools\build_msix.py
-:: Output: Output\FranchettiRawConverterPro_2.58.2.0_x64.msix
+:: Output: Output\FranchettiRawConverterPro_2.59.0.0_x64.msix
 
-.\tools\sign_msix_dev.ps1 -Package "Output\FranchettiRawConverterPro_2.58.2.0_x64.msix" -Install
+.\tools\sign_msix_dev.ps1 -Package "Output\FranchettiRawConverterPro_2.59.0.0_x64.msix" -Install
 ```
 Richiede *Windows SDK Build Tools* (`makeappx.exe`, `signtool.exe`). Guida
 completa, identità Partner Center e test: `store_assets\MSIX_MIGRATION.md`.
@@ -447,8 +458,8 @@ completa, identità Partner Center e test: `store_assets\MSIX_MIGRATION.md`.
 ### Linux / macOS (sperimentale)
 
 Stesso programma, sorgente: servono Python e Tk. Sul sito ci sono due archivi
-leggeri: [sorgente per Linux](https://franchettibiagio.github.io/franchetti-raw-converter-site/downloads/Franchetti_Raw_Converter_Sorgente_2.58.2.zip)
-e [pacchetto macOS con avvio automatico](https://franchettibiagio.github.io/franchetti-raw-converter-site/downloads/Franchetti_Raw_Converter_macOS_2.58.2.zip).
+leggeri: [sorgente per Linux](https://franchettibiagio.github.io/franchetti-raw-converter-site/downloads/Franchetti_Raw_Converter_Sorgente_2.59.0.zip)
+e [pacchetto macOS con avvio automatico](https://franchettibiagio.github.io/franchetti-raw-converter-site/downloads/Franchetti_Raw_Converter_macOS_2.59.0.zip).
 
 ```bash
 git clone https://github.com/FranchettiBiagio/raw-converter-pro.git
@@ -560,7 +571,7 @@ in the Software without restriction...
 | Metrica | Valore |
 |---------|--------|
 | **Lines of Code** | ~7.400 (Python monolitico) |
-| **Dimensione Executable** | ~92 MB |
+| **Dimensione Executable** | ~96 MB |
 | **Avvio** | ~5–10 s (estrazione onefile) |
 | **Velocità Conversione** | ~2 MP/s per core; pool adattivo fino a tutti i core fisici |
 | **Memoria** | ~300 MB–1,5 GB per processo (RAW 24 MP) |
@@ -571,10 +582,10 @@ in the Software without restriction...
 
 **Made with ❤️ per fotografi professionisti da Franchetti**
 
-**v2.58.2 - 18 Novembre 2026**
+**v2.59.0 - 1 Dicembre 2026**
 
 [![GitHub](https://img.shields.io/badge/GitHub-FranchettiBiagio%2Fraw--converter--pro-181717?logo=github)](https://github.com/FranchettiBiagio/raw-converter-pro)
-[![Download](https://img.shields.io/badge/Download-v2.58.2-0066cc?logo=github)](https://github.com/FranchettiBiagio/raw-converter-pro/releases/tag/v2.58.2)
+[![Download](https://img.shields.io/badge/Download-v2.59.0-0066cc?logo=github)](https://github.com/FranchettiBiagio/raw-converter-pro/releases/tag/v2.59.0)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 </div>

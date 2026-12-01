@@ -16,6 +16,8 @@ __pycache__/
 test_tmp/
 *.log
 _new_batch.txt
+*.py.before-*
+main.py.before-i18n
 
 # Tool binaries (scaricabili a parte)
 upx.exe

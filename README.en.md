@@ -1,11 +1,11 @@
-# Franchetti Raw Converter Pro 2.58.2
+# Franchetti Raw Converter Pro 2.59.0
 
 A free, open-source (MIT) RAW and JPEG converter for Windows, written by a
 photographer. Everything runs on your machine: no account, no telemetry, no
 cloud, no subscription.
 
 **Website:** <https://franchettibiagio.github.io/franchetti-raw-converter-site/>
-**Download (Windows):** <https://www.franchettitv.it/downloads/Franchetti_Raw_Converter_Setup_v2.58.2.exe>
+**Download (Windows):** <https://www.franchettitv.it/downloads/Franchetti_Raw_Converter_Setup_v2.59.0.exe>
 **Download (Linux, experimental):** <https://www.franchettitv.it/downloads/Franchetti_Raw_Converter_2.58.2_Linux_x86_64.tar.gz>
 
 *Italiano: [README.md](README.md)*
@@ -36,6 +36,7 @@ It is a one-person project. There is no company behind it.
 | **Client gallery** | A self-contained page where the client ticks the shots they want |
 | **Tethering** | Hot-folder monitoring for Canon, Nikon, Fujifilm, Panasonic, OM System, Leica; Sony A7S direct |
 | **Watermark and copyright** | Proportional watermark, EXIF/IPTC copyright written into the output |
+| **English interface** | Complete English UI, chosen automatically from the Windows language and switchable in Advanced → Language |
 
 ### Supported RAW formats
 
@@ -51,7 +52,9 @@ Said up front, so nobody is surprised:
 - It is **not a layered editor**: no masks, brushes or compositing.
 - It does **not manage a library or catalogue**: it works on folders.
 - There is **no cloud sync** and no mobile app.
-- The interface is **Italian only**, for now.
+- The interface is available in **English and Italian**: the first start follows
+  the Windows language, and you can change it in *Advanced → Language*. The
+  choice is remembered at the next start.
 - The **macOS build has never been tested on real Apple hardware** and is
   therefore not advertised.
 - The Windows installer is **not code-signed** with a commercial certificate.
@@ -61,18 +64,22 @@ Said up front, so nobody is surprised:
 
 | | |
 | --- | --- |
-| Installer | 102.097.938 bytes |
-| SHA-256 | `1d781035e23c59292873baa42caa1bd85c43688691d61d89afe1585598f9fc4d` |
+| Installer | 102.123.706 bytes |
+| SHA-256 | `e662b65fb60dfe60a99652fff1243503366581ec4cfe0f3b6938d1f2e9432f60` |
 | Install | per-user, no administrator rights, no UAC prompt |
 | Uninstall | Windows Settings, no leftovers |
 
 Verify the file before running it:
 
 ```
-certutil -hashfile "Franchetti_Raw_Converter_Setup_v2.58.2.exe" SHA256
+certutil -hashfile "Franchetti_Raw_Converter_Setup_v2.59.0.exe" SHA256
 ```
 
 ### Linux (experimental)
+
+The compiled Linux package is still **2.58.2**; the 2.59.0 source in
+`Franchetti_Raw_Converter_Sorgente_2.59.0.zip` builds the same program with the
+English interface.
 
 ```
 tar xzf Franchetti_Raw_Converter_2.58.2_Linux_x86_64.tar.gz

@@ -39,8 +39,8 @@ VERSION_FILE = PROJECT_DIR / "version_info.txt"
 MANIFEST_FILE = PROJECT_DIR / "app.manifest"
 
 # Metadati versione (single source of truth)
-VERSION = "2.58.2"
-VERSION_TUPLE = (2, 58, 2, 0)
+VERSION = "2.59.0"
+VERSION_TUPLE = (2, 59, 0, 0)
 
 
 def run_cmd(cmd, cwd=None):

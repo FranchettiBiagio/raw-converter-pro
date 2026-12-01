@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """
 ================================================================================
-          FRANCHETTI RAW CONVERTER PRO v2.58.2 - MONOLITHIC CORE
+          FRANCHETTI RAW CONVERTER PRO v2.59.0 - MONOLITHIC CORE
 ================================================================================
 Licenza: MIT
 Descrizione: Suite Enterprise Open-Source per lo sviluppo RAW lineare a livello
@@ -99,7 +99,7 @@ except Exception:  # pragma: no cover
     DummyAuthorizer = FTPHandler = FTPServer = None
 
 
-APP_VERSION = "2.58.2"
+APP_VERSION = "2.59.0"
 APP_TITLE = f"Franchetti Raw Converter Pro v{APP_VERSION} - Enterprise Suite"
 
 
@@ -4768,7 +4768,9 @@ class FranchettiApp(ctk.CTk):
         self.lbl_path_stato = ctk.CTkLabel(status, text="", font=ctk.CTkFont(size=11), text_color="#9aa0a6")
         self.lbl_path_stato.grid(row=0, column=1, padx=15, pady=4, sticky="e")
 
-        self.scrivi_log("Sistema pronto. Seleziona i file RAW e configura le opzioni di conversione.")
+        self.scrivi_log(
+            t("Sistema pronto. Seleziona i file RAW e configura le opzioni di conversione.")
+        )
         self.after(120, self._processa_coda)
 
     def _processa_coda(self):
@@ -4886,7 +4888,7 @@ class FranchettiApp(ctk.CTk):
         self.frame_misure.grid(row=1, column=0, columnspan=4, padx=6, pady=(0, 2), sticky="w")
         self._bottoni_misure = []
         for indice, valore in enumerate(self._misure_pronte):
-            testo = "Originale" if valore == 0 else f"{valore}"
+            testo = t("Originale") if valore == 0 else f"{valore}"
             bottone = ctk.CTkButton(
                 self.frame_misure,
                 text=testo,
@@ -8665,7 +8667,15 @@ class FranchettiApp(ctk.CTk):
             testo += t(", Saltati: {saltati}", saltati=saltati)
         self.lbl_stato.configure(text=testo)
         self.lbl_progresso.configure(text=testo)
-        self.scrivi_log(f"Batch terminato: OK {ok}, errori {errori}, saltati {saltati}{durata}.")
+        self.scrivi_log(
+            t(
+                "Batch terminato: OK {ok}, errori {errori}, saltati {saltati}{durata}.",
+                ok=ok,
+                errori=errori,
+                saltati=saltati,
+                durata=durata,
+            )
+        )
         if self._perf_stato_label is not None:
             try:
                 self._perf_stato_label.configure(text=testo)

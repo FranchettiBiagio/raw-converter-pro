@@ -103,8 +103,8 @@ dalla build:
 | Metadato | Dove | Valore |
 | --- | --- | --- |
 | ProductName | `version_info.txt` (risorsa di versione dell'exe) | `Franchetti Raw Converter Pro` |
-| FileVersion / ProductVersion | `version_info.txt`, `build_exe.py` (`VERSION_TUPLE`) | `2.58.2.0` |
-| AppName / AppVersion | `setup.iss` | `Franchetti Raw Converter Pro` / `2.58.2` |
+| FileVersion / ProductVersion | `version_info.txt`, `build_exe.py` (`VERSION_TUPLE`) | `2.59.0.0` |
+| AppName / AppVersion | `setup.iss` | `Franchetti Raw Converter Pro` / `2.59.0` |
 
 Una build con versione diversa va allineata in tutti e tre i file: il workflow
 non firma nulla se l'exe manca o se il nome del file non è quello atteso.
@@ -257,8 +257,8 @@ name and version. In this project they are defined once and used by the build:
 | Metadata | Where | Value |
 | --- | --- | --- |
 | ProductName | `version_info.txt` (exe version resource) | `Franchetti Raw Converter Pro` |
-| FileVersion / ProductVersion | `version_info.txt`, `build_exe.py` (`VERSION_TUPLE`) | `2.58.2.0` |
-| AppName / AppVersion | `setup.iss` | `Franchetti Raw Converter Pro` / `2.58.2` |
+| FileVersion / ProductVersion | `version_info.txt`, `build_exe.py` (`VERSION_TUPLE`) | `2.59.0.0` |
+| AppName / AppVersion | `setup.iss` | `Franchetti Raw Converter Pro` / `2.59.0` |
 
 ## 5. Authentication
 

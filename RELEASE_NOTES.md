@@ -1,119 +1,105 @@
-# Release Notes v2.58.2
+# Release Notes v2.59.0
 
-**Franchetti Raw Converter Pro** - Release v2.58.2
-**Data**: 18 Novembre 2026
-**Build**: 2.58.2.0
-
----
-
-## Manutenzione: log reperibili e build Linux che non si moltiplica
-
-La 2.58.2 non cambia la resa delle immagini. Chiude due problemi concreti:
-il file di log finiva in una cartella che su Linux spesso non esiste, e la
-build Linux impacchettata poteva riaprire copie di sé stessa fino a esaurire
-RAM e swap. Su Windows la pipeline, i parametri e gli output restano quelli
-della 2.58.1.
+**Franchetti Raw Converter Pro** - Release v2.59.0
+**Data**: 1 Dicembre 2026
+**Build**: 2.59.0.0
 
 ---
 
-## Il log ora è in una cartella valida su ogni sistema
+## Interfaccia inglese, stesso motore di conversione
 
-Prima `franchetti_log.txt` veniva scritto in `~/Desktop`. Su Linux quella
-cartella si chiama `Scrivania`, in tedesco `Schreibtisch`, e con un desktop
-diverso non esiste affatto: il file semplicemente non compariva.
+La 2.59.0 non cambia il modo in cui le foto vengono sviluppate. Aggiunge una
+cosa che mancava e che rende il programma utilizzabile da chi non legge
+l'italiano: **tutta l'interfaccia è disponibile in inglese**, comprese le
+finestre avanzate, i messaggi di errore, il Wi-Fi FTP, il tethering, le
+prestazioni e l'analisi batch.
 
-Ora il log va nella cartella dati dell'app, creata se manca:
+L'italiano resta completo ed è la lingua predefinita su un Windows italiano.
+La verifica automatica confronta i **pixel** di due conversioni dello stesso
+RAW con un hash di riferimento: se il motore cambiasse anche di un solo
+pixel, il test fallirebbe.
+
+---
+
+## Come viene scelta la lingua
+
+Al primo avvio il programma guarda la lingua dell'interfaccia di Windows:
+
+| Windows | Programma |
+|---|---|
+| Italiano | Italiano |
+| Qualsiasi altra lingua | Inglese |
+
+La scelta si cambia in **Avanzate → Lingua / Language**. Il cambio si applica
+al riavvio, così l'interfaccia non si ricostruisce a metà lavoro.
+
+La preferenza è salvata in:
 
 | Sistema | Percorso |
 |---|---|
-| Windows | `%APPDATA%\FranchettiRawConverterPro\franchetti_log.txt` |
-| Linux | `~/.local/share/FranchettiRawConverterPro/franchetti_log.txt` |
-| macOS | `~/Library/Application Support/FranchettiRawConverterPro/franchetti_log.txt` |
+| Windows | `%APPDATA%\FranchettiRawConverterPro\impostazioni.json` |
+| Linux | `~/.local/share/FranchettiRawConverterPro/impostazioni.json` |
+| macOS | `~/Library/Application Support/FranchettiRawConverterPro/impostazioni.json` |
 
-Lo stesso vale per `sony_diagnosi.txt`, che prima finiva sul Desktop.
-
-Su Windows il file non è più sul Desktop: se lo cercavi lì, ora è in
-`%APPDATA%\FranchettiRawConverterPro`.
+È l'unico dato scritto fuori dalla cartella del programma. Non contiene
+percorsi, nomi di file, credenziali o cronologia: solo la lingua.
 
 ---
 
-## Riga di avvio nel log
+## Cosa è tradotto
 
-Ogni sessione inizia con una riga di contesto:
+- Finestra principale: sorgente, destinazione, dimensioni, formato, anteprima,
+  correzioni rapide, stato e barra di avanzamento.
+- Regolazioni avanzate: tutte le sezioni, le etichette degli slider, curva
+  tonale, split toning, LUT, nomi file, watermark, preset e configurazione.
+- Wi-Fi FTP, tethering multi-marca, Sony Wi-Fi diretto, credenziali cloud.
+- Prestazioni adattive, benchmark, analisi Smart Batch e messaggi di stato.
+- Dialoghi di errore e di conferma, voci dei menu a tendina e nomi dei preset
+  integrati. I valori salvati nei file restano quelli interni: un preset
+  creato in italiano si apre anche in inglese e viceversa.
 
-```text
-Avvio: Python 3.12.8, win32, PID 1234, PPID 987, impacchettato=True,
-metodo processi=spawn, argomenti=[]
-```
-
-Con versione di Python, PID, processo padre, metodo di avvio dei processi e
-argomenti si riconosce subito un avvio anomalo o una copia indesiderata.
-
----
-
-## Linux: perché l'applicazione si moltiplicava
-
-Da **Python 3.14** il metodo predefinito per creare processi su Linux è
-`forkserver` (prima era `fork`). `spawn` e `forkserver` non funzionano con un
-eseguibile PyInstaller `--onefile`: ogni worker riapre il programma intero, che
-si ri-estrae in `/tmp/_MEI…` e apre altri worker. Il risultato era un ciclo di
-copie: `/tmp` piena, `libpython` non più trovato, `resource_tracker` che
-rilancia, e alla fine il processo terminato dal sistema (`Ucciso`).
-
-Cosa cambia nella 2.58.2:
-
-- quando il programma è **impacchettato su Linux o macOS**, il batch usa i
-  **thread** invece dei processi separati: il ciclo non può più partire;
-- la build Linux passa a **`--onedir`**: i file restano accanto all'eseguibile
-  e non vengono estratti in `/tmp` a ogni avvio;
-- `build_exe.py` avvisa se la Python usata è **3.14 o superiore** e consiglia
-  3.11 o 3.12;
-- l'override manuale resta disponibile: `FRC_THREADS=1` forza i thread,
-  `FRC_ONEFILE=1` riporta la build a `--onefile`.
-
-La build Linux/macOS resta **sperimentale**: non è stata provata su tutte le
-distribuzioni. L'avvio dalla sorgente (`python3 main.py`) non è interessato dal
-problema.
+Le stringhe tecniche — formati, sigle, nomi di servizi — restano identiche
+nelle due lingue.
 
 ---
 
-## Anteprima PRIMA/DOPO più robusta
+## Installer bilingue
 
-Con alcuni RAW la decodifica a metà risoluzione può essere rifiutata da LibRaw
-e, in quel caso, l'anteprima restava vuota pur con l'elaborazione funzionante.
-Ora la decodifica ha tre livelli: mezza risoluzione, decodifica piena,
-miniatura incorporata nel file. È la stessa scala di ripieghi che l'analisi dei
-file usava già.
+Il setup chiede la propria lingua (italiano o inglese) e localizza anche le
+voci del menu Start, i commenti dei collegamenti e il messaggio che compare su
+Windows troppo vecchi. L'installer include anche `README.en.md`.
 
-Gli errori di anteprima non sono più silenziosi: vengono scritti nel log con il
-dettaglio dell'eccezione e con una riga nel tab **Log**, così una segnalazione
-arriva già con la causa. Se l'anteprima resta vuota per un motivo diverso, il
-log ora lo dice invece di lasciarlo indovinare.
+L'installer **non è firmato** con un certificato commerciale: accanto a ogni
+download viene pubblicato l'hash SHA-256.
 
 ---
 
-## Diagnosi guidata su Linux
+## Verifica senza regressioni
 
-Nuovo script `tools/diagnosi_linux.sh`: avvia l'applicazione, campiona ogni tre
-secondi memoria libera, numero di copie del processo e processi più pesanti,
-poi chiude tutto e scrive un report in `~/diagnosi-frc.txt`.
+Nuovo `tools/smoke_test.py`. In un solo comando controlla che:
+
+1. `main.py` compili;
+2. la finestra si apra e si chiuda;
+3. due conversioni dello stesso RAW producano gli stessi pixel.
 
 ```bash
-bash tools/diagnosi_linux.sh
+python tools/smoke_test.py --raw sample.ARW \
+  --expected-pixel-sha256 c4d66c39a9a8d588e16e8930f034db95a24d4a1032d407854833512128e64584
 ```
 
-Serve a distinguere due casi che dal solo log si confondono: un ciclo di copie
-dell'applicazione, oppure una crescita di memoria dentro un singolo processo.
+L'hash riguarda i **pixel decodificati**, non i byte del JPEG: il file contiene
+il nome dell'output in IPTC e un timestamp ICC, quindi due conversioni
+corrette non sono byte-identiche.
 
 ---
 
-## Cosa non cambia su Windows
+## Cosa non cambia
 
 - Pipeline Y/Cb/Cr, profili di prestazione, preset, LUT, XMP, Smart Batch,
-  tethering, Cloud Dispatch e galleria cliente restano identici alla 2.58.1.
+  tethering, Cloud Dispatch e galleria cliente restano identici alla 2.58.2.
 - Nessuna nuova dipendenza Python.
 - Gli originali restano in sola lettura e non vengono mai modificati.
-- I preset e le configurazioni salvate restano validi.
+- Preset e configurazioni salvate restano validi, in entrambe le lingue.
 
 ---
 
@@ -126,10 +112,10 @@ dell'applicazione, oppure una crescita di memoria dentro un singolo processo.
 
 ---
 
-## Download v2.58.2
+## Download v2.59.0
 
 - **Portable**: `FranchettiRawConverterPro.exe`
-- **Installer**: `Franchetti_Raw_Converter_Setup_v2.58.2.exe`
+- **Installer**: `Franchetti_Raw_Converter_Setup_v2.59.0.exe`
 - **Pack preset**: `presets_pack.zip`
 
 Gli hash SHA-256 sono pubblicati nella pagina della release.

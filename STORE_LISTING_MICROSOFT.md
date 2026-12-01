@@ -1,9 +1,9 @@
-# Microsoft Store — Testo del listing v2.58.2
+# Microsoft Store — Testo del listing v2.59.0
 
 Testo pronto per il **Partner Center** (solo aggiornamento della scheda, nessun
 nuovo pacchetto). Campi pensati per la pubblicazione **EXE/MSI**: nel Partner
 Center la scheda descrive l'app, mentre il file caricato resta l'installer
-Inno Setup `Franchetti_Raw_Converter_Setup_v2.58.2.exe`.
+Inno Setup `Franchetti_Raw_Converter_Setup_v2.59.0.exe`.
 
 > Nota: i limiti di carattere indicati sono quelli tipici del Partner Center.
 > I testi sono volutamente più corti, così non vengono troncati.
@@ -69,10 +69,10 @@ MIT: gratuito per uso personale e commerciale. Attribuzione apprezzata: "Franche
 
 ---
 
-## Novità della versione 2.58.2 (max 1.500 caratteri)
+## Novità della versione 2.59.0 (max 1.500 caratteri)
 
 ```text
-Versione di manutenzione. Il file franchetti_log.txt e il file sony_diagnosi.txt ora vengono scritti nella cartella dati dell'app (su Windows %APPDATA%\FranchettiRawConverterPro) invece che sul Desktop: il percorso è valido su qualsiasi sistema e il file è sempre reperibile. Nel log c'è una nuova riga di avvio con versione di Python, PID, PPID, metodo dei processi e argomenti, utile quando un avvio non va a buon fine. La build sperimentale per Linux ora usa --onedir e, quando il programma è impacchettato, esegue il batch con thread invece di processi separati: si evita il ciclo di copie dell'applicazione che su alcune distribuzioni esauriva RAM e swap. Su Windows pipeline, parametri e resa delle immagini non cambiano.
+La 2.59.0 aggiunge l'interfaccia inglese completa: finestra principale, regolazioni avanzate, anteprima, Wi-Fi FTP, tethering, prestazioni, analisi batch, preset e messaggi di errore. Al primo avvio la lingua segue Windows (italiano o inglese) e si cambia in Avanzate - Lingua / Language; la scelta viene ricordata al riavvio in %APPDATA%\FranchettiRawConverterPro\impostazioni.json. L'italiano resta completo. L'installer è bilingue e localizza anche le voci del menu Start. La resa delle immagini non cambia: la verifica automatica confronta i pixel di due conversioni dello stesso RAW con un hash di riferimento. Nessuna nuova dipendenza, preset e configurazioni esistenti restano validi.
 ```
 
 ---
@@ -96,7 +96,7 @@ Watermark proporzionale con logo PNG trasparente
 Copyright EXIF/IPTC e preservazione dei metadati originali
 Galleria cliente HTML con selezione e download elenco
 Batch ricorsivo con nomi personalizzati e anti-collisione
-Interfaccia scura professionale in italiano
+Interfaccia scura professionale in italiano e inglese, con scelta lingua al riavvio
 Gli originali non vengono mai modificati
 Nessuna telemetria e nessuna raccolta dati
 Portable, open source, licenza MIT
@@ -148,7 +148,7 @@ conversione RAW
 | Supporto | https://github.com/FranchettiBiagio/raw-converter-pro/issues |
 | Note sulla versione | https://github.com/FranchettiBiagio/raw-converter-pro/releases |
 | Lingua del listing | Italiano (principale); inglese facoltativo |
-| Tipo di pacchetto | EXE/MSI — installer Inno Setup v2.58.2 |
+| Tipo di pacchetto | EXE/MSI — installer Inno Setup v2.59.0 |
 
 ---
 
@@ -179,7 +179,7 @@ Istruzioni campo per campo e ordine degli screenshot:
 - [ ] **Firma Authenticode non necessaria** per questo prodotto: l'installer
       v1.0.0 distribuito dallo Store è `NotSigned`. Vedi
       `store_assets/PUBLISH_EXE_FREE.md`
-- [ ] **Package URL** versionato aggiornato all'installer v2.58.2
+- [ ] **Package URL** versionato aggiornato all'installer v2.59.0
 - [ ] **Installer parameters** `/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP-`
 - [ ] Codice di ritorno successo `0`, annullamento `2`
 - [ ] Nessuna modifica al pacchetto: solo testo della scheda

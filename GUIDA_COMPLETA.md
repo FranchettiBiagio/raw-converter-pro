@@ -1,6 +1,6 @@
 # Guida completa a Franchetti Raw Converter Pro
 
-**Versione 2.58.2 - Windows 10/11 - Italiano**
+**Versione 2.59.0 - Windows 10/11 - Italiano e inglese**
 
 Questa guida spiega, in modo semplice, **tutte le funzioni** del programma e indica le impostazioni consigliate per ottenere foto pulite, naturali e nitide. Non serve essere esperti: basta seguire i passaggi.
 
@@ -229,6 +229,14 @@ Restano fuori profili camera, curve puntuali, texture e film simulation. La mapp
 #### LUT 3D `.cube`
 
 In **AVANZATE → CURVA TONALE E SPLIT TONING** puoi scegliere una LUT 3D `.cube`, regolarne l'intensità e rimuoverla. La LUT viene applicata con interpolazione trilineare, a blocchi, per non consumare memoria sulle foto grandi. Il percorso della LUT **non** viene salvato nei preset: un preset resta un file di dati, non un riferimento a un file del computer.
+
+#### Lingua dell'interfaccia
+
+In fondo a **AVANZATE**, sotto i preset, c'è **Lingua / Language** con due scelte: **Italiano** ed **English**. Il cambio si applica al **riavvio** del programma: è una scelta voluta, così l'interfaccia non si ricostruisce mentre stai lavorando.
+
+Al primo avvio la lingua segue Windows: un Windows italiano apre il programma in italiano, qualsiasi altra lingua lo apre in inglese. La scelta viene salvata in `%APPDATA%\FranchettiRawConverterPro\impostazioni.json` e non contiene percorsi, nomi di foto o credenziali: solo la lingua.
+
+> I valori interni restano gli stessi: un preset salvato in italiano si applica anche con l'interfaccia inglese, e viceversa.
 
 ### 3.7 Barra delle azioni
 
@@ -910,6 +918,6 @@ Qualità 95–100 e subsampling 4:4:4 producono file grandi. Per il web usa qual
 
 ---
 
-**Franchetti Raw Converter Pro v2.58.2** - Guida completa.  
-**2 Novembre 2026**
+**Franchetti Raw Converter Pro v2.59.0** - Guida completa.  
+**1 Dicembre 2026**
 Per assistenza, salva il **Log** e descrivi il passaggio che ha causato il problema.

@@ -7,7 +7,7 @@ in msix\\AppxManifest.xml.template.
 Uso:
     python tools\\build_msix.py
     python tools\\build_msix.py --publisher "CN=FranchettiAcademy" --identity "FranchettiAcademy.FranchettiRawConverterPro"
-    python tools\\build_msix.py --version 2.58.2.0
+    python tools\\build_msix.py --version 2.59.0.0
 
 Per la pubblicazione i valori di --publisher e --identity devono essere quelli
 mostrati in Partner Center (Product identity) del prodotto MSIX.
@@ -27,7 +27,7 @@ TEMPLATE = os.path.join(ROOT, "msix", "AppxManifest.xml.template")
 ICON = os.path.join(ROOT, "icon_512.png")
 DEFAULT_EXE = os.path.join(ROOT, "dist", "FranchettiRawConverterPro.exe")
 DEFAULT_LAYOUT = os.path.join(ROOT, "build", "msix", "layout")
-DEFAULT_OUT = os.path.join(ROOT, "Output", "FranchettiRawConverterPro_2.58.2.0_x64.msix")
+DEFAULT_OUT = os.path.join(ROOT, "Output", "FranchettiRawConverterPro_2.59.0.0_x64.msix")
 
 APP_FILE = "FranchettiRawConverterPro.exe"
 
@@ -106,7 +106,7 @@ def main():
     parser.add_argument("--out", default=DEFAULT_OUT)
     parser.add_argument("--publisher", default="CN=FranchettiAcademy")
     parser.add_argument("--identity", default="FranchettiAcademy.FranchettiRawConverterPro")
-    parser.add_argument("--version", default="2.58.2.0")
+    parser.add_argument("--version", default="2.59.0.0")
     parser.add_argument("--display-name", default="Franchetti Raw Converter Pro")
     parser.add_argument("--publisher-display", default="Franchetti Academy")
     parser.add_argument("--description", default="Da RAW a JPEG con preset, batch e tethering.")
@@ -119,7 +119,7 @@ def main():
     if not all(part.isdigit() for part in version.split(".")) or len(version.split(".")) != 4:
         raise SystemExit(f"Versione non valida: {version} (atteso N.N.N.0)")
     if version.split(".")[3] != "0":
-        raise SystemExit("La revision MSIX per lo Store deve essere 0 (es. 2.58.2.0).")
+        raise SystemExit("La revision MSIX per lo Store deve essere 0 (es. 2.59.0.0).")
 
     if args.identity == "FranchettiAcademy.FranchettiRawConverterPro" or args.publisher == "CN=FranchettiAcademy":
         print("ATTENZIONE: identita' provvisoria, valida solo per i test locali.")

@@ -64,6 +64,11 @@ CATALOGO_EN: dict[str, str] = {
     "Ti è utile? Lascia una recensione nello Store - grazie!":
         "Useful? Please leave a Store review - thank you!",
     "Pronto": "Ready",
+    "Originale": "Original",
+    "Sistema pronto. Seleziona i file RAW e configura le opzioni di conversione.":
+        "Ready. Select the RAW files and set the conversion options.",
+    "Batch terminato: OK {ok}, errori {errori}, saltati {saltati}{durata}.":
+        "Batch finished: OK {ok}, errors {errori}, skipped {saltati}{durata}.",
     # Sorgente / destinazione
     "SORGENTE": "SOURCE",
     "File / Cartella:": "File / Folder:",

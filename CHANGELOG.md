@@ -7,6 +7,36 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [2.59.0] - 2026-12-01
+
+### Added
+- **Interfaccia inglese completa.** Tutta l'interfaccia — finestra principale,
+  regolazioni avanzate, anteprima, Wi-Fi FTP, tethering, prestazioni, analisi
+  batch, preset e messaggi d'errore — è disponibile in inglese.
+- **Lingua scelta dalla preferenza, non dal caso.** Al primo avvio il programma
+  segue la lingua di Windows (italiano o inglese); la scelta si cambia in
+  *Avanzate → Lingua / Language* e si applica al riavvio. La preferenza è
+  salvata in `%APPDATA%\FranchettiRawConverterPro\impostazioni.json`.
+- **Installer bilingue.** Il setup chiede la propria lingua (italiano o
+  inglese) e localizza anche le voci del menu Start e i messaggi di sistema.
+- `tools/smoke_test.py`: verifica in un comando che `main.py` compili, che la
+  finestra si apra e si chiuda e che due conversioni dello stesso RAW
+  producano gli stessi pixel.
+
+### Changed
+- Le chiavi di traduzione sono le stringhe italiane: se una traduzione manca,
+  il programma mostra l'italiano e scrive un avviso nel log, invece di
+  interrompersi o mostrare una chiave tecnica.
+- L'installer include anche `README.en.md`.
+
+### Fixed
+- Nessuna regressione nel motore di conversione: la verifica automatica
+  confronta i **pixel** decodificati (non i byte JPEG, che cambiano per nome
+  file in IPTC e timestamp ICC). Hash di riferimento sul RAW di prova:
+  `c4d66c39a9a8d588e16e8930f034db95a24d4a1032d407854833512128e64584`.
+
+---
+
 ## [2.58.2] - 2026-11-18
 
 ### Fixed

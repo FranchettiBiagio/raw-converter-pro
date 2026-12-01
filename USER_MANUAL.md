@@ -1,6 +1,6 @@
 # User Manual
 
-**Franchetti Raw Converter Pro v2.58.0**  
+**Franchetti Raw Converter Pro v2.59.0**  
 > **Guida in italiano, semplice e completa:** [GUIDA_COMPLETA.md](GUIDA_COMPLETA.md) - tutte le funzioni e le impostazioni consigliate. Versione HTML: [GUIDA_COMPLETA.html](GUIDA_COMPLETA.html).
 
 *Complete guide for photographers — Enterprise Edition*
@@ -52,7 +52,7 @@
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
-│  Franchetti Raw Converter Pro v2.58.0                    [×] [−] [□] │
+│  Franchetti Raw Converter Pro v2.59.0                    [×] [−] [□] │
 ├─────────────────────────────────────────────────────────────────┤
 │  Franchetti Raw Converter Pro                                   │
 │  Converti RAW → JPG ridotto + watermark copyright               │
