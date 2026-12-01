@@ -41,6 +41,15 @@ from concurrent.futures import (
 )
 from tkinter import filedialog, messagebox, simpledialog
 
+from i18n import (
+    inizializza_lingua,
+    lingua_attuale,
+    salva_lingua,
+    set_lingua,
+    t,
+    valore_interno,
+)
+
 try:
     import numpy as np
     import rawpy
@@ -4564,7 +4573,12 @@ class FranchettiApp(ctk.CTk):
     def __init__(self):
         super().__init__()
 
-        self.title(APP_TITLE)
+        self.title(
+            t(
+                "Franchetti Raw Converter Pro v{versione} - Enterprise Suite",
+                versione=APP_VERSION,
+            )
+        )
         ctk.set_appearance_mode("Dark")
         ctk.set_default_color_theme("blue")
 
@@ -4703,12 +4717,12 @@ class FranchettiApp(ctk.CTk):
         header.grid_columnconfigure(2, weight=1)
         ctk.CTkLabel(
             header,
-            text="FRANCHETTI RAW CONVERTER PRO",
+            text=t("FRANCHETTI RAW CONVERTER PRO"),
             font=ctk.CTkFont(size=18, weight="bold"),
         ).grid(row=0, column=0, padx=(20, 6), pady=10, sticky="w")
         self.link_recensione = ctk.CTkLabel(
             header,
-            text="Ti è utile? Lascia una recensione nello Store - grazie!",
+            text=t("Ti è utile? Lascia una recensione nello Store - grazie!"),
             font=ctk.CTkFont(size=10, underline=True),
             text_color="#9aa0a6",
             cursor="hand2",
@@ -4717,20 +4731,29 @@ class FranchettiApp(ctk.CTk):
         self.link_recensione.bind("<Button-1>", lambda _evento: self._apri_recensione_store())
         ctk.CTkLabel(
             header,
-            text=f"v{APP_VERSION}  |  LibRaw  |  Multi-core  |  Wi-Fi FTP e tethering",
+            text=t(
+                "v{versione}  |  LibRaw  |  Multi-core  |  Wi-Fi FTP e tethering",
+                versione=APP_VERSION,
+            ),
             font=ctk.CTkFont(size=10),
             text_color="#8ab4f8",
         ).grid(row=0, column=2, padx=10, pady=10, sticky="w")
 
         self.tabview = ctk.CTkTabview(self)
         self.tabview.grid(row=1, column=0, padx=12, pady=(6, 4), sticky="nsew")
-        for nome in ("Batch", "Wi-Fi FTP", "Tethering & Cloud", "Log"):
-            self.tabview.add(nome)
+        nomi_tab = {
+            "batch": "Batch",
+            "ftp": "Wi-Fi FTP",
+            "tethering": "Tethering & Cloud",
+            "log": "Log",
+        }
+        for nome in nomi_tab.values():
+            self.tabview.add(t(nome))
 
-        self._costruisci_tab_batch(self.tabview.tab("Batch"))
-        self._costruisci_tab_ftp(self.tabview.tab("Wi-Fi FTP"))
-        self._costruisci_tab_tethering(self.tabview.tab("Tethering & Cloud"))
-        self._costruisci_tab_log(self.tabview.tab("Log"))
+        self._costruisci_tab_batch(self.tabview.tab(t(nomi_tab["batch"])))
+        self._costruisci_tab_ftp(self.tabview.tab(t(nomi_tab["ftp"])))
+        self._costruisci_tab_tethering(self.tabview.tab(t(nomi_tab["tethering"])))
+        self._costruisci_tab_log(self.tabview.tab(t(nomi_tab["log"])))
         # La finestra avanzata viene costruita subito (ma resta nascosta):
         # cosi' tutti i campi esistono anche se l'utente salva una configurazione
         # senza aver mai aperto gli slider.
@@ -4740,7 +4763,7 @@ class FranchettiApp(ctk.CTk):
         status = ctk.CTkFrame(self, corner_radius=0, height=30)
         status.grid(row=2, column=0, sticky="ew")
         status.grid_columnconfigure(1, weight=1)
-        self.lbl_stato = ctk.CTkLabel(status, text="Pronto", font=ctk.CTkFont(size=11))
+        self.lbl_stato = ctk.CTkLabel(status, text=t("Pronto"), font=ctk.CTkFont(size=11))
         self.lbl_stato.grid(row=0, column=0, padx=15, pady=4, sticky="w")
         self.lbl_path_stato = ctk.CTkLabel(status, text="", font=ctk.CTkFont(size=11), text_color="#9aa0a6")
         self.lbl_path_stato.grid(row=0, column=1, padx=15, pady=4, sticky="e")
@@ -4805,12 +4828,12 @@ class FranchettiApp(ctk.CTk):
         sx.grid_columnconfigure(1, weight=1)
 
         r = 0
-        ctk.CTkLabel(sx, text="SORGENTE", font=ctk.CTkFont(size=12, weight="bold")).grid(
+        ctk.CTkLabel(sx, text=t("SORGENTE"), font=ctk.CTkFont(size=12, weight="bold")).grid(
             row=r, column=0, columnspan=3, padx=6, pady=(3, 1), sticky="w"
         ); r += 1
 
-        ctk.CTkLabel(sx, text="File / Cartella:").grid(row=r, column=0, padx=6, pady=3, sticky="w")
-        self.entry_sorgente = ctk.CTkEntry(sx, placeholder_text="Cartella oppure file RAW multipli...")
+        ctk.CTkLabel(sx, text=t("File / Cartella:")).grid(row=r, column=0, padx=6, pady=3, sticky="w")
+        self.entry_sorgente = ctk.CTkEntry(sx, placeholder_text=t("Cartella oppure file RAW multipli..."))
         self.entry_sorgente.grid(row=r, column=1, columnspan=2, padx=6, pady=3, sticky="ew")
         self.entry_sorgente.bind("<Return>", lambda e: self._aggiorna_file_anteprima())
         self.entry_sorgente.bind("<FocusOut>", lambda e: self._aggiorna_file_anteprima())
@@ -4818,27 +4841,27 @@ class FranchettiApp(ctk.CTk):
 
         btn_row = ctk.CTkFrame(sx, fg_color="transparent")
         btn_row.grid(row=r, column=0, columnspan=3, padx=6, pady=2, sticky="ew")
-        ctk.CTkButton(btn_row, text="Seleziona cartella", width=140,
+        ctk.CTkButton(btn_row, text=t("Seleziona cartella"), width=140,
                       command=self.seleziona_cartella_sorgente).pack(side="left", padx=(0, 6))
-        ctk.CTkButton(btn_row, text="Seleziona file RAW", width=140,
+        ctk.CTkButton(btn_row, text=t("Seleziona file RAW"), width=140,
                       command=self.seleziona_file_sorgente).pack(side="left", padx=(0, 6))
-        self.chk_ricorsivo = ctk.CTkCheckBox(btn_row, text="Sottocartelle")
+        self.chk_ricorsivo = ctk.CTkCheckBox(btn_row, text=t("Sottocartelle"))
         self.chk_ricorsivo.select()
         self.chk_ricorsivo.pack(side="left", padx=4)
         r += 1
 
-        ctk.CTkLabel(sx, text="DESTINAZIONE", font=ctk.CTkFont(size=12, weight="bold")).grid(
+        ctk.CTkLabel(sx, text=t("DESTINAZIONE"), font=ctk.CTkFont(size=12, weight="bold")).grid(
             row=r, column=0, columnspan=3, padx=6, pady=(3, 1), sticky="w"
         ); r += 1
 
-        ctk.CTkLabel(sx, text="Cartella output:").grid(row=r, column=0, padx=6, pady=3, sticky="w")
-        self.entry_destinazione = ctk.CTkEntry(sx, placeholder_text="Cartella di destinazione...")
+        ctk.CTkLabel(sx, text=t("Cartella output:")).grid(row=r, column=0, padx=6, pady=3, sticky="w")
+        self.entry_destinazione = ctk.CTkEntry(sx, placeholder_text=t("Cartella di destinazione..."))
         self.entry_destinazione.grid(row=r, column=1, padx=6, pady=3, sticky="ew")
-        ctk.CTkButton(sx, text="Sfoglia", width=90,
+        ctk.CTkButton(sx, text=t("Sfoglia"), width=90,
                       command=self.seleziona_cartella_destinazione).grid(row=r, column=2, padx=6, pady=3)
         r += 1
 
-        ctk.CTkLabel(sx, text="DIMENSIONI E FORMATO", font=ctk.CTkFont(size=12, weight="bold")).grid(
+        ctk.CTkLabel(sx, text=t("DIMENSIONI E FORMATO"), font=ctk.CTkFont(size=12, weight="bold")).grid(
             row=r, column=0, columnspan=3, padx=6, pady=(3, 1), sticky="w"
         ); r += 1
 
@@ -4847,12 +4870,12 @@ class FranchettiApp(ctk.CTk):
         dim.grid_columnconfigure(1, weight=1)
         dim.grid_columnconfigure(3, weight=1)
 
-        ctk.CTkLabel(dim, text="Lato max (px)").grid(row=0, column=0, padx=6, pady=4, sticky="w")
+        ctk.CTkLabel(dim, text=t("Lato max (px)")).grid(row=0, column=0, padx=6, pady=4, sticky="w")
         self.entry_max_dim = ctk.CTkEntry(dim, width=90)
         self.entry_max_dim.insert(0, "3000")
         self.entry_max_dim.grid(row=0, column=1, padx=6, pady=2, sticky="w")
         self.entry_max_dim.bind("<KeyRelease>", self._aggiorna_evidenzia_da_campo)
-        ctk.CTkLabel(dim, text="misura pronta o valore (0 = originale)",
+        ctk.CTkLabel(dim, text=t("misura pronta o valore (0 = originale)"),
                      font=ctk.CTkFont(size=10), text_color="#9aa0a6").grid(
             row=0, column=2, columnspan=2, padx=6, sticky="w"
         )
@@ -4879,12 +4902,12 @@ class FranchettiApp(ctk.CTk):
             self._bottoni_misure.append((valore, bottone))
         self._evidenzia_max_dim(3000)
 
-        ctk.CTkLabel(dim, text="Qualità").grid(row=2, column=0, padx=6, pady=4, sticky="w")
+        ctk.CTkLabel(dim, text=t("Qualità")).grid(row=2, column=0, padx=6, pady=4, sticky="w")
         self.entry_qualita = ctk.CTkEntry(dim, width=80)
         self.entry_qualita.insert(0, "90")
         self.entry_qualita.grid(row=2, column=1, padx=6, pady=2, sticky="w")
 
-        ctk.CTkLabel(dim, text="Formato").grid(row=2, column=2, padx=6, pady=4, sticky="e")
+        ctk.CTkLabel(dim, text=t("Formato")).grid(row=2, column=2, padx=6, pady=4, sticky="e")
         self.combo_formato = ctk.CTkComboBox(
             dim, values=list(FORMATI_OUTPUT.keys()), width=110,
             command=lambda v: self.parametri.__setitem__("formato", v),
@@ -4892,7 +4915,7 @@ class FranchettiApp(ctk.CTk):
         self.combo_formato.set("JPEG")
         self.combo_formato.grid(row=2, column=3, padx=6, pady=2, sticky="w")
 
-        ctk.CTkLabel(dim, text="Spazio colore").grid(row=3, column=0, padx=6, pady=4, sticky="w")
+        ctk.CTkLabel(dim, text=t("Spazio colore")).grid(row=3, column=0, padx=6, pady=4, sticky="w")
         self.combo_spazio = ctk.CTkComboBox(
             dim, values=["sRGB"], width=140,
             command=lambda v: self.parametri.__setitem__("profilo_colore", v),
@@ -4902,18 +4925,18 @@ class FranchettiApp(ctk.CTk):
         self.combo_spazio.configure(state="disabled")
         self.combo_spazio.grid(row=3, column=1, padx=6, pady=2, sticky="w")
 
-        self.chk_wb_camera = ctk.CTkCheckBox(dim, text="WB fotocamera")
+        self.chk_wb_camera = ctk.CTkCheckBox(dim, text=t("WB fotocamera"))
         self.chk_wb_camera.select()
         self.chk_wb_camera.grid(row=3, column=2, columnspan=2, padx=6, pady=2, sticky="w")
 
-        self.chk_exif = ctk.CTkCheckBox(dim, text="Preserva EXIF")
+        self.chk_exif = ctk.CTkCheckBox(dim, text=t("Preserva EXIF"))
         self.chk_exif.select()
         self.chk_exif.grid(row=4, column=0, columnspan=2, padx=6, pady=2, sticky="w")
 
         # Miglioramento automatico dell'esposizione (BETA)
         self.sw_auto_luminosita = ctk.CTkSwitch(
             dim,
-            text="PIÙ LUMINOSA (BETA)",
+            text=t("PIÙ LUMINOSA (BETA)"),
             font=ctk.CTkFont(size=12, weight="bold"),
             command=lambda: self._toggle_auto_luminosita(self.sw_auto_luminosita.get()),
         )
@@ -4922,7 +4945,7 @@ class FranchettiApp(ctk.CTk):
         # Denoise ISO: subito sotto PIU' LUMINOSA, nello stesso blocco.
         self.btn_rimuovi_grana = ctk.CTkButton(
             dim,
-            text="RIMUOVI GRANA (AUTO ISO)",
+            text=t("RIMUOVI GRANA (AUTO ISO)"),
             height=30,
             width=210,
             fg_color="#6a4c93",
@@ -4937,9 +4960,10 @@ class FranchettiApp(ctk.CTk):
         # Elaborazione su tutti i core del processore
         self.chk_multicore = ctk.CTkCheckBox(
             dim,
-            text=(
-                f"USA TUTTI I CORE ({nuclei_fisici()} fisici / "
-                f"{nuclei_logici()} logici)"
+            text=t(
+                "USA TUTTI I CORE ({fisici} fisici / {logici} logici)",
+                fisici=nuclei_fisici(),
+                logici=nuclei_logici(),
             ),
             font=ctk.CTkFont(size=12, weight="bold"),
         )
@@ -4949,7 +4973,7 @@ class FranchettiApp(ctk.CTk):
         # Pannello prestazioni: profilo, processi e benchmark reale.
         self.btn_prestazioni = ctk.CTkButton(
             dim,
-            text="PRESTAZIONI: Bilanciato - automatico",
+            text=t("PRESTAZIONI: Bilanciato - automatico"),
             height=30,
             fg_color="#3a3f45",
             hover_color="#4a5158",
@@ -4975,12 +4999,12 @@ class FranchettiApp(ctk.CTk):
 
         ctk.CTkLabel(
             card_prev,
-            text="ANTEPRIMA PRIMA / DOPO",
+            text=t("ANTEPRIMA PRIMA / DOPO"),
             font=ctk.CTkFont(size=12, weight="bold"),
         ).grid(row=0, column=0, columnspan=2, padx=10, pady=(8, 1), sticky="w")
         self.lbl_anteprima_info = ctk.CTkLabel(
             card_prev,
-            text="Seleziona una sorgente per vedere l'anteprima.",
+            text=t("Seleziona una sorgente per vedere l'anteprima."),
             font=ctk.CTkFont(size=10),
             text_color="#9aa0a6",
             anchor="w",
@@ -4993,7 +5017,7 @@ class FranchettiApp(ctk.CTk):
 
         self.lbl_anteprima_prima = ctk.CTkLabel(
             card_prev,
-            text="PRIMA",
+            text=t("PRIMA"),
             width=larghezza_ant,
             height=altezza_ant,
             fg_color="#1b1f24",
@@ -5004,7 +5028,7 @@ class FranchettiApp(ctk.CTk):
         self.lbl_anteprima_prima.grid(row=2, column=0, padx=(10, 4), pady=2, sticky="ew")
         self.lbl_anteprima_dopo = ctk.CTkLabel(
             card_prev,
-            text="DOPO",
+            text=t("DOPO"),
             width=180,
             height=112,
             fg_color="#1b1f24",
@@ -5014,15 +5038,15 @@ class FranchettiApp(ctk.CTk):
         )
         self.lbl_anteprima_dopo.grid(row=2, column=1, padx=(4, 10), pady=2, sticky="ew")
         ctk.CTkLabel(
-            card_prev, text="PRIMA", font=ctk.CTkFont(size=9), text_color="#9aa0a6"
+            card_prev, text=t("PRIMA"), font=ctk.CTkFont(size=9), text_color="#9aa0a6"
         ).grid(row=3, column=0, pady=(0, 2))
         ctk.CTkLabel(
-            card_prev, text="DOPO", font=ctk.CTkFont(size=9), text_color="#9aa0a6"
+            card_prev, text=t("DOPO"), font=ctk.CTkFont(size=9), text_color="#9aa0a6"
         ).grid(row=3, column=1, pady=(0, 2))
 
         ctk.CTkButton(
             card_prev,
-            text="APRI ANTEPRIMA GRANDE",
+            text=t("APRI ANTEPRIMA GRANDE"),
             height=28,
             fg_color="#3a3f45",
             hover_color="#4a5158",
@@ -5035,7 +5059,7 @@ class FranchettiApp(ctk.CTk):
 
         ctk.CTkButton(
             dx,
-            text="AVANZATE  ▸  slider completi, nomi, watermark, preset",
+            text=t("AVANZATE  ▸  slider completi, nomi, watermark, preset"),
             height=36,
             fg_color="#2f6f9f",
             hover_color="#3b83b8",
@@ -5049,27 +5073,27 @@ class FranchettiApp(ctk.CTk):
         azioni.grid_columnconfigure(2, weight=1)
 
         self.btn_avvia = ctk.CTkButton(
-            azioni, text="AVVIA CONVERSIONE BATCH", height=42, width=240,
+            azioni, text=t("AVVIA CONVERSIONE BATCH"), height=42, width=240,
             fg_color="#1f7a3d", hover_color="#258c47",
             font=ctk.CTkFont(size=14, weight="bold"), command=self.avvia_batch,
         )
         self.btn_avvia.grid(row=0, column=0, padx=(4, 8), pady=6)
 
         self.btn_annulla = ctk.CTkButton(
-            azioni, text="ANNULLA", height=42, width=130, fg_color="#a32a2a", hover_color="#bf3333",
+            azioni, text=t("ANNULLA"), height=42, width=130, fg_color="#a32a2a", hover_color="#bf3333",
             state="disabled", command=self.annulla_batch,
         )
         self.btn_annulla.grid(row=0, column=1, padx=4, pady=6)
 
         self.btn_analizza = ctk.CTkButton(
-            azioni, text="ANALIZZA FILE", height=42, width=170,
+            azioni, text=t("ANALIZZA FILE"), height=42, width=170,
             fg_color="#2f6f9f", hover_color="#3b83b8",
             font=ctk.CTkFont(size=13, weight="bold"), command=self.avvia_analisi,
         )
         self.btn_analizza.grid(row=0, column=2, padx=4, pady=6)
 
         self.chk_usa_analisi = ctk.CTkCheckBox(
-            azioni, text="Usa correzioni per file",
+            azioni, text=t("Usa correzioni per file"),
             font=ctk.CTkFont(size=11),
         )
         self.chk_usa_analisi.grid(row=0, column=3, padx=(4, 8), pady=6, sticky="w")
@@ -5078,10 +5102,10 @@ class FranchettiApp(ctk.CTk):
         self.progress.grid(row=1, column=0, columnspan=4, padx=4, pady=(2, 4), sticky="ew")
         self.progress.set(0)
 
-        self.lbl_progresso = ctk.CTkLabel(azioni, text="In attesa", font=ctk.CTkFont(size=12))
+        self.lbl_progresso = ctk.CTkLabel(azioni, text=t("In attesa"), font=ctk.CTkFont(size=12))
         self.lbl_progresso.grid(row=2, column=0, columnspan=3, padx=4, pady=(0, 4), sticky="w")
 
-        ctk.CTkButton(azioni, text="Apri cartella output", width=170, command=self.apri_cartella_output).grid(
+        ctk.CTkButton(azioni, text=t("Apri cartella output"), width=170, command=self.apri_cartella_output).grid(
             row=2, column=3, padx=4, pady=(0, 4), sticky="e"
         )
 
@@ -5094,12 +5118,12 @@ class FranchettiApp(ctk.CTk):
 
         ctk.CTkLabel(
             card_rapide,
-            text="CORREZIONI RAPIDE",
+            text=t("CORREZIONI RAPIDE"),
             font=ctk.CTkFont(size=12, weight="bold"),
         ).grid(row=0, column=0, padx=10, pady=(8, 2), sticky="w")
         ctk.CTkLabel(
             card_rapide,
-            text="Cumulative e reversibili: l'anteprima si aggiorna subito.",
+            text=t("Cumulative e reversibili: l'anteprima si aggiorna subito."),
             font=ctk.CTkFont(size=10),
             text_color="#9aa0a6",
         ).grid(row=1, column=0, padx=10, pady=(0, 6), sticky="w")
@@ -5121,7 +5145,7 @@ class FranchettiApp(ctk.CTk):
         for indice, (testo, chiave, colore, hover) in enumerate(pulsanti_rapidi):
             bottone = ctk.CTkButton(
                 griglia_rapide,
-                text=testo,
+                text=t(testo),
                 height=32,
                 font=ctk.CTkFont(size=11, weight="bold"),
                 fg_color=colore,
@@ -5139,7 +5163,7 @@ class FranchettiApp(ctk.CTk):
 
         self.sw_proteggi_luci = ctk.CTkSwitch(
             card_rapide,
-            text="Proteggi luci attivo",
+            text=t("Proteggi luci attivo"),
             font=ctk.CTkFont(size=11),
             command=lambda: self._toggle_proteggi_luci(self.sw_proteggi_luci.get()),
         )
@@ -5151,7 +5175,7 @@ class FranchettiApp(ctk.CTk):
         """Costruisce (nascosta) la finestra con slider e opzioni di output."""
         finestra = ctk.CTkToplevel(self)
         self._finestra_avanzate = finestra
-        finestra.title("Regolazioni avanzate - Franchetti Raw Converter Pro")
+        finestra.title(t("Regolazioni avanzate - Franchetti Raw Converter Pro"))
         finestra.geometry("900x760")
         finestra.minsize(760, 560)
         finestra.transient(self)
@@ -5165,21 +5189,21 @@ class FranchettiApp(ctk.CTk):
         testata.grid_columnconfigure(0, weight=1)
         ctk.CTkLabel(
             testata,
-            text="REGOLAZIONI AVANZATE",
+            text=t("REGOLAZIONI AVANZATE"),
             font=ctk.CTkFont(size=15, weight="bold"),
         ).grid(row=0, column=0, sticky="w")
         ctk.CTkLabel(
             testata,
-            text="Sviluppo, nomi file, watermark e preset. Le modifiche si vedono nell'anteprima.",
+            text=t("Sviluppo, nomi file, watermark e preset. Le modifiche si vedono nell'anteprima."),
             font=ctk.CTkFont(size=10),
             text_color="#9aa0a6",
         ).grid(row=1, column=0, sticky="w")
         ctk.CTkButton(
-            testata, text="Chiudi", width=100, command=self._chiudi_avanzate
+            testata, text=t("Chiudi"), width=100, command=self._chiudi_avanzate
         ).grid(row=0, column=1, rowspan=2, padx=(8, 0), sticky="e")
 
         scroll = ctk.CTkScrollableFrame(
-            finestra, label_text="Sviluppo, nomi, watermark e preset"
+            finestra, label_text=t("Sviluppo, nomi, watermark e preset")
         )
         scroll.grid(row=1, column=0, sticky="nsew", padx=10, pady=(0, 10))
         scroll.grid_columnconfigure(0, weight=1)
@@ -5193,12 +5217,12 @@ class FranchettiApp(ctk.CTk):
         larghezza_av, altezza_av = self._dim_av_anteprima
         ctk.CTkLabel(
             card_prev,
-            text="ANTEPRIMA PRIMA / DOPO",
+            text=t("ANTEPRIMA PRIMA / DOPO"),
             font=ctk.CTkFont(size=12, weight="bold"),
         ).grid(row=0, column=0, columnspan=2, padx=10, pady=(8, 1), sticky="w")
         self.lbl_av_info = ctk.CTkLabel(
             card_prev,
-            text="Seleziona una sorgente per vedere l'anteprima.",
+            text=t("Seleziona una sorgente per vedere l'anteprima."),
             font=ctk.CTkFont(size=10),
             text_color="#9aa0a6",
             anchor="w",
@@ -5208,7 +5232,7 @@ class FranchettiApp(ctk.CTk):
         )
         self.lbl_av_prima = ctk.CTkLabel(
             card_prev,
-            text="PRIMA",
+            text=t("PRIMA"),
             width=larghezza_av,
             height=altezza_av,
             fg_color="#1b1f24",
@@ -5219,7 +5243,7 @@ class FranchettiApp(ctk.CTk):
         self.lbl_av_prima.grid(row=2, column=0, padx=(10, 4), pady=(2, 8), sticky="ew")
         self.lbl_av_dopo = ctk.CTkLabel(
             card_prev,
-            text="DOPO",
+            text=t("DOPO"),
             width=larghezza_av,
             height=altezza_av,
             fg_color="#1b1f24",
@@ -5267,7 +5291,7 @@ class FranchettiApp(ctk.CTk):
             card = ctk.CTkFrame(scroll)
             card.pack(fill="x", padx=6, pady=6)
             card.grid_columnconfigure(1, weight=1)
-            ctk.CTkLabel(card, text=titolo, font=ctk.CTkFont(size=12, weight="bold")).grid(
+            ctk.CTkLabel(card, text=t(titolo), font=ctk.CTkFont(size=12, weight="bold")).grid(
                 row=0, column=0, columnspan=3, padx=10, pady=(8, 4), sticky="w"
             )
             for idx, (chiave, etichetta, minimo, massimo, default, fmt) in enumerate(sliders, start=1):
@@ -5277,15 +5301,19 @@ class FranchettiApp(ctk.CTk):
         card2 = ctk.CTkFrame(scroll)
         card2.pack(fill="x", padx=6, pady=6)
         card2.grid_columnconfigure(1, weight=1)
-        ctk.CTkLabel(card2, text="CURVA TONALE E SPLIT TONING", font=ctk.CTkFont(size=12, weight="bold")).grid(
+        ctk.CTkLabel(card2, text=t("CURVA TONALE E SPLIT TONING"), font=ctk.CTkFont(size=12, weight="bold")).grid(
             row=0, column=0, columnspan=3, padx=10, pady=(8, 4), sticky="w"
         )
-        ctk.CTkLabel(card2, text="Curva tonale:").grid(row=1, column=0, padx=10, pady=4, sticky="w")
+        ctk.CTkLabel(card2, text=t("Curva tonale:")).grid(row=1, column=0, padx=10, pady=4, sticky="w")
         self.combo_curva = ctk.CTkComboBox(
-            card2, values=["Lineare", "Media", "Forte", "Contrasto Alto", "Schiarisci", "Scurisci"],
-            width=170, command=self._on_curva_tonale,
+            card2,
+            values=[t(valore) for valore in PRESET_CURVE],
+            width=170,
+            command=self._on_curva_tonale,
         )
-        self.combo_curva.set(self.parametri.get("curva_tonale", "Lineare"))
+        self.combo_curva.set(
+            t(self.parametri.get("curva_tonale", "Lineare"))
+        )
         self.combo_curva.grid(row=1, column=1, padx=10, pady=4, sticky="w")
 
         self._crea_slider(card2, 2, "intensita_ombre", "Split toning ombre (intensità)", 0.0, 100.0, 0.0, "{:.0f}")
@@ -5293,18 +5321,18 @@ class FranchettiApp(ctk.CTk):
         self._crea_slider(card2, 4, "intensita_luci", "Split toning luci (intensità)", 0.0, 100.0, 0.0, "{:.0f}")
         self.entry_colore_luci = self._crea_entry_colore(card2, 5, "Colore luci", "#e0b070", "colore_luci")
 
-        ctk.CTkLabel(card2, text="LUT 3D (.cube):").grid(
+        ctk.CTkLabel(card2, text=t("LUT 3D (.cube):")).grid(
             row=6, column=0, padx=10, pady=4, sticky="w"
         )
         self.lbl_lut = ctk.CTkLabel(
-            card2, text="Nessuna LUT", anchor="w", text_color="#9aa0a6"
+            card2, text=t("Nessuna LUT"), anchor="w", text_color="#9aa0a6"
         )
         self.lbl_lut.grid(row=6, column=1, padx=10, pady=4, sticky="ew")
         lut_bar = ctk.CTkFrame(card2, fg_color="transparent")
         lut_bar.grid(row=6, column=2, padx=10, pady=4, sticky="e")
-        ctk.CTkButton(lut_bar, text="Scegli", width=70,
+        ctk.CTkButton(lut_bar, text=t("Scegli"), width=70,
                       command=self.seleziona_lut).pack(side="left", padx=(0, 4))
-        ctk.CTkButton(lut_bar, text="Rimuovi", width=70,
+        ctk.CTkButton(lut_bar, text=t("Rimuovi"), width=70,
                       command=self.rimuovi_lut).pack(side="left")
         self._crea_slider(
             card2, 7, "lut_intensita", "Intensità LUT", 0.0, 100.0, 100.0, "{:.0f}"
@@ -5316,12 +5344,12 @@ class FranchettiApp(ctk.CTk):
         card3.pack(fill="x", padx=6, pady=6)
         card3.grid_columnconfigure(1, weight=1)
         r = 0
-        ctk.CTkLabel(card3, text="NOMI FILE E SOVRASCRITTURA",
+        ctk.CTkLabel(card3, text=t("NOMI FILE E SOVRASCRITTURA"),
                      font=ctk.CTkFont(size=12, weight="bold")).grid(
             row=r, column=0, columnspan=2, padx=10, pady=(8, 2), sticky="w"
         ); r += 1
 
-        self.chk_mantieni_nomi = ctk.CTkCheckBox(card3, text="Mantieni nome originale")
+        self.chk_mantieni_nomi = ctk.CTkCheckBox(card3, text=t("Mantieni nome originale"))
         self.chk_mantieni_nomi.select()
         self.chk_mantieni_nomi.grid(row=r, column=0, columnspan=2, padx=10, pady=3, sticky="w")
         r += 1
@@ -5332,32 +5360,39 @@ class FranchettiApp(ctk.CTk):
         nomi.grid_columnconfigure(3, weight=1)
         r += 1
 
-        ctk.CTkLabel(nomi, text="Prefisso:").grid(row=0, column=0, padx=(0, 2), pady=3, sticky="w")
-        self.entry_prefisso = ctk.CTkEntry(nomi, width=120, placeholder_text="FRC_")
+        ctk.CTkLabel(nomi, text=t("Prefisso:")).grid(row=0, column=0, padx=(0, 2), pady=3, sticky="w")
+        self.entry_prefisso = ctk.CTkEntry(nomi, width=120, placeholder_text=t("FRC_"))
         self.entry_prefisso.grid(row=0, column=1, padx=(0, 8), pady=3, sticky="ew")
 
-        ctk.CTkLabel(nomi, text="Suffisso:").grid(row=0, column=2, padx=(0, 2), pady=3, sticky="w")
-        self.entry_suffisso = ctk.CTkEntry(nomi, width=120, placeholder_text="_web")
+        ctk.CTkLabel(nomi, text=t("Suffisso:")).grid(row=0, column=2, padx=(0, 2), pady=3, sticky="w")
+        self.entry_suffisso = ctk.CTkEntry(nomi, width=120, placeholder_text=t("_web"))
         self.entry_suffisso.grid(row=0, column=3, padx=(0, 0), pady=3, sticky="ew")
 
-        ctk.CTkLabel(nomi, text="Se esiste:").grid(row=1, column=0, padx=(0, 2), pady=3, sticky="w")
+        ctk.CTkLabel(nomi, text=t("Se esiste:")).grid(row=1, column=0, padx=(0, 2), pady=3, sticky="w")
         self.combo_sovrascrittura = ctk.CTkComboBox(
-            nomi, values=["Rinomina", "Sovrascrivi", "Salta"], width=150,
-            command=lambda v: self.parametri.__setitem__("sovrascrittura", v),
+            nomi,
+            values=[t(valore) for valore in ("Rinomina", "Sovrascrivi", "Salta")],
+            width=150,
+            command=lambda v: self.parametri.__setitem__(
+                "sovrascrittura",
+                valore_interno(v, ("Rinomina", "Sovrascrivi", "Salta")),
+            ),
         )
-        self.combo_sovrascrittura.set(self.parametri.get("sovrascrittura", "Rinomina"))
+        self.combo_sovrascrittura.set(
+            t(self.parametri.get("sovrascrittura", "Rinomina"))
+        )
         self.combo_sovrascrittura.grid(row=1, column=1, columnspan=3, padx=(0, 0), pady=3, sticky="w")
 
-        ctk.CTkLabel(card3, text="WATERMARK", font=ctk.CTkFont(size=12, weight="bold")).grid(
+        ctk.CTkLabel(card3, text=t("WATERMARK"), font=ctk.CTkFont(size=12, weight="bold")).grid(
             row=r, column=0, columnspan=2, padx=10, pady=(8, 2), sticky="w"
         ); r += 1
 
-        self.chk_watermark = ctk.CTkCheckBox(card3, text="Applica testo")
+        self.chk_watermark = ctk.CTkCheckBox(card3, text=t("Applica testo"))
         self.chk_watermark.select()
         self.chk_watermark.grid(row=r, column=0, columnspan=2, padx=10, pady=3, sticky="w")
         r += 1
 
-        self.entry_watermark = ctk.CTkEntry(card3, placeholder_text="Testo watermark")
+        self.entry_watermark = ctk.CTkEntry(card3, placeholder_text=t("Testo watermark"))
         self.entry_watermark.insert(0, self.parametri["watermark_text"])
         self.entry_watermark.grid(row=r, column=0, columnspan=2, padx=10, pady=3, sticky="ew")
         r += 1
@@ -5368,33 +5403,44 @@ class FranchettiApp(ctk.CTk):
         wm.grid_columnconfigure(3, weight=1)
         r += 1
 
-        ctk.CTkLabel(wm, text="Font (px):").grid(row=0, column=0, padx=(0, 2), pady=3, sticky="w")
+        ctk.CTkLabel(wm, text=t("Font (px):")).grid(row=0, column=0, padx=(0, 2), pady=3, sticky="w")
         self.entry_font_size = ctk.CTkEntry(wm, width=70)
         self.entry_font_size.insert(0, "14")
         self.entry_font_size.grid(row=0, column=1, padx=(0, 8), pady=3, sticky="w")
 
-        ctk.CTkLabel(wm, text="Posizione:").grid(row=0, column=2, padx=(0, 4), pady=3, sticky="w")
+        ctk.CTkLabel(wm, text=t("Posizione:")).grid(row=0, column=2, padx=(0, 4), pady=3, sticky="w")
+        posizioni = (
+            "Basso a destra",
+            "Basso a sinistra",
+            "Alto a destra",
+            "Alto a sinistra",
+            "Centro",
+        )
         self.combo_posizione = ctk.CTkComboBox(
             wm,
-            values=["Basso a destra", "Basso a sinistra", "Alto a destra", "Alto a sinistra", "Centro"],
+            values=[t(valore) for valore in posizioni],
             width=150,
-            command=lambda v: self.parametri.__setitem__("watermark_posizione", v),
+            command=lambda v: self.parametri.__setitem__(
+                "watermark_posizione", valore_interno(v, posizioni)
+            ),
         )
-        self.combo_posizione.set(self.parametri.get("watermark_posizione", "Basso a destra"))
+        self.combo_posizione.set(
+            t(self.parametri.get("watermark_posizione", "Basso a destra"))
+        )
         self.combo_posizione.grid(row=0, column=3, padx=(0, 0), pady=3, sticky="w")
 
-        ctk.CTkLabel(wm, text="Logo PNG:").grid(row=1, column=0, padx=(0, 2), pady=3, sticky="w")
-        self.lbl_logo = ctk.CTkLabel(wm, text="Nessun logo", anchor="w", text_color="#9aa0a6")
+        ctk.CTkLabel(wm, text=t("Logo PNG:")).grid(row=1, column=0, padx=(0, 2), pady=3, sticky="w")
+        self.lbl_logo = ctk.CTkLabel(wm, text=t("Nessun logo"), anchor="w", text_color="#9aa0a6")
         self.lbl_logo.grid(row=1, column=1, padx=(0, 8), pady=3, sticky="ew")
-        ctk.CTkButton(wm, text="Carica", width=90, command=self.seleziona_logo).grid(
+        ctk.CTkButton(wm, text=t("Carica"), width=90, command=self.seleziona_logo).grid(
             row=1, column=2, columnspan=2, padx=(0, 0), pady=3, sticky="w"
         )
 
-        ctk.CTkLabel(wm, text="Autore (EXIF):").grid(
+        ctk.CTkLabel(wm, text=t("Autore (EXIF):")).grid(
             row=2, column=0, padx=(0, 2), pady=3, sticky="w"
         )
         self.entry_copyright_autore = ctk.CTkEntry(
-            wm, placeholder_text="Franchetti"
+            wm, placeholder_text=t("Franchetti")
         )
         self.entry_copyright_autore.insert(
             0, self.parametri.get("copyright_autore", "Franchetti")
@@ -5403,22 +5449,22 @@ class FranchettiApp(ctk.CTk):
             row=2, column=1, columnspan=3, padx=(0, 0), pady=3, sticky="ew"
         )
 
-        ctk.CTkLabel(card3, text="PRESET E CONFIGURAZIONE",
+        ctk.CTkLabel(card3, text=t("PRESET E CONFIGURAZIONE"),
                      font=ctk.CTkFont(size=12, weight="bold")).grid(
             row=r, column=0, columnspan=2, padx=10, pady=(8, 2), sticky="w"
         ); r += 1
 
         self.combo_preset = ctk.CTkComboBox(
             card3,
-            values=self._nomi_preset(),
+            values=self._nomi_preset_visibili(),
             width=220,
             command=self.applica_preset,
         )
-        self.combo_preset.set("Personalizzato")
+        self.combo_preset.set(t("Personalizzato"))
         self.combo_preset.grid(row=r, column=0, padx=10, pady=3, sticky="w")
         self.lbl_preset_info = ctk.CTkLabel(
             card3,
-            text="Preset integrati e personali. Solo look, mai percorsi o cloud.",
+            text=t("Preset integrati e personali. Solo look, mai percorsi o cloud."),
             font=ctk.CTkFont(size=10),
             text_color="#9aa0a6",
             anchor="w",
@@ -5430,33 +5476,52 @@ class FranchettiApp(ctk.CTk):
 
         preset_bar = ctk.CTkFrame(card3, fg_color="transparent")
         preset_bar.grid(row=r, column=0, columnspan=2, padx=10, pady=(2, 2), sticky="ew")
-        ctk.CTkButton(preset_bar, text="Salva preset", width=110,
+        ctk.CTkButton(preset_bar, text=t("Salva preset"), width=110,
                       command=self.salva_preset_corrente).pack(side="left", padx=(0, 6))
-        ctk.CTkButton(preset_bar, text="Importa", width=90,
+        ctk.CTkButton(preset_bar, text=t("Importa"), width=90,
                       command=self.importa_preset).pack(side="left", padx=(0, 6))
-        ctk.CTkButton(preset_bar, text="Esporta", width=90,
+        ctk.CTkButton(preset_bar, text=t("Esporta"), width=90,
                       command=self.esporta_preset).pack(side="left", padx=(0, 6))
-        ctk.CTkButton(preset_bar, text="Elimina", width=90,
+        ctk.CTkButton(preset_bar, text=t("Elimina"), width=90,
                       command=self.elimina_preset).pack(side="left")
         r += 1
 
         preset_bar2 = ctk.CTkFrame(card3, fg_color="transparent")
         preset_bar2.grid(row=r, column=0, columnspan=2, padx=10, pady=(0, 6), sticky="ew")
-        ctk.CTkButton(preset_bar2, text="Importa XMP (beta)", width=150,
+        ctk.CTkButton(preset_bar2, text=t("Importa XMP (beta)"), width=150,
                       command=self.importa_xmp).pack(side="left", padx=(0, 6))
-        ctk.CTkButton(preset_bar2, text="Apri cartella preset", width=150,
+        ctk.CTkButton(preset_bar2, text=t("Apri cartella preset"), width=150,
                       command=self.apri_cartella_preset).pack(side="left")
         r += 1
 
         cfg = ctk.CTkFrame(card3, fg_color="transparent")
         cfg.grid(row=r, column=0, columnspan=2, padx=10, pady=(2, 8), sticky="ew")
-        ctk.CTkButton(cfg, text="Salva config", width=130,
+        ctk.CTkButton(cfg, text=t("Salva config"), width=130,
                       command=self.salva_configurazione).pack(side="left", padx=(0, 6))
-        ctk.CTkButton(cfg, text="Carica config", width=130,
+        ctk.CTkButton(cfg, text=t("Carica config"), width=130,
                       command=self.carica_configurazione).pack(side="left")
+        r += 1
+
+        lingua_bar = ctk.CTkFrame(card3, fg_color="transparent")
+        lingua_bar.grid(row=r, column=0, columnspan=2, padx=10, pady=(2, 8), sticky="ew")
+        ctk.CTkLabel(lingua_bar, text=t("Lingua / Language:")).pack(side="left", padx=(0, 8))
+        self.combo_lingua = ctk.CTkComboBox(
+            lingua_bar,
+            values=["Italiano", "English"],
+            width=130,
+            command=self._cambia_lingua,
+        )
+        self.combo_lingua.set("Italiano" if lingua_attuale() == "it" else "English")
+        self.combo_lingua.pack(side="left")
+        ctk.CTkLabel(
+            lingua_bar,
+            text=t("La scelta si applica al prossimo avvio."),
+            font=ctk.CTkFont(size=10),
+            text_color="#9aa0a6",
+        ).pack(side="left", padx=(10, 0))
 
         ctk.CTkButton(
-            scroll, text="Ripristina tutti i parametri di sviluppo",
+            scroll, text=t("Ripristina tutti i parametri di sviluppo"),
             command=self.ripristina_sviluppo,
         ).pack(pady=12)
 
@@ -5550,11 +5615,14 @@ class FranchettiApp(ctk.CTk):
         self._anteprima_generazione += 1
         if not percorso:
             self._mostra_segnaposto_anteprima(
-                "Seleziona una cartella o un file: l'anteprima mostra il primo file."
+                t("Seleziona una cartella o un file: l'anteprima mostra il primo file.")
             )
             return
         self._imposta_info_anteprima(
-            f"File: {os.path.basename(percorso)} - caricamento anteprima..."
+            t(
+                "File: {nome} - caricamento anteprima...",
+                nome=os.path.basename(percorso),
+            )
         )
         self._programma_anteprima(immediato=True)
 
@@ -5638,7 +5706,9 @@ class FranchettiApp(ctk.CTk):
     def _errore_anteprima(self, generazione, percorso, errore):
         self._anteprima_in_corso = False
         if percorso == self._anteprima_file:
-            self._imposta_info_anteprima(f"Anteprima non disponibile: {errore}")
+            self._imposta_info_anteprima(
+                t("Anteprima non disponibile: {errore}", errore=errore)
+            )
             # Una riga sola per file: gli slider riprovano e altrimenti il
             # log si riempirebbe dello stesso messaggio.
             if errore != self._anteprima_errore_visto:
@@ -5721,8 +5791,13 @@ class FranchettiApp(ctk.CTk):
         )
         if self._anteprima_file:
             self._imposta_info_anteprima(
-                f"{os.path.basename(self._anteprima_file)} - anteprima rapida "
-                f"{prima.size[0]}x{prima.size[1]} px (l'originale non viene modificato)."
+                t(
+                    "{nome} - anteprima rapida {larghezza}x{altezza} px "
+                    "(l'originale non viene modificato).",
+                    nome=os.path.basename(self._anteprima_file),
+                    larghezza=prima.size[0],
+                    altezza=prima.size[1],
+                )
             )
 
     # ------------------------------------------------ ridimensionamento live
@@ -5857,8 +5932,8 @@ class FranchettiApp(ctk.CTk):
     def _apri_anteprima_grande(self):
         if self._anteprima_prima is None or self._anteprima_dopo is None:
             messagebox.showinfo(
-                "Anteprima",
-                "Seleziona prima una sorgente con almeno un file RAW o un'immagine.",
+                t("Anteprima"),
+                t("Seleziona prima una sorgente con almeno un file RAW o un'immagine."),
             )
             return
         finestra = self._finestra_anteprima
@@ -5870,7 +5945,7 @@ class FranchettiApp(ctk.CTk):
 
         finestra = ctk.CTkToplevel(self)
         self._finestra_anteprima = finestra
-        finestra.title("Anteprima Prima / Dopo - Franchetti Raw Converter Pro")
+        finestra.title(t("Anteprima Prima / Dopo - Franchetti Raw Converter Pro"))
         finestra.geometry("1120x470")
         finestra.minsize(820, 360)
         finestra.transient(self)
@@ -5881,22 +5956,22 @@ class FranchettiApp(ctk.CTk):
 
         ctk.CTkLabel(
             finestra,
-            text="PRIMA",
+            text=t("PRIMA"),
             font=ctk.CTkFont(size=13, weight="bold"),
         ).grid(row=0, column=0, padx=12, pady=(10, 2))
         ctk.CTkLabel(
             finestra,
-            text="DOPO",
+            text=t("DOPO"),
             font=ctk.CTkFont(size=13, weight="bold"),
             text_color="#66bb6a",
         ).grid(row=0, column=1, padx=12, pady=(10, 2))
         self.lbl_grande_prima = ctk.CTkLabel(
-            finestra, text="PRIMA", fg_color="#1b1f24", corner_radius=8,
+            finestra, text=t("PRIMA"), fg_color="#1b1f24", corner_radius=8,
             text_color="#9aa0a6",
         )
         self.lbl_grande_prima.grid(row=1, column=0, padx=(12, 6), pady=(0, 10), sticky="nsew")
         self.lbl_grande_dopo = ctk.CTkLabel(
-            finestra, text="DOPO", fg_color="#1b1f24", corner_radius=8,
+            finestra, text=t("DOPO"), fg_color="#1b1f24", corner_radius=8,
             text_color="#9aa0a6",
         )
         self.lbl_grande_dopo.grid(row=1, column=1, padx=(6, 12), pady=(0, 10), sticky="nsew")
@@ -5920,7 +5995,7 @@ class FranchettiApp(ctk.CTk):
 
 
     def _crea_slider(self, parent, riga, chiave, etichetta, minimo, massimo, default, fmt):
-        ctk.CTkLabel(parent, text=etichetta).grid(row=riga, column=0, padx=10, pady=2, sticky="w")
+        ctk.CTkLabel(parent, text=t(etichetta)).grid(row=riga, column=0, padx=10, pady=2, sticky="w")
         slider = ctk.CTkSlider(parent, from_=minimo, to=massimo,
                                command=lambda v, k=chiave: self._on_slider(k, v))
         # La finestra avanzata viene costruita dopo i preset/config: parte
@@ -5935,7 +6010,7 @@ class FranchettiApp(ctk.CTk):
         return slider
 
     def _crea_entry_colore(self, parent, riga, etichetta, default, chiave):
-        ctk.CTkLabel(parent, text=etichetta).grid(row=riga, column=0, padx=10, pady=2, sticky="w")
+        ctk.CTkLabel(parent, text=t(etichetta)).grid(row=riga, column=0, padx=10, pady=2, sticky="w")
         entry = ctk.CTkEntry(parent, width=110)
         valore_iniziale = str(self.parametri.get(chiave, default) or default)
         entry.insert(0, valore_iniziale)
@@ -5949,7 +6024,7 @@ class FranchettiApp(ctk.CTk):
         self._programma_anteprima()
 
     def _on_curva_tonale(self, valore):
-        self.parametri["curva_tonale"] = valore
+        self.parametri["curva_tonale"] = valore_interno(valore, PRESET_CURVE)
         self._programma_anteprima()
 
     def _on_slider(self, chiave, valore):
@@ -6134,7 +6209,7 @@ class FranchettiApp(ctk.CTk):
         if bottone is not None:
             try:
                 bottone.configure(
-                    text="LUCI PROTETTE ✓" if attivo else "SALVA LUCI",
+                    text=t("LUCI PROTETTE ✓") if attivo else t("SALVA LUCI"),
                     fg_color="#1f7a3d" if attivo else "#8a5a1f",
                     hover_color="#258c47" if attivo else "#a56d26",
                 )
@@ -6168,7 +6243,11 @@ class FranchettiApp(ctk.CTk):
 
     def _aggiorna_stato_grana(self):
         attivo = bool(self.parametri.get("rimuovi_grana_auto", False))
-        testo = "GRANA RIMOSSA (AUTO ISO) ✓" if attivo else "RIMUOVI GRANA (AUTO ISO)"
+        testo = (
+            t("GRANA RIMOSSA (AUTO ISO) ✓")
+            if attivo
+            else t("RIMUOVI GRANA (AUTO ISO)")
+        )
         colore = "#1f7a3d" if attivo else "#6a4c93"
         hover = "#258c47" if attivo else "#7e5aa8"
         for nome in ("btn_rimuovi_grana", "btn_rimuovi_grana_sviluppo"):
@@ -6193,7 +6272,7 @@ class FranchettiApp(ctk.CTk):
         self._grana_precedente = (0.0, 0.0, 0.9, 0.9)
         self._aggiorna_stato_grana()
         self._aggiorna_stato_proteggi_luci()
-        self.combo_curva.set("Lineare")
+        self.combo_curva.set(t("Lineare"))
         self.parametri["curva_tonale"] = "Lineare"
         self.scrivi_log("Parametri di sviluppo ripristinati ai valori di default.")
         self._programma_anteprima()
@@ -6214,7 +6293,7 @@ class FranchettiApp(ctk.CTk):
         self._ftp_galleria_html = ""
 
         scroll = ctk.CTkScrollableFrame(
-            tab, label_text="Scatta, invia via Wi-Fi, ricevi l'anteprima pronta"
+            tab, label_text=t("Scatta, invia via Wi-Fi, ricevi l'anteprima pronta")
         )
         scroll.grid(row=0, column=0, sticky="nsew", padx=4, pady=4)
         scroll.grid_columnconfigure(0, weight=1)
@@ -6226,7 +6305,7 @@ class FranchettiApp(ctk.CTk):
 
         self.sw_ftp = ctk.CTkSwitch(
             card,
-            text="RICEZIONE WI-FI FTP",
+            text=t("RICEZIONE WI-FI FTP"),
             font=ctk.CTkFont(size=14, weight="bold"),
             command=self._toggle_ftp_switch,
         )
@@ -6234,7 +6313,7 @@ class FranchettiApp(ctk.CTk):
 
         self.lbl_ftp_stato = ctk.CTkLabel(
             card,
-            text="Spento. Accendi l'interruttore per ricevere le foto.",
+            text=t("Spento. Accendi l'interruttore per ricevere le foto."),
             font=ctk.CTkFont(size=11),
             text_color="#9aa0a6",
             anchor="w",
@@ -6244,7 +6323,7 @@ class FranchettiApp(ctk.CTk):
 
         self.btn_ftp = ctk.CTkButton(
             card,
-            text="ACCENDI WI-FI FTP",
+            text=t("ACCENDI WI-FI FTP"),
             height=40,
             font=ctk.CTkFont(size=12, weight="bold"),
             fg_color="#1f7a3d",
@@ -6260,13 +6339,13 @@ class FranchettiApp(ctk.CTk):
 
         ctk.CTkLabel(
             card_dati,
-            text="DATI PER LA FOTOCAMERA",
+            text=t("DATI PER LA FOTOCAMERA"),
             font=ctk.CTkFont(size=12, weight="bold"),
         ).grid(row=0, column=0, padx=14, pady=(10, 2), sticky="w")
 
         self.lbl_ftp_avviso = ctk.CTkLabel(
             card_dati,
-            text="Inserisci questi dati nel menu FTP della fotocamera.",
+            text=t("Inserisci questi dati nel menu FTP della fotocamera."),
             font=ctk.CTkFont(size=11),
             text_color="#9aa0a6",
             anchor="w",
@@ -6276,14 +6355,22 @@ class FranchettiApp(ctk.CTk):
         ip_iniziale = ip_locale_per_ftp()
         self.lbl_ftp_ip = ctk.CTkLabel(
             card_dati,
-            text=f"IP: {ip_iniziale}    Porta: {RicevitoreFTP.PORTA}",
+            text=t(
+                "IP: {ip}    Porta: {porta}",
+                ip=ip_iniziale,
+                porta=RicevitoreFTP.PORTA,
+            ),
             font=ctk.CTkFont(size=14, family="Consolas"),
             anchor="w",
         )
         self.lbl_ftp_ip.grid(row=2, column=0, padx=14, pady=2, sticky="w")
         self.lbl_ftp_credenziali = ctk.CTkLabel(
             card_dati,
-            text=f"Utente: {RicevitoreFTP.UTENTE}    Password: {RicevitoreFTP.PASSWORD}",
+            text=t(
+                "Utente: {utente}    Password: {password}",
+                utente=RicevitoreFTP.UTENTE,
+                password=RicevitoreFTP.PASSWORD,
+            ),
             font=ctk.CTkFont(size=14, family="Consolas"),
             anchor="w",
         )
@@ -6295,13 +6382,13 @@ class FranchettiApp(ctk.CTk):
             azioni_dati.grid_columnconfigure(colonna, weight=1)
         ctk.CTkButton(
             azioni_dati,
-            text="COPIA DATI",
+            text=t("COPIA DATI"),
             height=32,
             command=self._copia_dati_ftp,
         ).grid(row=0, column=0, padx=(4, 4), sticky="ew")
         ctk.CTkButton(
             azioni_dati,
-            text="APRI ANTEPRIME",
+            text=t("APRI ANTEPRIME"),
             height=32,
             fg_color="#3a3f45",
             hover_color="#4a5158",
@@ -6311,7 +6398,7 @@ class FranchettiApp(ctk.CTk):
         ).grid(row=0, column=1, padx=(4, 4), sticky="ew")
         ctk.CTkButton(
             azioni_dati,
-            text="APRI GALLERIA",
+            text=t("APRI GALLERIA"),
             height=32,
             fg_color="#2f6f9f",
             hover_color="#3b83b8",
@@ -6325,12 +6412,12 @@ class FranchettiApp(ctk.CTk):
 
         ctk.CTkLabel(
             card_opt,
-            text="COSA SCRIVE SOPRA LE FOTO",
+            text=t("COSA SCRIVE SOPRA LE FOTO"),
             font=ctk.CTkFont(size=12, weight="bold"),
         ).grid(row=0, column=0, padx=14, pady=(10, 2), sticky="w")
         self.sw_ftp_copyright = ctk.CTkSwitch(
             card_opt,
-            text="Aggiungi copyright/watermark (in basso a destra)",
+            text=t("Aggiungi copyright/watermark (in basso a destra)"),
             command=self._toggle_ftp_copyright,
         )
         self.sw_ftp_copyright.select()
@@ -6339,7 +6426,7 @@ class FranchettiApp(ctk.CTk):
 
         self.sw_ftp_metadati = ctk.CTkSwitch(
             card_opt,
-            text="Scrivi copyright nei metadati EXIF/IPTC (anche nel batch)",
+            text=t("Scrivi copyright nei metadati EXIF/IPTC (anche nel batch)"),
             command=lambda: self._toggle_ftp_metadati(
                 bool(self.sw_ftp_metadati.get())
             ),
@@ -6352,7 +6439,7 @@ class FranchettiApp(ctk.CTk):
 
         self.sw_ftp_galleria = ctk.CTkSwitch(
             card_opt,
-            text="Crea la galleria cliente con le caselle di selezione",
+            text=t("Crea la galleria cliente con le caselle di selezione"),
             command=lambda: self._toggle_ftp_galleria(
                 bool(self.sw_ftp_galleria.get())
             ),
@@ -6365,7 +6452,7 @@ class FranchettiApp(ctk.CTk):
 
         self.sw_ftp_cloud_auto = ctk.CTkSwitch(
             card_opt,
-            text="Invia automaticamente le anteprime ai cloud attivi (Telegram/Dropbox)",
+            text=t("Invia automaticamente le anteprime ai cloud attivi (Telegram/Dropbox)"),
             command=lambda: self._toggle_ftp_cloud_auto(
                 bool(self.sw_ftp_cloud_auto.get())
             ),
@@ -6379,10 +6466,10 @@ class FranchettiApp(ctk.CTk):
         ctk.CTkLabel(
             card_opt,
             text=(
-                "Il nome del file originale viene sempre scritto in basso a "
+                t("Il nome del file originale viene sempre scritto in basso a "
                 "sinistra. Il testo del copyright si imposta in AVANZATE; se "
                 "e' vuoto viene usato \u00a9 Franchetti <anno>. La galleria "
-                "salva un file index.html che il cliente apre con doppio clic."
+                "salva un file index.html che il cliente apre con doppio clic.")
             ),
             font=ctk.CTkFont(size=10),
             text_color="#9aa0a6",
@@ -6397,7 +6484,7 @@ class FranchettiApp(ctk.CTk):
             cartelle.grid_columnconfigure(colonna, weight=1)
         ctk.CTkButton(
             cartelle,
-            text="CARTELLA ORIGINALI",
+            text=t("CARTELLA ORIGINALI"),
             height=32,
             fg_color="#3a3f45",
             hover_color="#4a5158",
@@ -6407,7 +6494,7 @@ class FranchettiApp(ctk.CTk):
         ).grid(row=0, column=0, padx=(4, 4), sticky="ew")
         ctk.CTkButton(
             cartelle,
-            text="CARTELLA ANTEPRIME",
+            text=t("CARTELLA ANTEPRIME"),
             height=32,
             fg_color="#3a3f45",
             hover_color="#4a5158",
@@ -6417,7 +6504,7 @@ class FranchettiApp(ctk.CTk):
         ).grid(row=0, column=1, padx=(4, 4), sticky="ew")
         ctk.CTkButton(
             cartelle,
-            text="CARTELLA GALLERIA",
+            text=t("CARTELLA GALLERIA"),
             height=32,
             fg_color="#3a3f45",
             hover_color="#4a5158",
@@ -6432,18 +6519,18 @@ class FranchettiApp(ctk.CTk):
         card_aiuto.grid_columnconfigure(0, weight=1)
         ctk.CTkLabel(
             card_aiuto,
-            text="COME FUNZIONA (IN 3 PASSI)",
+            text=t("COME FUNZIONA (IN 3 PASSI)"),
             font=ctk.CTkFont(size=12, weight="bold"),
         ).grid(row=0, column=0, padx=14, pady=(10, 2), sticky="w")
         ctk.CTkLabel(
             card_aiuto,
             text=(
-                "1) Accendi il Wi-Fi FTP: il PC resta in ascolto sulla rete locale.\n"
+                t("1) Accendi il Wi-Fi FTP: il PC resta in ascolto sulla rete locale.\n"
                 "2) Nella fotocamera apri il trasferimento FTP e inserisci IP, "
                 "porta, utente e password qui sopra.\n"
                 "3) Scatta e invia: appena il file arriva, il programma sviluppa "
                 "il RAW, riduce il lato lungo a 2000 px e salva il JPEG pronto "
-                "per il cliente in Anteprime_Cliente. L'originale non viene toccato."
+                "per il cliente in Anteprime_Cliente. L'originale non viene toccato.")
             ),
             font=ctk.CTkFont(size=11),
             anchor="w",
@@ -6453,12 +6540,12 @@ class FranchettiApp(ctk.CTk):
         ctk.CTkLabel(
             card_aiuto,
             text=(
-                "Compatibilita': Nikon, Canon, Fujifilm e molti modelli Sony con "
+                t("Compatibilita': Nikon, Canon, Fujifilm e molti modelli Sony con "
                 "trasferimento FTP integrato possono inviare direttamente. I modelli "
                 "senza client FTP nella fotocamera non possono farlo da soli: in quel "
                 "caso usa l'app del produttore o la scheda, oppure la cartella "
                 "monitorata in 'Tethering & Cloud'. Il Bluetooth non trasferisce RAW "
-                "di alta qualita' in modo universale: non lo simuliamo."
+                "di alta qualita' in modo universale: non lo simuliamo.")
             ),
             font=ctk.CTkFont(size=10),
             text_color="#9aa0a6",
@@ -6533,10 +6620,10 @@ class FranchettiApp(ctk.CTk):
             pass
         try:
             self.sw_ftp.select()
-            self.btn_ftp.configure(state="disabled", text="AVVIO IN CORSO...")
+            self.btn_ftp.configure(state="disabled", text=t("AVVIO IN CORSO..."))
         except Exception:
             pass
-        self._imposta_stato_ftp("Avvio del server Wi-Fi...", "#ffb74d")
+        self._imposta_stato_ftp(t("Avvio del server Wi-Fi..."), "#ffb74d")
         threading.Thread(target=self._ftp_avvia_worker, daemon=True).start()
 
     def _ftp_avvia_worker(self):
@@ -6569,10 +6656,10 @@ class FranchettiApp(ctk.CTk):
         self._ftp_in_avvio = False
         try:
             self.sw_ftp.deselect()
-            self.btn_ftp.configure(state="disabled", text="ARRESTO IN CORSO...")
+            self.btn_ftp.configure(state="disabled", text=t("ARRESTO IN CORSO..."))
         except Exception:
             pass
-        self._imposta_stato_ftp("Spegnimento del server Wi-Fi...", "#ffb74d")
+        self._imposta_stato_ftp(t("Spegnimento del server Wi-Fi..."), "#ffb74d")
         if server is None:
             self._ftp_stato_ui(False, {}, "")
             return
@@ -6614,9 +6701,15 @@ class FranchettiApp(ctk.CTk):
         if info.get("galleria_html"):
             self._ftp_galleria_html = info["galleria_html"]
         try:
-            self.lbl_ftp_ip.configure(text=f"IP: {ip}    Porta: {porta}")
+            self.lbl_ftp_ip.configure(
+                text=t("IP: {ip}    Porta: {porta}", ip=ip, porta=porta)
+            )
             self.lbl_ftp_credenziali.configure(
-                text=f"Utente: {utente}    Password: {password}"
+                text=t(
+                    "Utente: {utente}    Password: {password}",
+                    utente=utente,
+                    password=password,
+                )
             )
         except Exception:
             pass
@@ -6640,7 +6733,14 @@ class FranchettiApp(ctk.CTk):
             os.makedirs(percorso, exist_ok=True)
             os.startfile(percorso)
         except Exception as errore:
-            messagebox.showinfo("Cartella", f"Non riesco ad aprire:\n{percorso}\n\n{errore}")
+            messagebox.showinfo(
+                t("Cartella"),
+                t(
+                    "Non riesco ad aprire:\n{percorso}\n\n{errore}",
+                    percorso=percorso,
+                    errore=errore,
+                ),
+            )
 
     def _apri_galleria_cliente(self):
         anteprime = self._ftp_cartella_anteprime
@@ -6660,15 +6760,24 @@ class FranchettiApp(ctk.CTk):
             )
         except Exception as errore:
             messagebox.showinfo(
-                "Galleria",
-                f"Non riesco a creare la galleria:\n{html}\n\n{errore}",
+                t("Galleria"),
+                t(
+                    "Non riesco a creare la galleria:\n{html}\n\n{errore}",
+                    html=html,
+                    errore=errore,
+                ),
             )
             return
         try:
             os.startfile(html)
         except Exception as errore:
             messagebox.showinfo(
-                "Galleria", f"Galleria creata in:\n{html}\n\n{errore}"
+                t("Galleria"),
+                t(
+                    "Galleria creata in:\n{html}\n\n{errore}",
+                    html=html,
+                    errore=errore,
+                ),
             )
 
     def _ftp_evento(self, messaggio):
@@ -6691,13 +6800,15 @@ class FranchettiApp(ctk.CTk):
             try:
                 self.sw_ftp.deselect()
                 self.btn_ftp.configure(
-                    text="ACCENDI WI-FI FTP",
+                    text=t("ACCENDI WI-FI FTP"),
                     fg_color="#1f7a3d",
                     hover_color="#258c47",
                 )
             except Exception:
                 pass
-            self._imposta_stato_ftp(f"Wi-Fi non attivo: {errore}", "#ef5350")
+            self._imposta_stato_ftp(
+                t("Wi-Fi non attivo: {errore}", errore=errore), "#ef5350"
+            )
             self.scrivi_log(f"Wi-Fi FTP non avviato: {errore}")
             return
 
@@ -6707,14 +6818,14 @@ class FranchettiApp(ctk.CTk):
             try:
                 self.sw_ftp.select()
                 self.btn_ftp.configure(
-                    text="SPEGNI WI-FI FTP",
+                    text=t("SPEGNI WI-FI FTP"),
                     fg_color="#a33a3a",
                     hover_color="#b54545",
                 )
             except Exception:
                 pass
             self._imposta_stato_ftp(
-                "Wi-Fi attivo! Invia le foto dalla fotocamera.", "#66bb6a"
+                t("Wi-Fi attivo! Invia le foto dalla fotocamera."), "#66bb6a"
             )
             return
 
@@ -6723,34 +6834,38 @@ class FranchettiApp(ctk.CTk):
         try:
             self.sw_ftp.deselect()
             self.btn_ftp.configure(
-                text="ACCENDI WI-FI FTP",
+                text=t("ACCENDI WI-FI FTP"),
                 fg_color="#1f7a3d",
                 hover_color="#258c47",
             )
         except Exception:
             pass
-        self._imposta_stato_ftp("Spento. La porta 2121 e' libera.", "#9aa0a6")
+        self._imposta_stato_ftp(t("Spento. La porta 2121 e' libera."), "#9aa0a6")
 
     def _costruisci_tab_tethering(self, tab):
         tab.grid_columnconfigure(0, weight=1)
         tab.grid_rowconfigure(0, weight=1)
         tab.grid_propagate(False)
 
-        scroll = ctk.CTkScrollableFrame(tab, label_text="Tethering multi-marca e distribuzione Cloud", height=320)
+        scroll = ctk.CTkScrollableFrame(
+            tab,
+            label_text=t("Tethering multi-marca e distribuzione Cloud"),
+            height=320,
+        )
         scroll.grid(row=0, column=0, sticky="nsew", padx=4, pady=4)
         scroll.grid_columnconfigure(1, weight=1)
 
-        ctk.CTkLabel(scroll, text="TETHERAGGIO MULTI-MARCA - SONY WI-FI DIRETTO", font=ctk.CTkFont(size=12, weight="bold")).grid(
+        ctk.CTkLabel(scroll, text=t("TETHERAGGIO MULTI-MARCA - SONY WI-FI DIRETTO"), font=ctk.CTkFont(size=12, weight="bold")).grid(
             row=0, column=0, columnspan=3, padx=8, pady=(8, 2), sticky="w"
         )
         ctk.CTkLabel(
             scroll,
             text=(
-                "SONY (A7S e modelli compatibili con Smart Remote Control):\n"
+                t("SONY (A7S e modelli compatibili con Smart Remote Control):\n"
                 "1) Apri l'app 'Smart Remote Control' sulla fotocamera.\n"
                 "2) Collega il PC alla rete Wi-Fi della fotocamera (DIRECT-xxxx).\n"
                 "3) Premi CONNETTI FOTOCAMERA, poi SCATTA E SCARICA.\n"
-                "La fotocamera non invia da sola le foto al PC: e' il programma a comandarla."
+                "La fotocamera non invia da sola le foto al PC: e' il programma a comandarla.")
             ),
             justify="left",
             anchor="w",
@@ -6758,7 +6873,7 @@ class FranchettiApp(ctk.CTk):
             text_color="#9aa0a6",
         ).grid(row=1, column=0, columnspan=3, padx=8, pady=(0, 4), sticky="w")
 
-        self.lbl_sony = ctk.CTkLabel(scroll, text="Fotocamera non connessa", text_color="#ffb74d")
+        self.lbl_sony = ctk.CTkLabel(scroll, text=t("Fotocamera non connessa"), text_color="#ffb74d")
         self.lbl_sony.grid(row=2, column=0, columnspan=3, padx=8, pady=2, sticky="w")
 
         riga_sony = ctk.CTkFrame(scroll, fg_color="transparent")
@@ -6767,12 +6882,12 @@ class FranchettiApp(ctk.CTk):
         riga_sony.grid_columnconfigure(1, weight=1)
         riga_sony.grid_columnconfigure(2, weight=1)
         self.btn_sony_connetti = ctk.CTkButton(
-            riga_sony, text="CONNETTI FOTOCAMERA", height=36, command=self.connetti_sony
+            riga_sony, text=t("CONNETTI FOTOCAMERA"), height=36, command=self.connetti_sony
         )
         self.btn_sony_connetti.grid(row=0, column=0, padx=(0, 5), sticky="ew")
         self.btn_sony_diagnosi = ctk.CTkButton(
             riga_sony,
-            text="DIAGNOSI",
+            text=t("DIAGNOSI"),
             height=36,
             width=130,
             fg_color="#5a5a5a",
@@ -6782,7 +6897,7 @@ class FranchettiApp(ctk.CTk):
         self.btn_sony_diagnosi.grid(row=0, column=1, padx=5, sticky="ew")
         self.btn_sony_scatta = ctk.CTkButton(
             riga_sony,
-            text="SCATTA E SCARICA",
+            text=t("SCATTA E SCARICA"),
             height=36,
             fg_color="#1f7a3d",
             hover_color="#258c47",
@@ -6792,17 +6907,17 @@ class FranchettiApp(ctk.CTk):
 
         ctk.CTkLabel(
             scroll,
-            text="ALTRI MARCHI: CANON, NIKON, FUJIFILM, PANASONIC, OM SYSTEM, LEICA",
+            text=t("ALTRI MARCHI: CANON, NIKON, FUJIFILM, PANASONIC, OM SYSTEM, LEICA"),
             font=ctk.CTkFont(size=12, weight="bold"),
         ).grid(row=4, column=0, columnspan=3, padx=8, pady=(12, 2), sticky="w")
         ctk.CTkLabel(
             scroll,
             text=(
-                "Collega la fotocamera via USB e usa il software di tethering del produttore: "
+                t("Collega la fotocamera via USB e usa il software di tethering del produttore: "
                 "Canon EOS Utility, Nikon NX Tether/Transfer 2, Fujifilm X Acquire, "
                 "Panasonic Lumix Tether, OM Capture, Leica Tethered. Imposta come destinazione "
                 "la cartella monitorata qui sotto: la conversione parte da sola a ogni scatto. "
-                "Funziona anche con qualsiasi altra marca che salvi su cartella locale, scheda o rete."
+                "Funziona anche con qualsiasi altra marca che salvi su cartella locale, scheda o rete.")
             ),
             justify="left",
             anchor="w",
@@ -6811,15 +6926,15 @@ class FranchettiApp(ctk.CTk):
             wraplength=900,
         ).grid(row=5, column=0, columnspan=3, padx=8, pady=(0, 4), sticky="w")
 
-        ctk.CTkLabel(scroll, text="HOT-FOLDER MULTI-MARCA (CARTELLA MONITORATA)", font=ctk.CTkFont(size=12, weight="bold")).grid(
+        ctk.CTkLabel(scroll, text=t("HOT-FOLDER MULTI-MARCA (CARTELLA MONITORATA)"), font=ctk.CTkFont(size=12, weight="bold")).grid(
             row=6, column=0, columnspan=3, padx=8, pady=(14, 2), sticky="w"
         )
         ctk.CTkLabel(
             scroll,
             text=(
-                "Scegli la cartella in cui Canon EOS Utility, Nikon Transfer 2, Fujifilm X Acquire, "
+                t("Scegli la cartella in cui Canon EOS Utility, Nikon Transfer 2, Fujifilm X Acquire, "
                 "Panasonic Lumix Tether, Sony Imaging Edge Desktop o un'altra app salvano gli scatti. "
-                "Va bene anche una cartella sincronizzata (Google Drive/Dropbox) o di rete."
+                "Va bene anche una cartella sincronizzata (Google Drive/Dropbox) o di rete.")
             ),
             justify="left",
             anchor="w",
@@ -6828,27 +6943,27 @@ class FranchettiApp(ctk.CTk):
             wraplength=900,
         ).grid(row=7, column=0, columnspan=3, padx=8, pady=(0, 4), sticky="w")
 
-        ctk.CTkLabel(scroll, text="Cartella fotocamera:").grid(row=8, column=0, padx=8, pady=4, sticky="w")
-        self.entry_wifi_dir = ctk.CTkEntry(scroll, placeholder_text="Cartella da monitorare (es. cartella sincronizzata)")
+        ctk.CTkLabel(scroll, text=t("Cartella fotocamera:")).grid(row=8, column=0, padx=8, pady=4, sticky="w")
+        self.entry_wifi_dir = ctk.CTkEntry(scroll, placeholder_text=t("Cartella da monitorare (es. cartella sincronizzata)"))
         self.entry_wifi_dir.grid(row=8, column=1, padx=8, pady=4, sticky="ew")
-        ctk.CTkButton(scroll, text="Sfoglia", width=100, command=self.seleziona_cartella_wifi).grid(
+        ctk.CTkButton(scroll, text=t("Sfoglia"), width=100, command=self.seleziona_cartella_wifi).grid(
             row=8, column=2, padx=8, pady=4
         )
 
-        ctk.CTkLabel(scroll, text="Cartella output:").grid(row=9, column=0, padx=8, pady=4, sticky="w")
-        self.entry_wifi_output = ctk.CTkEntry(scroll, placeholder_text="Cartella output tethering")
+        ctk.CTkLabel(scroll, text=t("Cartella output:")).grid(row=9, column=0, padx=8, pady=4, sticky="w")
+        self.entry_wifi_output = ctk.CTkEntry(scroll, placeholder_text=t("Cartella output tethering"))
         self.entry_wifi_output.grid(row=9, column=1, padx=8, pady=4, sticky="ew")
-        ctk.CTkButton(scroll, text="Sfoglia", width=100, command=self.seleziona_output_wifi).grid(
+        ctk.CTkButton(scroll, text=t("Sfoglia"), width=100, command=self.seleziona_output_wifi).grid(
             row=9, column=2, padx=8, pady=4
         )
 
         self.btn_tethering = ctk.CTkButton(
-            scroll, text="AVVIA MONITORAGGIO CARTELLA", height=40, fg_color="#1f7a3d", hover_color="#258c47",
+            scroll, text=t("AVVIA MONITORAGGIO CARTELLA"), height=40, fg_color="#1f7a3d", hover_color="#258c47",
             command=self.toggle_tethering,
         )
         self.btn_tethering.grid(row=10, column=0, columnspan=3, padx=8, pady=10, sticky="ew")
 
-        ctk.CTkLabel(scroll, text="CREDENZIALI CLOUD", font=ctk.CTkFont(size=12, weight="bold")).grid(
+        ctk.CTkLabel(scroll, text=t("CREDENZIALI CLOUD"), font=ctk.CTkFont(size=12, weight="bold")).grid(
             row=11, column=0, columnspan=3, padx=8, pady=(14, 2), sticky="w"
         )
 
@@ -6863,7 +6978,9 @@ class FranchettiApp(ctk.CTk):
         ]
         riga = 12
         for etichetta, attr, _, chiave_flag in credenziali:
-            ctk.CTkLabel(scroll, text=etichetta + ":").grid(row=riga, column=0, padx=8, pady=3, sticky="w")
+            ctk.CTkLabel(scroll, text=t(etichetta) + ":").grid(
+                row=riga, column=0, padx=8, pady=3, sticky="w"
+            )
             entry = ctk.CTkEntry(scroll)
             entry.grid(row=riga, column=1, padx=8, pady=3, sticky="ew")
             setattr(self, attr, entry)
@@ -6873,22 +6990,22 @@ class FranchettiApp(ctk.CTk):
         # checkboxes canali
         canali = ctk.CTkFrame(scroll)
         canali.grid(row=riga, column=0, columnspan=3, padx=8, pady=8, sticky="ew")
-        self.chk_cloud_telegram = ctk.CTkCheckBox(canali, text="Telegram")
+        self.chk_cloud_telegram = ctk.CTkCheckBox(canali, text=t("Telegram"))
         self.chk_cloud_telegram.grid(row=0, column=0, padx=10, pady=6, sticky="w")
-        self.chk_cloud_gdrive = ctk.CTkCheckBox(canali, text="Google Drive (non attivo)")
+        self.chk_cloud_gdrive = ctk.CTkCheckBox(canali, text=t("Google Drive (non attivo)"))
         self.chk_cloud_gdrive.grid(row=0, column=1, padx=10, pady=6, sticky="w")
-        self.chk_cloud_meta = ctk.CTkCheckBox(canali, text="Meta FB/IG (non attivo)")
+        self.chk_cloud_meta = ctk.CTkCheckBox(canali, text=t("Meta FB/IG (non attivo)"))
         self.chk_cloud_meta.grid(row=0, column=2, padx=10, pady=6, sticky="w")
-        self.chk_cloud_dropbox = ctk.CTkCheckBox(canali, text="Dropbox")
+        self.chk_cloud_dropbox = ctk.CTkCheckBox(canali, text=t("Dropbox"))
         self.chk_cloud_dropbox.grid(row=1, column=0, padx=10, pady=6, sticky="w")
-        self.chk_cloud_swiss = ctk.CTkCheckBox(canali, text="SwissTransfer (non attivo)")
+        self.chk_cloud_swiss = ctk.CTkCheckBox(canali, text=t("SwissTransfer (non attivo)"))
         self.chk_cloud_swiss.grid(row=1, column=1, padx=10, pady=6, sticky="w")
 
         ctk.CTkLabel(
             scroll,
             text=(
-                "Telegram e Dropbox sono operativi. Google Drive, Meta e SwissTransfer "
-                "sono predisposti ma non ancora attivi: l'invio viene saltato senza errori."
+                t("Telegram e Dropbox sono operativi. Google Drive, Meta e SwissTransfer "
+                "sono predisposti ma non ancora attivi: l'invio viene saltato senza errori.")
             ),
             font=ctk.CTkFont(size=11), text_color="#9aa0a6", wraplength=900, justify="left",
         ).grid(row=riga + 1, column=0, columnspan=3, padx=8, pady=(0, 10), sticky="w")
@@ -6904,8 +7021,8 @@ class FranchettiApp(ctk.CTk):
 
         barra = ctk.CTkFrame(tab, fg_color="transparent")
         barra.grid(row=1, column=0, sticky="ew", padx=6, pady=(0, 6))
-        ctk.CTkButton(barra, text="Svuota log", width=120, command=self.svuota_log).pack(side="left")
-        ctk.CTkButton(barra, text="Salva log su file", width=150, command=self.salva_log).pack(side="left", padx=8)
+        ctk.CTkButton(barra, text=t("Svuota log"), width=120, command=self.svuota_log).pack(side="left")
+        ctk.CTkButton(barra, text=t("Salva log su file"), width=150, command=self.salva_log).pack(side="left", padx=8)
 
     # ============================================================ EVENTI UI
     def scrivi_log(self, messaggio):
@@ -6940,7 +7057,10 @@ class FranchettiApp(ctk.CTk):
                 f.write(self.txt_log.get("1.0", "end"))
             self.scrivi_log(f"Log salvato in {percorso}")
         except Exception as e:
-            messagebox.showerror("Errore", f"Impossibile salvare il log:\n{e}")
+            messagebox.showerror(
+                t("Errore"),
+                t("Impossibile salvare il log:\n{errore}", errore=e),
+            )
 
     def _invalida_analisi(self):
         """Evita di riusare un piano per-file dopo un cambio di sorgente."""
@@ -6966,7 +7086,7 @@ class FranchettiApp(ctk.CTk):
     def seleziona_file_sorgente(self):
         files = filedialog.askopenfilenames(
             initialdir=self._ultima_cartella,
-            title="Seleziona file RAW",
+            title=t("Seleziona file RAW"),
             filetypes=[
                 ("File RAW", _pattern_dialogo(RAW_ESTENSIONI)),
                 ("Immagini", _pattern_dialogo(IMMAGINI_ESTENSIONI)),
@@ -6991,7 +7111,7 @@ class FranchettiApp(ctk.CTk):
 
     def seleziona_logo(self):
         percorso = filedialog.askopenfilename(
-            title="Seleziona logo PNG", filetypes=[("Immagini PNG", "*.png"), ("Tutti i file", "*.*")]
+            title=t("Seleziona logo PNG"), filetypes=[("Immagini PNG", "*.png"), ("Tutti i file", "*.*")]
         )
         if percorso:
             self.parametri["logo_path"] = percorso
@@ -7016,12 +7136,12 @@ class FranchettiApp(ctk.CTk):
     def apri_cartella_output(self):
         cartella = self.entry_destinazione.get().strip()
         if not cartella or not os.path.isdir(cartella):
-            messagebox.showwarning("Attenzione", "Seleziona prima una cartella di destinazione valida.")
+            messagebox.showwarning(t("Attenzione"), t("Seleziona prima una cartella di destinazione valida."))
             return
         try:
             os.startfile(cartella)  # Windows
         except Exception:
-            messagebox.showinfo("Cartella output", cartella)
+            messagebox.showinfo(t("Cartella output"), cartella)
 
     # ============================================================ PRESET
     def _nomi_preset(self):
@@ -7031,18 +7151,28 @@ class FranchettiApp(ctk.CTk):
             nomi = list(PRESET_BUILTIN)
         return ["Personalizzato"] + nomi
 
+    def _nomi_preset_visibili(self):
+        return [t(nome) for nome in self._nomi_preset()]
+
+    def _preset_interno(self, etichetta):
+        """Riporta l'etichetta visibile al nome interno del preset."""
+        for nome in self._nomi_preset():
+            if t(nome) == etichetta:
+                return nome
+        return etichetta
+
     def _aggiorna_combo_preset(self, selezionato=None):
         if not hasattr(self, "combo_preset"):
             return
-        nomi = self._nomi_preset()
+        nomi = self._nomi_preset_visibili()
         try:
             self.combo_preset.configure(values=nomi)
-            if selezionato and selezionato in nomi:
-                self.combo_preset.set(selezionato)
-            elif self._preset_corrente in nomi:
-                self.combo_preset.set(self._preset_corrente)
+            if selezionato and selezionato in self._nomi_preset():
+                self.combo_preset.set(t(selezionato))
+            elif self._preset_corrente in self._nomi_preset():
+                self.combo_preset.set(t(self._preset_corrente))
             else:
-                self.combo_preset.set("Personalizzato")
+                self.combo_preset.set(t("Personalizzato"))
         except Exception:
             pass
 
@@ -7050,19 +7180,26 @@ class FranchettiApp(ctk.CTk):
         if not hasattr(self, "lbl_preset_info"):
             return
         if not preset:
-            testo = "Personalizzato: i valori restano quelli attuali."
+            testo = t("Personalizzato: i valori restano quelli attuali.")
         else:
-            origine = (
-                "integrato" if preset.get("origine") == "integrato" else "tuo preset"
+            origine = t(
+                "integrato"
+                if preset.get("origine") == "integrato"
+                else "tuo preset"
             )
-            descrizione = preset.get("descrizione") or "Nessuna descrizione."
-            testo = f"{origine} - {descrizione}"
+            descrizione = t(preset.get("descrizione") or "Nessuna descrizione.")
+            testo = t(
+                "{origine} - {descrizione}",
+                origine=origine,
+                descrizione=descrizione,
+            )
         try:
             self.lbl_preset_info.configure(text=testo)
         except Exception:
             pass
 
     def applica_preset(self, nome):
+        nome = self._preset_interno(nome)
         if not nome or nome == "Personalizzato":
             self._preset_corrente = "Personalizzato"
             self._aggiorna_info_preset(None)
@@ -7071,8 +7208,11 @@ class FranchettiApp(ctk.CTk):
         preset = self._preset_store.cerca(nome)
         if not preset:
             messagebox.showwarning(
-                "Preset non trovato",
-                f"Il preset '{nome}' non e' piu' disponibile.",
+                t("Preset non trovato"),
+                t(
+                    "Il preset '{nome}' non e' piu' disponibile.",
+                    nome=nome,
+                ),
                 parent=self,
             )
             self._aggiorna_combo_preset()
@@ -7094,7 +7234,7 @@ class FranchettiApp(ctk.CTk):
                     pass
 
         if "curva_tonale" in look and hasattr(self, "combo_curva"):
-            self.combo_curva.set(look["curva_tonale"])
+            self.combo_curva.set(t(look["curva_tonale"]))
         if "colore_ombre" in look and hasattr(self, "entry_colore_ombre"):
             self.entry_colore_ombre.delete(0, "end")
             self.entry_colore_ombre.insert(0, look["colore_ombre"])
@@ -7143,22 +7283,22 @@ class FranchettiApp(ctk.CTk):
         except Exception:
             pass
         nome = simpledialog.askstring(
-            "Salva preset",
-            "Nome del preset:",
+            t("Salva preset"),
+            t("Nome del preset:"),
             parent=self,
-            initialvalue="Mio preset",
+            initialvalue=t("Mio preset"),
         )
         if not nome:
             return
         descrizione = simpledialog.askstring(
-            "Salva preset",
-            "Descrizione (facoltativa):",
+            t("Salva preset"),
+            t("Descrizione (facoltativa):"),
             parent=self,
         ) or ""
         includi_output = messagebox.askyesno(
-            "Salva preset",
-            "Includere anche formato, dimensioni e qualita' di output?\n\n"
-            "Se scegli No, il preset cambiera' solo il look della foto.",
+            t("Salva preset"),
+            t("Includere anche formato, dimensioni e qualita' di output?\n\n"
+            "Se scegli No, il preset cambiera' solo il look della foto."),
             parent=self,
         )
         try:
@@ -7177,15 +7317,17 @@ class FranchettiApp(ctk.CTk):
             self.scrivi_log(f"Preset salvato: {percorso}")
         except Exception as errore:
             messagebox.showerror(
-                "Errore preset", f"Salvataggio non riuscito:\n{errore}", parent=self
+                t("Errore preset"),
+                t("Salvataggio non riuscito:\n{errore}", errore=errore),
+                parent=self,
             )
 
     def esporta_preset(self):
         nome = getattr(self, "_preset_corrente", "Personalizzato")
         if nome == "Personalizzato":
             messagebox.showinfo(
-                "Esporta preset",
-                "Seleziona prima un preset nell'elenco.",
+                t("Esporta preset"),
+                t("Seleziona prima un preset nell'elenco."),
                 parent=self,
             )
             return
@@ -7205,7 +7347,9 @@ class FranchettiApp(ctk.CTk):
             self.scrivi_log(f"Preset esportato: {percorso}")
         except Exception as errore:
             messagebox.showerror(
-                "Errore preset", f"Esportazione non riuscita:\n{errore}", parent=self
+                t("Errore preset"),
+                t("Esportazione non riuscita:\n{errore}", errore=errore),
+                parent=self,
             )
 
     def importa_preset(self):
@@ -7223,21 +7367,23 @@ class FranchettiApp(ctk.CTk):
             importati, avvisi = self._preset_store.importa(percorso)
         except Exception as errore:
             messagebox.showerror(
-                "Import preset", f"Importazione non riuscita:\n{errore}", parent=self
+                t("Import preset"),
+                t("Importazione non riuscita:\n{errore}", errore=errore),
+                parent=self,
             )
             return
         self._aggiorna_combo_preset()
         messaggio = "Preset importati:\n- " + "\n- ".join(importati)
         if avvisi:
             messaggio += "\n\nAvvisi:\n- " + "\n- ".join(avvisi[:8])
-        messagebox.showinfo("Import preset", messaggio, parent=self)
+        messagebox.showinfo(t("Import preset"), messaggio, parent=self)
         self.scrivi_log("Preset importati: " + ", ".join(importati))
 
     def elimina_preset(self):
         nome = getattr(self, "_preset_corrente", "Personalizzato")
         if nome == "Personalizzato":
             messagebox.showinfo(
-                "Elimina preset", "Seleziona prima un preset personale.", parent=self
+                t("Elimina preset"), t("Seleziona prima un preset personale."), parent=self
             )
             return
         preset = self._preset_store.cerca(nome)
@@ -7245,14 +7391,17 @@ class FranchettiApp(ctk.CTk):
             return
         if preset.get("origine") == "integrato":
             messagebox.showinfo(
-                "Elimina preset",
-                "I preset integrati non si eliminano. Puoi duplicarli e modificare la copia.",
+                t("Elimina preset"),
+                t("I preset integrati non si eliminano. Puoi duplicarli e modificare la copia."),
                 parent=self,
             )
             return
         if not messagebox.askyesno(
-            "Elimina preset",
-            f"Eliminare il preset '{nome}'?\nQuesta azione non tocca le foto.",
+            t("Elimina preset"),
+            t(
+                "Eliminare il preset '{nome}'?\nQuesta azione non tocca le foto.",
+                nome=nome,
+            ),
             parent=self,
         ):
             return
@@ -7264,7 +7413,9 @@ class FranchettiApp(ctk.CTk):
             self.scrivi_log(f"Preset eliminato: {nome}")
         except Exception as errore:
             messagebox.showerror(
-                "Errore preset", f"Eliminazione non riuscita:\n{errore}", parent=self
+                t("Errore preset"),
+                t("Eliminazione non riuscita:\n{errore}", errore=errore),
+                parent=self,
             )
 
     def importa_xmp(self):
@@ -7279,7 +7430,9 @@ class FranchettiApp(ctk.CTk):
             percorso_preset = self._preset_store.salva(preset)
         except Exception as errore:
             messagebox.showerror(
-                "Import XMP", f"Importazione non riuscita:\n{errore}", parent=self
+                t("Import XMP"),
+                t("Importazione non riuscita:\n{errore}", errore=errore),
+                parent=self,
             )
             return
 
@@ -7293,7 +7446,7 @@ class FranchettiApp(ctk.CTk):
         if ignorati:
             dettaglio += "\nVoci note ignorate: " + ", ".join(ignorati)
         dettaglio += "\n\nVuoi applicare subito il preset importato?"
-        applica = messagebox.askyesno("Import XMP (beta)", dettaglio, parent=self)
+        applica = messagebox.askyesno(t("Import XMP (beta)"), dettaglio, parent=self)
         self._aggiorna_combo_preset(preset["nome"])
         self.scrivi_log(
             f"Preset XMP importato: {percorso_preset} ({len(mappati)} voci)"
@@ -7315,7 +7468,9 @@ class FranchettiApp(ctk.CTk):
                 subprocess.Popen(["xdg-open", cartella])
         except Exception as errore:
             messagebox.showerror(
-                "Cartella preset", f"Impossibile aprire la cartella:\n{errore}", parent=self
+                t("Cartella preset"),
+                t("Impossibile aprire la cartella:\n{errore}", errore=errore),
+                parent=self,
             )
 
     # ------------------------------------------------------------ LUT
@@ -7323,7 +7478,7 @@ class FranchettiApp(ctk.CTk):
         if not hasattr(self, "lbl_lut"):
             return
         percorso = str(self.parametri.get("lut_path", "") or "")
-        testo = os.path.basename(percorso) if percorso else "Nessuna LUT"
+        testo = os.path.basename(percorso) if percorso else t("Nessuna LUT")
         try:
             self.lbl_lut.configure(text=testo)
         except Exception:
@@ -7348,6 +7503,17 @@ class FranchettiApp(ctk.CTk):
         self._programma_anteprima()
 
     # ============================================================ CONFIG
+    def _cambia_lingua(self, scelta):
+        codice = "it" if str(scelta).strip().lower().startswith("it") else "en"
+        if codice == lingua_attuale():
+            return
+        salva_lingua(codice)
+        messagebox.showinfo(
+            t("Lingua / Language"),
+            t("La lingua cambierà al prossimo avvio."),
+            parent=self,
+        )
+
     def salva_configurazione(self):
         percorso = filedialog.asksaveasfilename(
             defaultextension=".json", filetypes=[("Configurazione JSON", "*.json")],
@@ -7361,7 +7527,10 @@ class FranchettiApp(ctk.CTk):
                 json.dump(self.parametri, f, indent=2, ensure_ascii=False)
             self.scrivi_log(f"Configurazione salvata: {percorso}")
         except Exception as e:
-            messagebox.showerror("Errore", f"Salvataggio non riuscito:\n{e}")
+            messagebox.showerror(
+                t("Errore"),
+                t("Salvataggio non riuscito:\n{e}", e=e),
+            )
 
     def carica_configurazione(self):
         percorso = filedialog.askopenfilename(filetypes=[("Configurazione JSON", "*.json"), ("Tutti i file", "*.*")])
@@ -7379,7 +7548,10 @@ class FranchettiApp(ctk.CTk):
             self._aggiorna_info_preset(None)
             self.scrivi_log(f"Configurazione caricata: {percorso}")
         except Exception as e:
-            messagebox.showerror("Errore", f"Caricamento non riuscito:\n{e}")
+            messagebox.showerror(
+                t("Errore"),
+                t("Caricamento non riuscito:\n{e}", e=e),
+            )
 
     def _applica_config_alla_ui(self):
         for chiave, valore in self.parametri.items():
@@ -7427,13 +7599,19 @@ class FranchettiApp(ctk.CTk):
             self.entry_copyright_autore.insert(
                 0, self.parametri.get("copyright_autore", "Franchetti")
             )
-        self.combo_posizione.set(self.parametri.get("watermark_posizione", "Basso a destra"))
+        self.combo_posizione.set(
+            t(self.parametri.get("watermark_posizione", "Basso a destra"))
+        )
         self.entry_prefisso.delete(0, "end")
         self.entry_prefisso.insert(0, self.parametri.get("prefisso", ""))
         self.entry_suffisso.delete(0, "end")
         self.entry_suffisso.insert(0, self.parametri.get("suffisso", ""))
-        self.combo_sovrascrittura.set(self.parametri.get("sovrascrittura", "Rinomina"))
-        self.combo_curva.set(self.parametri.get("curva_tonale", "Lineare"))
+        self.combo_sovrascrittura.set(
+            t(self.parametri.get("sovrascrittura", "Rinomina"))
+        )
+        self.combo_curva.set(
+            t(self.parametri.get("curva_tonale", "Lineare"))
+        )
         self.entry_colore_ombre.delete(0, "end")
         self.entry_colore_ombre.insert(0, self.parametri.get("colore_ombre", "#2b4c7e"))
         self.entry_colore_luci.delete(0, "end")
@@ -7611,10 +7789,18 @@ class FranchettiApp(ctk.CTk):
             profilo = self.parametri.get("profilo_prestazioni", "Bilanciato")
             if self.parametri.get("processi_auto", True):
                 processi = self._processi_ui()
-                testo = f"PRESTAZIONI: {profilo} - automatico (max {processi})"
+                testo = t(
+                    "PRESTAZIONI: {profilo} - automatico (max {processi})",
+                    profilo=t(profilo),
+                    processi=processi,
+                )
             else:
                 processi = self._processi_ui()
-                testo = f"PRESTAZIONI: {profilo} - {processi} processi"
+                testo = t(
+                    "PRESTAZIONI: {profilo} - {processi} processi",
+                    profilo=t(profilo),
+                    processi=processi,
+                )
             if hasattr(self, "btn_prestazioni"):
                 self.btn_prestazioni.configure(text=testo)
         except Exception:
@@ -7646,7 +7832,7 @@ class FranchettiApp(ctk.CTk):
 
         finestra = ctk.CTkToplevel(self)
         self._finestra_prestazioni = finestra
-        finestra.title("Prestazioni - Franchetti Raw Converter Pro")
+        finestra.title(t("Prestazioni - Franchetti Raw Converter Pro"))
         finestra.geometry("620x520")
         finestra.minsize(520, 420)
         finestra.transient(self)
@@ -7664,14 +7850,14 @@ class FranchettiApp(ctk.CTk):
 
         ctk.CTkLabel(
             finestra,
-            text="PRESTAZIONI ADATTIVE",
+            text=t("PRESTAZIONI ADATTIVE"),
             font=ctk.CTkFont(size=15, weight="bold"),
         ).grid(row=0, column=0, padx=16, pady=(14, 2), sticky="w")
         ctk.CTkLabel(
             finestra,
             text=(
-                "Il programma misura i core, la RAM e (con il benchmark) i tuoi "
-                "file reali. Gli originali non vengono mai modificati."
+                t("Il programma misura i core, la RAM e (con il benchmark) i tuoi "
+                "file reali. Gli originali non vengono mai modificati.")
             ),
             font=ctk.CTkFont(size=10),
             text_color="#9aa0a6",
@@ -7691,16 +7877,18 @@ class FranchettiApp(ctk.CTk):
         profilo_card = ctk.CTkFrame(finestra)
         profilo_card.grid(row=3, column=0, padx=16, pady=4, sticky="ew")
         profilo_card.grid_columnconfigure(1, weight=1)
-        ctk.CTkLabel(profilo_card, text="Profilo").grid(
+        ctk.CTkLabel(profilo_card, text=t("Profilo")).grid(
             row=0, column=0, padx=(12, 8), pady=(10, 4), sticky="w"
         )
         self._perf_profilo = ctk.CTkComboBox(
             profilo_card,
-            values=list(PROFILI_PRESTAZIONI.keys()),
+            values=[t(nome) for nome in PROFILI_PRESTAZIONI],
             width=190,
             command=self._cambia_profilo_prestazioni,
         )
-        self._perf_profilo.set(self.parametri.get("profilo_prestazioni", "Bilanciato"))
+        self._perf_profilo.set(
+            t(self.parametri.get("profilo_prestazioni", "Bilanciato"))
+        )
         self._perf_profilo.grid(row=0, column=1, padx=(0, 12), pady=(10, 4), sticky="w")
         self._perf_desc = ctk.CTkLabel(
             profilo_card,
@@ -7720,13 +7908,13 @@ class FranchettiApp(ctk.CTk):
         processi_card.grid_columnconfigure(1, weight=1)
         self._perf_auto = ctk.CTkSwitch(
             processi_card,
-            text="Numero processi automatico",
+            text=t("Numero processi automatico"),
             command=self._toggle_processi_auto,
         )
         self._perf_auto.grid(
             row=0, column=0, columnspan=3, padx=12, pady=(10, 4), sticky="w"
         )
-        ctk.CTkLabel(processi_card, text="Processi").grid(
+        ctk.CTkLabel(processi_card, text=t("Processi")).grid(
             row=1, column=0, padx=(12, 8), pady=4, sticky="w"
         )
         self._perf_slider = ctk.CTkSlider(
@@ -7744,8 +7932,8 @@ class FranchettiApp(ctk.CTk):
         ctk.CTkLabel(
             processi_card,
             text=(
-                "Automatico rispetta RAM libera e core fisici/logici. "
-                "Oltre i core fisici il guadagno e' minimo e la RAM sale."
+                t("Automatico rispetta RAM libera e core fisici/logici. "
+                "Oltre i core fisici il guadagno e' minimo e la RAM sale.")
             ),
             font=ctk.CTkFont(size=10),
             text_color="#9aa0a6",
@@ -7759,7 +7947,7 @@ class FranchettiApp(ctk.CTk):
         bench_card.grid_columnconfigure(0, weight=1)
         self._perf_bench_btn = ctk.CTkButton(
             bench_card,
-            text="BENCHMARK SUI MIEI FILE",
+            text=t("BENCHMARK SUI MIEI FILE"),
             height=34,
             fg_color="#2f6f9f",
             hover_color="#3b83b8",
@@ -7768,7 +7956,7 @@ class FranchettiApp(ctk.CTk):
         self._perf_bench_btn.grid(row=0, column=0, padx=12, pady=(10, 4), sticky="ew")
         self._perf_bench_label = ctk.CTkLabel(
             bench_card,
-            text="Mai eseguito: la stima usa valori prudenti.",
+            text=t("Mai eseguito: la stima usa valori prudenti."),
             font=ctk.CTkFont(size=10),
             text_color="#9aa0a6",
             anchor="w",
@@ -7797,7 +7985,7 @@ class FranchettiApp(ctk.CTk):
         self._perf_stato_label.grid(row=3, column=0, padx=12, pady=(0, 10), sticky="w")
 
         ctk.CTkButton(
-            finestra, text="Chiudi", width=120, command=chiudi
+            finestra, text=t("Chiudi"), width=120, command=chiudi
         ).grid(row=6, column=0, padx=16, pady=(8, 14), sticky="e")
 
         self._aggiorna_widget_prestazioni()
@@ -7808,6 +7996,7 @@ class FranchettiApp(ctk.CTk):
             pass
 
     def _cambia_profilo_prestazioni(self, nome):
+        nome = valore_interno(nome, tuple(PROFILI_PRESTAZIONI))
         profilo = PROFILI_PRESTAZIONI.get(nome)
         if not profilo:
             return
@@ -7876,15 +8065,19 @@ class FranchettiApp(ctk.CTk):
         auto = bool(self.parametri.get("processi_auto", True))
         try:
             self._perf_info.configure(
-                text=(
-                    f"CPU: {nuclei_fisici()} fisici / {nuclei_logici()} logici"
-                    f"    RAM libera: {memoria_disponibile_mb() / 1024.0:.1f} GB"
+                text=t(
+                    "CPU: {fisici} fisici / {logici} logici    RAM libera: {ram} GB",
+                    fisici=nuclei_fisici(),
+                    logici=nuclei_logici(),
+                    ram=f"{memoria_disponibile_mb() / 1024.0:.1f}",
                 )
             )
             profilo = self.parametri.get("profilo_prestazioni", "Bilanciato")
-            self._perf_profilo.set(profilo)
+            self._perf_profilo.set(t(profilo))
             self._perf_desc.configure(
-                text=PROFILI_PRESTAZIONI.get(profilo, {}).get("descrizione", "")
+                text=t(
+                    PROFILI_PRESTAZIONI.get(profilo, {}).get("descrizione", "")
+                )
             )
             if auto and not self._perf_auto.get():
                 self._perf_auto.select()
@@ -7907,8 +8100,8 @@ class FranchettiApp(ctk.CTk):
             if self._benchmark_secondi_medio is None:
                 self._perf_stima.configure(
                     text=(
-                        "Stima: esegui il benchmark per misurare il tempo reale "
-                        "sui tuoi file e sul tuo PC."
+                        t("Stima: esegui il benchmark per misurare il tempo reale "
+                        "sui tuoi file e sul tuo PC.")
                     )
                 )
                 return
@@ -7937,9 +8130,13 @@ class FranchettiApp(ctk.CTk):
                 else "1 processo (batch piccolo)"
             )
             self._perf_stima.configure(
-                text=(
-                    f"Stima per {numero_file} file: ~{formatta_durata(secondi)} "
-                    f"({velocita:.1f} file/min, {dettaglio_processi})."
+                text=t(
+                    "Stima per {numero_file} file: ~{durata} "
+                    "({velocita} file/min, {dettaglio}).",
+                    numero_file=numero_file,
+                    durata=formatta_durata(secondi),
+                    velocita=f"{velocita:.1f}",
+                    dettaglio=dettaglio_processi,
                 )
             )
         except Exception:
@@ -7951,7 +8148,7 @@ class FranchettiApp(ctk.CTk):
         sorgente = self.entry_sorgente.get().strip()
         if not sorgente:
             messagebox.showwarning(
-                "Benchmark", "Seleziona prima una cartella o dei file RAW."
+                t("Benchmark"), t("Seleziona prima una cartella o dei file RAW.")
             )
             return
         files = raccogli_file_sorgente(
@@ -7961,7 +8158,7 @@ class FranchettiApp(ctk.CTk):
         )
         if not files:
             messagebox.showwarning(
-                "Benchmark", "Nessun file RAW o immagine trovato nella sorgente."
+                t("Benchmark"), t("Nessun file RAW o immagine trovato nella sorgente.")
             )
             return
 
@@ -7969,9 +8166,9 @@ class FranchettiApp(ctk.CTk):
         parametri = normalizza_parametri(self.parametri)
         self._benchmark_in_corso = True
         try:
-            self._perf_bench_btn.configure(state="disabled", text="BENCHMARK IN CORSO...")
+            self._perf_bench_btn.configure(state="disabled", text=t("BENCHMARK IN CORSO..."))
             self._perf_bench_label.configure(
-                text="Sto elaborando 1-2 file reali in una cartella temporanea..."
+                text=t("Sto elaborando 1-2 file reali in una cartella temporanea...")
             )
         except Exception:
             pass
@@ -7995,16 +8192,19 @@ class FranchettiApp(ctk.CTk):
         self._benchmark_secondi_medio = media if media > 0 else None
         try:
             self._perf_bench_btn.configure(
-                state="normal", text="RIPETI BENCHMARK"
+                state="normal", text=t("RIPETI BENCHMARK")
             )
         except Exception:
             pass
         if self._benchmark_secondi_medio is None:
             return
         processi = self._processi_ui()
-        testo = (
-            f"Misurato: {media:.1f}s per file ({len(risultato.get('secondi', []))} "
-            f"file di prova, 1 processo), ~{60.0 / media:.1f} file/min."
+        testo = t(
+            "Misurato: {media}s per file ({n} file di prova, 1 processo), "
+            "~{velocita} file/min.",
+            media=f"{media:.1f}",
+            n=len(risultato.get("secondi", [])),
+            velocita=f"{60.0 / media:.1f}",
         )
         try:
             self._perf_bench_label.configure(text=testo)
@@ -8017,9 +8217,11 @@ class FranchettiApp(ctk.CTk):
         self._benchmark_in_corso = False
         try:
             self._perf_bench_btn.configure(
-                state="normal", text="BENCHMARK SUI MIEI FILE"
+                state="normal", text=t("BENCHMARK SUI MIEI FILE")
             )
-            self._perf_bench_label.configure(text=f"Benchmark non riuscito: {errore}")
+            self._perf_bench_label.configure(
+                text=t("Benchmark non riuscito: {errore}", errore=errore)
+            )
         except Exception:
             pass
         self.scrivi_log(f"Benchmark non riuscito: {errore}")
@@ -8047,16 +8249,16 @@ class FranchettiApp(ctk.CTk):
     def avvia_analisi(self):
         """Analizza tutti i file e prepara un piano di correzione per ciascuno."""
         if self._batch_attivo:
-            messagebox.showinfo("Analisi", "Attendi la fine della conversione in corso.")
+            messagebox.showinfo(t("Analisi"), t("Attendi la fine della conversione in corso."))
             return
         if self._analisi_in_corso:
-            messagebox.showinfo("Analisi", "L'analisi dei file è già in corso.")
+            messagebox.showinfo(t("Analisi"), t("L'analisi dei file è già in corso."))
             return
 
         sorgente = self.entry_sorgente.get().strip()
         if not sorgente:
             messagebox.showwarning(
-                "Sorgente mancante", "Seleziona una cartella o dei file RAW da analizzare."
+                t("Sorgente mancante"), t("Seleziona una cartella o dei file RAW da analizzare.")
             )
             return
 
@@ -8067,7 +8269,7 @@ class FranchettiApp(ctk.CTk):
         )
         if not files:
             messagebox.showwarning(
-                "Nessun file", "Nessun file RAW o immagine trovato nella sorgente selezionata."
+                t("Nessun file"), t("Nessun file RAW o immagine trovato nella sorgente selezionata.")
             )
             return
 
@@ -8080,8 +8282,10 @@ class FranchettiApp(ctk.CTk):
         self.btn_annulla.configure(state="normal")
         self.chk_usa_analisi.deselect()
         self.progress.set(0)
-        self.lbl_progresso.configure(text=f"Analisi 0 / {len(files)}")
-        self.lbl_stato.configure(text="Analisi file in corso...")
+        self.lbl_progresso.configure(
+            text=t("Analisi 0 / {totale}", totale=len(files))
+        )
+        self.lbl_stato.configure(text=t("Analisi file in corso..."))
         self.scrivi_log(
             f"Analisi Smart Batch avviata: {len(files)} file. Nessun file verrà modificato."
         )
@@ -8110,7 +8314,13 @@ class FranchettiApp(ctk.CTk):
     def _aggiorna_progresso_analisi(self, indice, totale, ok, errori):
         self.progress.set(min(1.0, indice / max(totale, 1)))
         self.lbl_progresso.configure(
-            text=f"Analisi {indice} / {totale}  -  OK: {ok}  Errori: {errori}"
+            text=t(
+                "Analisi {indice} / {totale}  -  OK: {ok}  Errori: {errori}",
+                indice=indice,
+                totale=totale,
+                ok=ok,
+                errori=errori,
+            )
         )
 
     def _fine_analisi(self, risultati, files):
@@ -8146,17 +8356,25 @@ class FranchettiApp(ctk.CTk):
             self.chk_usa_analisi.deselect()
 
         if annullato:
-            testo = f"Analisi annullata - file letti: {ok}, errori: {errori}"
+            testo = t(
+                "Analisi annullata - file letti: {ok}, errori: {errori}",
+                ok=ok,
+                errori=errori,
+            )
             self.lbl_stato.configure(text=testo)
             self.scrivi_log(testo)
         else:
             self.progress.set(1.0)
-            testo = (
-                f"Analisi completata: {ok} file, {da_correggere} da correggere, "
-                f"{puliti} già corrette, {critici} critici"
+            testo = t(
+                "Analisi completata: {ok} file, {da_correggere} da correggere, "
+                "{puliti} già corrette, {critici} critici",
+                ok=ok,
+                da_correggere=da_correggere,
+                puliti=puliti,
+                critici=critici,
             )
             if errori:
-                testo += f", {errori} errori"
+                testo += t(", {errori} errori", errori=errori)
             self.lbl_stato.configure(text=testo)
             self.lbl_progresso.configure(text=testo)
             self.scrivi_log(testo)
@@ -8170,8 +8388,8 @@ class FranchettiApp(ctk.CTk):
             self._mostra_finestra_analisi(risultati, files)
         else:
             messagebox.showinfo(
-                "Analisi",
-                "Nessun file analizzato. Controlla la sorgente e riprova.",
+                t("Analisi"),
+                t("Nessun file analizzato. Controlla la sorgente e riprova."),
             )
 
     def _mostra_finestra_analisi(self, risultati, files):
@@ -8184,7 +8402,7 @@ class FranchettiApp(ctk.CTk):
             self._finestra_analisi = None
 
         finestra = ctk.CTkToplevel(self)
-        finestra.title("Analisi file - Smart Batch")
+        finestra.title(t("Analisi file - Smart Batch"))
         finestra.geometry("1000x620")
         finestra.minsize(820, 420)
         finestra.transient(self)
@@ -8207,18 +8425,20 @@ class FranchettiApp(ctk.CTk):
         )
         ctk.CTkLabel(
             finestra,
-            text=(
-                f"Piano Smart Batch: {len(risultati)} file analizzati, "
-                f"{da_correggere} con correzioni suggerite"
+            text=t(
+                "Piano Smart Batch: {numero_file} file analizzati, "
+                "{correzioni} con correzioni suggerite",
+                numero_file=len(risultati),
+                correzioni=da_correggere,
             ),
             font=ctk.CTkFont(size=14, weight="bold"),
         ).grid(row=0, column=0, padx=12, pady=(10, 4), sticky="w")
         ctk.CTkLabel(
             finestra,
             text=(
-                "Le correzioni sono conservative e per-file. I dettagli già "
+                t("Le correzioni sono conservative e per-file. I dettagli già "
                 "completamente bruciati non sono recuperabili. Deseleziona "
-                "«Usa correzioni per file» nel tab Batch per ignorarle."
+                "«Usa correzioni per file» nel tab Batch per ignorarle.")
             ),
             font=ctk.CTkFont(size=10),
             text_color="#9aa0a6",
@@ -8283,7 +8503,7 @@ class FranchettiApp(ctk.CTk):
                 ).grid(row=riga, column=indice, padx=3, pady=2, sticky="w")
             riga += 1
 
-        ctk.CTkButton(finestra, text="Chiudi", width=140, command=chiudi).grid(
+        ctk.CTkButton(finestra, text=t("Chiudi"), width=140, command=chiudi).grid(
             row=3, column=0, padx=12, pady=(4, 10), sticky="e"
         )
         try:
@@ -8294,26 +8514,29 @@ class FranchettiApp(ctk.CTk):
 
     def avvia_batch(self):
         if self._batch_attivo:
-            messagebox.showinfo("Batch", "Una conversione è già in corso.")
+            messagebox.showinfo(t("Batch"), t("Una conversione è già in corso."))
             return
         if self._analisi_in_corso:
-            messagebox.showinfo("Batch", "Attendi la fine dell'analisi dei file.")
+            messagebox.showinfo(t("Batch"), t("Attendi la fine dell'analisi dei file."))
             return
 
         sorgente = self.entry_sorgente.get().strip()
         destinazione = self.entry_destinazione.get().strip()
 
         if not sorgente:
-            messagebox.showwarning("Sorgente mancante", "Seleziona una cartella o dei file RAW.")
+            messagebox.showwarning(t("Sorgente mancante"), t("Seleziona una cartella o dei file RAW."))
             return
         if not destinazione:
-            messagebox.showwarning("Destinazione mancante", "Seleziona la cartella di destinazione.")
+            messagebox.showwarning(t("Destinazione mancante"), t("Seleziona la cartella di destinazione."))
             return
 
         try:
             os.makedirs(destinazione, exist_ok=True)
         except Exception as e:
-            messagebox.showerror("Errore", f"Impossibile creare la cartella di destinazione:\n{e}")
+            messagebox.showerror(
+                t("Errore"),
+                t("Impossibile creare la cartella di destinazione:\n{e}", e=e),
+            )
             return
 
         self._raccogli_campi()
@@ -8321,7 +8544,7 @@ class FranchettiApp(ctk.CTk):
             sorgente, self.parametri.get("ricorsivo", True), escludi=destinazione
         )
         if not files:
-            messagebox.showwarning("Nessun file", "Nessun file RAW o immagine trovato nella sorgente selezionata.")
+            messagebox.showwarning(t("Nessun file"), t("Nessun file RAW o immagine trovato nella sorgente selezionata."))
             return
 
         self._batch_files = files
@@ -8334,8 +8557,10 @@ class FranchettiApp(ctk.CTk):
         self.btn_analizza.configure(state="disabled")
         self.btn_annulla.configure(state="normal")
         self.progress.set(0)
-        self.lbl_progresso.configure(text=f"0 / {len(files)}")
-        self.lbl_stato.configure(text="Conversione in corso...")
+        self.lbl_progresso.configure(
+            text=t("0 / {totale}", totale=len(files))
+        )
+        self.lbl_stato.configure(text=t("Conversione in corso..."))
         self.scrivi_log(f"Batch avviato: {len(files)} file -> {destinazione}")
 
         params = normalizza_parametri(self.parametri)
@@ -8384,18 +8609,26 @@ class FranchettiApp(ctk.CTk):
 
     def _aggiorna_progresso(self, indice, totale, ok, errori, saltati=0):
         self.progress.set(min(1.0, indice / max(totale, 1)))
-        testo = f"{indice} / {totale}  -  OK: {ok}  Errori: {errori}"
+        testo = t(
+            "{indice} / {totale}  -  OK: {ok}  Errori: {errori}",
+            indice=indice,
+            totale=totale,
+            ok=ok,
+            errori=errori,
+        )
         if saltati:
-            testo += f"  Saltati: {saltati}"
+            testo += t("  Saltati: {saltati}", saltati=saltati)
         if self._batch_inizio is not None and indice > 0:
             trascorso = max(0.1, time.time() - self._batch_inizio)
             media = trascorso / indice
             rimanenti = max(0, totale - indice)
             eta = media * rimanenti
             velocita = 60.0 / max(0.1, media)
-            testo += f"  -  {velocita:.1f} file/min"
+            testo += t("  -  {velocita} file/min", velocita=f"{velocita:.1f}")
             if rimanenti:
-                testo += f"  -  ETA {formatta_durata(eta)}"
+                testo += t(
+                    "  -  ETA {durata}", durata=formatta_durata(eta)
+                )
         self.lbl_progresso.configure(text=testo)
         if self._perf_stato_label is not None:
             try:
@@ -8415,11 +8648,21 @@ class FranchettiApp(ctk.CTk):
             if secondi >= 0.1:
                 durata += f" ({max(0, ok + errori + saltati) / secondi * 60.0:.1f} file/min)"
         if annullato:
-            testo = f"Annullato - OK: {ok}, Errori: {errori}{durata}"
+            testo = t(
+                "Annullato - OK: {ok}, Errori: {errori}{durata}",
+                ok=ok,
+                errori=errori,
+                durata=durata,
+            )
         else:
-            testo = f"Completato - OK: {ok}, Errori: {errori}{durata}"
+            testo = t(
+                "Completato - OK: {ok}, Errori: {errori}{durata}",
+                ok=ok,
+                errori=errori,
+                durata=durata,
+            )
         if saltati:
-            testo += f", Saltati: {saltati}"
+            testo += t(", Saltati: {saltati}", saltati=saltati)
         self.lbl_stato.configure(text=testo)
         self.lbl_progresso.configure(text=testo)
         self.scrivi_log(f"Batch terminato: OK {ok}, errori {errori}, saltati {saltati}{durata}.")
@@ -8433,13 +8676,13 @@ class FranchettiApp(ctk.CTk):
     def annulla_batch(self):
         if self._analisi_in_corso:
             self._cancel_event.set()
-            self.lbl_stato.configure(text="Annullamento analisi in corso...")
+            self.lbl_stato.configure(text=t("Annullamento analisi in corso..."))
             self.scrivi_log("Richiesto annullamento dell'analisi...")
             return
         if not self._batch_attivo:
             return
         self._cancel_event.set()
-        self.lbl_stato.configure(text="Annullamento in corso...")
+        self.lbl_stato.configure(text=t("Annullamento in corso..."))
         self.scrivi_log("Richiesto annullamento del batch...")
 
     # ============================================================ TETHERING
@@ -8452,15 +8695,15 @@ class FranchettiApp(ctk.CTk):
                 pass
             self.observer = None
             self.parametri["tethering_attivo"] = False
-            self.btn_tethering.configure(text="AVVIA MONITORAGGIO CARTELLA", fg_color="#1f7a3d", hover_color="#258c47")
-            self.lbl_stato.configure(text="Monitoraggio disattivato")
+            self.btn_tethering.configure(text=t("AVVIA MONITORAGGIO CARTELLA"), fg_color="#1f7a3d", hover_color="#258c47")
+            self.lbl_stato.configure(text=t("Monitoraggio disattivato"))
             self.scrivi_log("Monitoraggio cartella disattivato.")
             return
 
         self._raccogli_campi()
         cartella = self.parametri.get("wifi_dir", "")
         if not cartella or not os.path.isdir(cartella):
-            messagebox.showwarning("Hot-folder", "Seleziona una cartella Wi-Fi valida da monitorare.")
+            messagebox.showwarning(t("Hot-folder"), t("Seleziona una cartella Wi-Fi valida da monitorare."))
             return
 
         output = self.parametri.get("output_dir") or os.path.join(cartella, "Output_Ottimizzati")
@@ -8473,8 +8716,10 @@ class FranchettiApp(ctk.CTk):
         self.observer.start()
 
         self.parametri["tethering_attivo"] = True
-        self.btn_tethering.configure(text="DISATTIVA MONITORAGGIO", fg_color="#a32a2a", hover_color="#bf3333")
-        self.lbl_stato.configure(text=f"Monitoraggio attivo: {cartella}")
+        self.btn_tethering.configure(text=t("DISATTIVA MONITORAGGIO"), fg_color="#a32a2a", hover_color="#bf3333")
+        self.lbl_stato.configure(
+            text=t("Monitoraggio attivo: {cartella}", cartella=cartella)
+        )
         self.scrivi_log(f"Monitoraggio cartella attivo su {cartella}. Output: {output}")
 
     # ============================================================ SONY WI-FI
@@ -8494,12 +8739,17 @@ class FranchettiApp(ctk.CTk):
                 self._sony = client
                 if "actTakePicture" in api:
                     self._stato_sony(
-                        f"Fotocamera pronta ({len(api)} funzioni disponibili)", "#66bb6a"
+                        t(
+                            "Fotocamera pronta ({n} funzioni disponibili)",
+                            n=len(api),
+                        ),
+                        "#66bb6a",
                     )
                     self._log_threadsafe("Sony: connessione riuscita. Usa SCATTA E SCARICA.")
                 else:
                     self._stato_sony(
-                        "Connessa ma non pronta: apri Smart Remote Control e riprova", "#ffb74d"
+                        t("Connessa ma non pronta: apri Smart Remote Control e riprova"),
+                        "#ffb74d",
                     )
                     self._log_threadsafe(
                         "Sony: la fotocamera e' raggiungibile ma non e' in modalita' remota. "
@@ -8582,8 +8832,8 @@ class FranchettiApp(ctk.CTk):
         client = getattr(self, "_sony", None)
         if client is None:
             messagebox.showwarning(
-                "Sony Wi-Fi",
-                "Prima premi CONNETTI FOTOCAMERA e attendi la conferma di connessione.",
+                t("Sony Wi-Fi"),
+                t("Prima premi CONNETTI FOTOCAMERA e attendi la conferma di connessione."),
             )
             return
         cartella = self.entry_wifi_dir.get().strip()
@@ -8601,11 +8851,17 @@ class FranchettiApp(ctk.CTk):
                     f"Sony: {len(file_ottenuti)} file ricevuti in {cartella}"
                 )
                 self._stato_sony(
-                    f"Fotocamera pronta ({len(client.apis)} funzioni disponibili)", "#66bb6a"
+                    t(
+                        "Fotocamera pronta ({n} funzioni disponibili)",
+                        n=len(client.apis),
+                    ),
+                    "#66bb6a",
                 )
             except Exception as errore:
                 self._log_threadsafe(f"Sony: scatto non riuscito - {errore}")
-                self._stato_sony("Scatto non riuscito: vedi il tab Log", "#ffb74d")
+                self._stato_sony(
+                    t("Scatto non riuscito: vedi il tab Log"), "#ffb74d"
+                )
 
         threading.Thread(target=lavoro, daemon=True).start()
 
@@ -8707,6 +8963,13 @@ if __name__ == "__main__":
         except Exception:
             pass
         sys.exit(0 if esito["errori"] == 0 else 1)
+
+    # La lingua viene scelta una volta sola, prima di costruire la finestra:
+    # al primo avvio segue Windows, poi rispetta la scelta nelle preferenze.
+    try:
+        inizializza_lingua()
+    except Exception as errore:
+        logging.warning("Lingua non inizializzata, resto in italiano: %s", errore)
 
     app = FranchettiApp()
     app.mainloop()
