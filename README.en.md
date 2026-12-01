@@ -5,8 +5,9 @@ photographer. Everything runs on your machine: no account, no telemetry, no
 cloud, no subscription.
 
 **Website:** <https://franchettibiagio.github.io/franchetti-raw-converter-site/>
-**Download (Windows):** <https://www.franchettitv.it/downloads/Franchetti_Raw_Converter_Setup_v2.59.0.exe>
-**Download (Linux, experimental):** <https://www.franchettitv.it/downloads/Franchetti_Raw_Converter_2.58.2_Linux_x86_64.tar.gz>
+**Download (Windows):** <https://github.com/FranchettiBiagio/raw-converter-pro/releases/download/v2.59.0/Franchetti_Raw_Converter_Setup_v2.59.0.exe>
+**Download (portable):** <https://github.com/FranchettiBiagio/raw-converter-pro/releases/download/v2.59.0/FranchettiRawConverterPro.exe>
+**Download (Linux, experimental, 2.58.2 build):** <https://www.franchettitv.it/downloads/Franchetti_Raw_Converter_2.58.2_Linux_x86_64.tar.gz>
 
 *Italiano: [README.md](README.md)*
 
