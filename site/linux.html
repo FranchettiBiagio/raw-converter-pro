@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Linux e macOS — Franchetti Raw Converter Pro</title>
-<meta name="description" content="Scarica Franchetti Raw Converter Pro per Linux — pacchetto pronto, glibc 2.35+, nessun Python da installare — e per macOS con avvio assistito: comandi, requisiti, build dal sorgente, log e problemi comuni. Build sperimentale.">
+<title>Linux e macOS — installare Franchetti Raw Converter Pro</title>
+<meta name="description" content="Guida per installare Franchetti Raw Converter Pro su Linux (pacchetto pronto, glibc 2.35+) e macOS (sorgente con avvio assistito): comandi, requisiti, build dal sorgente, log e problemi comuni. Build Linux sperimentale.">
 <link rel="canonical" href="https://franchettibiagio.github.io/franchetti-raw-converter-site/linux.html" />
 <meta name="theme-color" content="#08090b">
 <meta property="og:site_name" content="Franchetti Raw Converter Pro">
 <meta property="og:locale" content="it_IT">
-<meta property="og:title" content="Linux e macOS — Franchetti Raw Converter Pro">
-<meta property="og:description" content="Pacchetto pronto per Linux e avvio assistito per macOS: comandi, requisiti, build dal sorgente e limiti dichiarati.">
+<meta property="og:title" content="Linux e macOS — installare Franchetti Raw Converter Pro">
+<meta property="og:description" content="Pacchetto pronto per Linux e sorgente con avvio assistito per macOS: comandi, requisiti, build dal sorgente e limiti dichiarati.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://franchettibiagio.github.io/franchetti-raw-converter-site/linux.html">
 <meta property="og:image" content="https://franchettibiagio.github.io/franchetti-raw-converter-site/assets/banner-linux-mac.png">
@@ -19,17 +19,47 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Franchetti Raw Converter Pro ora anche su Linux e macOS: la sezione del sito con i due download">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Linux e macOS — installare Franchetti Raw Converter Pro">
+<meta name="twitter:description" content="Pacchetto pronto per Linux e sorgente con avvio assistito per macOS: comandi, requisiti, build e limiti dichiarati.">
 <meta name="twitter:image" content="https://franchettibiagio.github.io/franchetti-raw-converter-site/assets/banner-linux-mac.png">
 <link rel="icon" href="favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/logo.png">
 <link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Linux e macOS — installare Franchetti Raw Converter Pro",
+  "description": "Guida all'installazione di Franchetti Raw Converter Pro su Linux e macOS: pacchetto pronto, sorgente, requisiti, build e problemi comuni.",
+  "url": "https://franchettibiagio.github.io/franchetti-raw-converter-site/linux.html",
+  "inLanguage": "it",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Franchetti Raw Converter Pro",
+    "url": "https://franchettibiagio.github.io/franchetti-raw-converter-site/"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "Franchetti Raw Converter Pro",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Linux",
+    "softwareVersion": "2.58.2",
+    "downloadUrl": "https://github.com/FranchettiBiagio/raw-converter-pro/releases/download/linux-2.58.2/Franchetti_Raw_Converter_2.58.2_Linux_x86_64.tar.gz",
+    "author": {
+      "@type": "Person",
+      "name": "Biagio Franchetti",
+      "url": "https://github.com/FranchettiBiagio"
+    }
+  }
+}
+</script>
 </head>
 <body>
 
 <header class="nav" id="nav">
   <div class="wrap nav__inner">
     <a class="brand" href="index.html">
-      <img src="assets/logo.png" alt="" width="30" height="30">
+      <img src="assets/logo.png" alt="Franchetti Raw Converter Pro" width="30" height="30">
       Franchetti <span>Raw Converter Pro</span>
     </a>
     <nav class="nav__links" aria-label="Sezioni della guida">
@@ -39,7 +69,7 @@
       <a href="#log">Log</a>
       <a href="#problemi">Problemi</a>
     </nav>
-    <a class="nav__cta" href="https://www.franchettitv.it/downloads/Franchetti_Raw_Converter_2.58.2_Linux_x86_64.tar.gz">Scarica</a>
+    <a class="nav__cta" href="https://github.com/FranchettiBiagio/raw-converter-pro/releases/download/linux-2.58.2/Franchetti_Raw_Converter_2.58.2_Linux_x86_64.tar.gz">Scarica</a>
   </div>
 </header>
 
@@ -51,7 +81,7 @@
       <a class="lx-back" href="index.html">← Torna alla pagina principale</a>
       <div class="lx-hero__inner">
         <span class="eyebrow">Linux e macOS · build sperimentale</span>
-        <h1>Dal sorgente<br>all'<em>immagine</em>.</h1>
+        <h1>Franchetti Raw Converter Pro<br><em>guida a Linux e macOS</em></h1>
         <p>Franchetti Raw Converter Pro è lo stesso programma su ogni sistema. Qui trovi la strada completa per avviarlo su Linux e macOS: cosa scaricare, quali pacchetti servono, come compilare l'eseguibile e cosa fare quando qualcosa non torna.</p>
 
         <div class="lx-hero__logos">
@@ -78,7 +108,7 @@
         </div>
 
         <div class="hero__actions">
-          <a class="btn btn--primary" href="https://www.franchettitv.it/downloads/Franchetti_Raw_Converter_2.58.2_Linux_x86_64.tar.gz">
+          <a class="btn btn--primary" href="https://github.com/FranchettiBiagio/raw-converter-pro/releases/download/linux-2.58.2/Franchetti_Raw_Converter_2.58.2_Linux_x86_64.tar.gz">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>
             Scarica per Linux <small>149,6 MB</small>
           </a>
@@ -120,7 +150,7 @@
               Linux · pacchetto pronto
             </h3>
             <p>Contiene Python e Tk: non serve installare niente. Si scompatta in una cartella qualsiasi e si avvia con tre comandi.</p>
-            <a class="btn btn--primary" href="https://www.franchettitv.it/downloads/Franchetti_Raw_Converter_2.58.2_Linux_x86_64.tar.gz">
+            <a class="btn btn--primary" href="https://github.com/FranchettiBiagio/raw-converter-pro/releases/download/linux-2.58.2/Franchetti_Raw_Converter_2.58.2_Linux_x86_64.tar.gz">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>
               Scarica per Linux
             </a>
@@ -566,7 +596,7 @@ python3 build_exe.py</pre>
           <p>Scarica il pacchetto Linux, estrai l'archivio e apri il primo RAW. Se qualcosa non torna, il log dice dove guardare.</p>
         </div>
         <div class="lx-cta__actions">
-          <a class="btn btn--primary" href="https://www.franchettitv.it/downloads/Franchetti_Raw_Converter_2.58.2_Linux_x86_64.tar.gz">
+          <a class="btn btn--primary" href="https://github.com/FranchettiBiagio/raw-converter-pro/releases/download/linux-2.58.2/Franchetti_Raw_Converter_2.58.2_Linux_x86_64.tar.gz">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>
             Scarica per Linux
           </a>
