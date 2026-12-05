@@ -176,6 +176,8 @@ The Windows installer is not signed with a commercial certificate, and this is s
 ## Documentation
 
 - [FAQ.md](FAQ.md) — common questions and limits.
+- [Illustrated guide (Italian, HTML)](https://franchettibiagio.github.io/raw-converter-pro/guida_illustrata/guida.html) — every screen explained field by field, with numbered procedures.
+- [Illustrated guide (Italian, PDF)](https://franchettibiagio.github.io/raw-converter-pro/guida_illustrata/Guida_Illustrata_2.58.0.pdf) — print-ready A4 version.
 - [GUIDA_COMPLETA.md](GUIDA_COMPLETA.md) — complete Italian guide, every function explained.
 - [CHANGELOG.md](CHANGELOG.md) — version history.
 - [TECHNICAL_SPECS.md](TECHNICAL_SPECS.md) — pipeline and technical details.
