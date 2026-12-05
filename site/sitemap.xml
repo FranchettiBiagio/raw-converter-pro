@@ -3,8 +3,26 @@
   <url>
     <loc>https://franchettibiagio.github.io/franchetti-raw-converter-site/</loc>
     <lastmod>2026-12-05</lastmod>
-    <changefreq>monthly</changefreq>
+    <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://franchettibiagio.github.io/franchetti-raw-converter-site/confronto.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://franchettibiagio.github.io/franchetti-raw-converter-site/tutorial-raw-jpeg-batch.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://franchettibiagio.github.io/franchetti-raw-converter-site/en.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://franchettibiagio.github.io/franchetti-raw-converter-site/linux.html</loc>

@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Franchetti Raw Converter Pro vs darktable, Lightroom e DxO</title>
+<meta name="description" content="Confronto onesto tra Franchetti Raw Converter Pro, darktable, RawTherapee, Lightroom, DxO e Capture One: cosa fa ognuno e dove il nostro programma perde.">
+<link rel="canonical" href="https://franchettibiagio.github.io/franchetti-raw-converter-site/confronto.html" />
+<meta name="theme-color" content="#08090b">
+<meta property="og:site_name" content="Franchetti Raw Converter Pro">
+<meta property="og:locale" content="it_IT">
+<meta property="og:title" content="Confronto con darktable, RawTherapee, Lightroom e DxO">
+<meta property="og:description" content="Cosa fanno gli altri convertitori RAW e cosa fa questo programma, compresi i limiti.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://franchettibiagio.github.io/franchetti-raw-converter-site/confronto.html">
+<meta property="og:image" content="https://franchettibiagio.github.io/franchetti-raw-converter-site/assets/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Franchetti Raw Converter Pro vs darktable, Lightroom e DxO">
+<meta name="twitter:description" content="Cosa fanno darktable, RawTherapee, Lightroom, DxO e Capture One. E cosa fa questo programma, compresi i limiti.">
+<meta name="twitter:image" content="https://franchettibiagio.github.io/franchetti-raw-converter-site/assets/og-image.jpg">
+<link rel="icon" href="assets/logo.png">
+<link rel="apple-touch-icon" href="assets/logo.png">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .cmp-wrap{overflow-x:auto;margin:28px 0 8px;border:1px solid rgba(255,255,255,.12);border-radius:14px}
+  table.cmp{width:100%;border-collapse:collapse;min-width:860px;font-size:.92rem}
+  table.cmp th,table.cmp td{padding:13px 14px;text-align:left;vertical-align:top;border-bottom:1px solid rgba(255,255,255,.08)}
+  table.cmp th{background:rgba(255,255,255,.04);font-weight:600;white-space:nowrap}
+  table.cmp tr:last-child td{border-bottom:0}
+  table.cmp td:first-child{font-weight:600;white-space:nowrap}
+  .yes{color:#7ee0a1}.no{color:#ff9c9c}.part{color:#ffd479}
+  .note{font-size:.86rem;opacity:.75;margin-top:10px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:26px}
+  @media(max-width:760px){.two{grid-template-columns:1fr}}
+  .box{border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:20px 22px}
+  .box h3{margin-top:0}
+  .box ul{margin:0;padding-left:20px}
+  .box li{margin:8px 0}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Confronto con darktable, RawTherapee, Lightroom, DxO e Capture One",
+  "description": "Confronto onesto tra Franchetti Raw Converter Pro, darktable, RawTherapee, Lightroom, DxO PhotoLab, Capture One e XnConvert: cosa fa ognuno, dove il programma perde e dove è diverso.",
+  "inLanguage": "it",
+  "mainEntityOfPage": "https://franchettibiagio.github.io/franchetti-raw-converter-site/confronto.html",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Franchetti Raw Converter Pro",
+    "url": "https://franchettibiagio.github.io/franchetti-raw-converter-site/"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Biagio Franchetti",
+    "url": "https://github.com/FranchettiBiagio"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "Franchetti Raw Converter Pro",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Windows 10, Windows 11, Linux",
+    "softwareVersion": "2.59.0"
+  }
+}
+</script>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap nav__inner">
+    <a class="brand" href="index.html">
+      <img src="assets/logo.png" alt="Franchetti Raw Converter Pro" width="30" height="30">
+      Franchetti <span>Raw Converter Pro</span>
+    </a>
+    <nav class="nav__links" aria-label="Sezioni">
+      <a href="index.html#confronti">Confronti</a>
+      <a href="index.html#motore">Motore</a>
+      <a href="index.html#funzioni">Funzioni</a>
+      <a href="index.html#scarica">Download</a>
+      <a href="linux.html">Linux</a>
+    </nav>
+    <a class="nav__cta" href="https://github.com/FranchettiBiagio/raw-converter-pro/releases/download/v2.59.0/Franchetti_Raw_Converter_Setup_v2.59.0.exe">Scarica</a>
+  </div>
+</header>
+
+<main>
+<section class="section">
+  <div class="wrap">
+    <span class="eyebrow">Confronto</span>
+    <h1>Confronto onesto, senza asterischi</h1>
+    <p class="lead">
+      Questo non è un test comparativo con numeri inventati. È una tabella di cosa fa
+      ogni programma, scritta leggendo la documentazione pubblica e provando il nostro.
+      Dove perdiamo, è scritto sotto: un confronto che nasconde i limiti non serve a nessuno.
+    </p>
+
+    <div class="cmp-wrap">
+      <table class="cmp">
+        <thead>
+          <tr>
+            <th>Programma</th>
+            <th>Licenza</th>
+            <th>Piattaforme</th>
+            <th>Come lavora</th>
+            <th>Catalogo</th>
+            <th>Livelli / maschere</th>
+            <th>Batch</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Franchetti Raw Converter Pro</td>
+            <td>MIT, gratis</td>
+            <td>Windows 10/11 x64; Linux sperimentale</td>
+            <td>Analizza ogni file e costruisce una correzione distinta, reversibile</td>
+            <td class="no">No</td>
+            <td class="no">No</td>
+            <td class="yes">Sì, ricorsivo</td>
+          </tr>
+          <tr>
+            <td>darktable</td>
+            <td>GPL, gratis</td>
+            <td>Windows, Linux, macOS</td>
+            <td>Editor non distruttivo a moduli, con catalogo</td>
+            <td class="yes">Sì</td>
+            <td class="yes">Sì</td>
+            <td class="yes">Sì</td>
+          </tr>
+          <tr>
+            <td>RawTherapee</td>
+            <td>GPL, gratis</td>
+            <td>Windows, Linux, macOS</td>
+            <td>Motore di sviluppo con molti algoritmi, senza catalogo</td>
+            <td class="no">No</td>
+            <td class="part">Parziale</td>
+            <td class="yes">Sì</td>
+          </tr>
+          <tr>
+            <td>Adobe Lightroom Classic</td>
+            <td>Abbonamento</td>
+            <td>Windows, macOS</td>
+            <td>Catalogo, sviluppo, cloud</td>
+            <td class="yes">Sì</td>
+            <td class="yes">Sì, con selezioni</td>
+            <td class="yes">Sì</td>
+          </tr>
+          <tr>
+            <td>DxO PhotoLab</td>
+            <td>Licenza a pagamento</td>
+            <td>Windows, macOS</td>
+            <td>Sviluppo con correzioni ottiche e profili</td>
+            <td class="part">Parziale</td>
+            <td class="part">Parziale</td>
+            <td class="yes">Sì</td>
+          </tr>
+          <tr>
+            <td>Capture One</td>
+            <td>Abbonamento o licenza</td>
+            <td>Windows, macOS</td>
+            <td>Tethering, colore, sessioni</td>
+            <td class="yes">Sì</td>
+            <td class="yes">Sì</td>
+            <td class="yes">Sì</td>
+          </tr>
+          <tr>
+            <td>XnConvert</td>
+            <td>Gratis</td>
+            <td>Windows, Linux, macOS</td>
+            <td>Conversione e ridimensionamento in batch</td>
+            <td class="no">No</td>
+            <td class="no">No</td>
+            <td class="yes">Sì</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">
+      Le informazioni sugli altri programmi sono di carattere generale e possono cambiare
+      con le versioni. Non è una classifica: sono strumenti con scopi diversi.
+    </p>
+
+    <div class="two">
+      <div class="box">
+        <h3>Dove perdiamo, e lo diciamo</h3>
+        <ul>
+          <li><strong>Niente catalogo.</strong> Non gestisce una libreria fotografica: legge cartelle.</li>
+          <li><strong>Niente livelli né maschere.</strong> Non è un editor: non si torna a correggere una zona dopo.</li>
+          <li><strong>Niente GPU.</strong> Tutto su CPU; su batch enormi i programmi con OpenCL possono essere più rapidi.</li>
+          <li><strong>Niente profili Nikon ufficiali.</strong> Usa LibRaw con la matrice colore della fotocamera, non l'SDK del produttore.</li>
+          <li><strong>macOS non compilato.</strong> C'è il sorgente, non un binario provato su hardware Apple.</li>
+          <li><strong>Installer non firmato.</strong> SmartScreen può chiedere conferma; gli hash sono pubblicati.</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>Dove è diverso</h3>
+        <ul>
+          <li><strong>Analisi per file.</strong> Istogramma, clipping reale, colore, incarnati, rumore e ISO: la correzione cambia da foto a foto, e si può rivedere e annullare.</li>
+          <li><strong>Lanczos-3 prima dei filtri.</strong> Denoise e nitidezza lavorano già alla dimensione di consegna.</li>
+          <li><strong>Scrittura atomica.</strong> File temporaneo e sostituzione: un errore non lascia JPEG corrotti e non ferma il batch.</li>
+          <li><strong>Gratis e MIT.</strong> Nessun account, nessuna telemetria, nessun cloud obbligatorio.</li>
+          <li><strong>Originali intatti.</strong> Legge le cartelle in sola lettura.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>Il test dei 5,4 secondi: cosa dice e cosa non dice</h2>
+    <p>
+      Sul nostro RAW di prova da 24 MP ridotto a 3000 px, il profilo <em>Veloce</em>
+      passa da 8,8 a 5,4 secondi (−39%) dopo due modifiche: denoise non-locale a metà
+      risoluzione e stima del rumore campionata. È un dato misurato su una macchina,
+      con un file di prova: non è un confronto con altri programmi e non promette gli
+      stessi tempi sul tuo computer. I profili <em>Bilanciato</em> e <em>Massima qualità</em>
+      restano più lenti, per scelta.
+    </p>
+
+    <h2>Quando conviene usarlo, e quando no</h2>
+    <p>
+      Conviene quando devi portare molte foto dal RAW al JPEG con una correzione sensata
+      per ogni scatto, senza aprire un editor per ognuna. Non conviene se ti serve un
+      catalogo, se lavori a livelli, o se devi fare ritocco locale: in quel caso
+      darktable, RawTherapee o un editor dedicato sono la scelta giusta.
+    </p>
+
+    <p style="margin-top:34px">
+      <a class="btn btn--primary" href="https://github.com/FranchettiBiagio/raw-converter-pro/releases/download/v2.59.0/Franchetti_Raw_Converter_Setup_v2.59.0.exe">Scarica per Windows</a>
+      <a class="btn btn--ghost" href="index.html#scarica">Hash e requisiti</a>
+    </p>
+    <p class="note">
+      Installer non firmato con certificato commerciale. SHA-256:
+      <code>E662B65FB60DFE60A99652FFF1243503366581EC4CFE0F3B6938D1F2E9432F60</code>
+    </p>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <div>
+      <strong>Franchetti Raw Converter Pro</strong><br>
+      Convertitore RAW per Windows e Linux — versione 2.59.0 (build Linux compilata: 2.58.2)
+    </div>
+    <div>
+      <strong>Supporto</strong><br>
+      <a href="mailto:reportage@libero.it">reportage@libero.it</a>
+    </div>
+    <div class="footer__credits">
+      <strong>Confronti</strong><br>
+      Informazioni sugli altri programmi tratte dalla documentazione pubblica.
+      Nessun marchio di terzi è utilizzato a scopo pubblicitario.
+    </div>
+    <div>
+      <strong>© 2026 Franchetti</strong><br>
+      Tutti i diritti riservati.
+    </div>
+  </div>
+</footer>
+
+<script src="os.js"></script>
+</body>
+</html>

@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Convertire RAW in JPEG in batch — guida passo per passo</title>
+<meta name="description" content="Guida pratica per convertire una cartella di RAW in JPEG: profili di qualità, ridimensionamento Lanczos-3, scrittura atomica, log e problemi comuni.">
+<link rel="canonical" href="https://franchettibiagio.github.io/franchetti-raw-converter-site/tutorial-raw-jpeg-batch.html" />
+<link rel="alternate" hreflang="it" href="https://franchettibiagio.github.io/franchetti-raw-converter-site/tutorial-raw-jpeg-batch.html" />
+<meta name="theme-color" content="#08090b">
+<meta property="og:site_name" content="Franchetti Raw Converter Pro">
+<meta property="og:locale" content="it_IT">
+<meta property="og:title" content="Convertire RAW in JPEG in batch — guida passo per passo">
+<meta property="og:description" content="Dalla cartella dei RAW al JPEG: profili, ridimensionamento, scrittura atomica e cosa controllare nel log.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://franchettibiagio.github.io/franchetti-raw-converter-site/tutorial-raw-jpeg-batch.html">
+<meta property="og:image" content="https://franchettibiagio.github.io/franchetti-raw-converter-site/assets/ui-batch.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Convertire RAW in JPEG in batch — guida passo per passo">
+<meta name="twitter:description" content="Dalla cartella dei RAW al JPEG: profili, ridimensionamento, scrittura atomica e cosa controllare nel log.">
+<meta name="twitter:image" content="https://franchettibiagio.github.io/franchetti-raw-converter-site/assets/ui-batch.jpg">
+<link rel="icon" href="assets/logo.png">
+<link rel="apple-touch-icon" href="assets/logo.png">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .tut-wrap{max-width:820px}
+  .tut-step{border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:22px 24px;margin:18px 0}
+  .tut-step h2{margin-top:0}
+  .tut-step .n{display:inline-block;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;opacity:.65;margin-bottom:6px}
+  .tut-fig{margin:22px 0;border:1px solid rgba(255,255,255,.12);border-radius:14px;overflow:hidden}
+  .tut-fig img{display:block;width:100%;height:auto}
+  .tut-fig figcaption{font-size:.85rem;opacity:.72;padding:10px 14px}
+  .tut-note{font-size:.9rem;opacity:.8;border-left:3px solid rgba(255,255,255,.25);padding-left:14px;margin:18px 0}
+  .tut-faq details{border-bottom:1px solid rgba(255,255,255,.1);padding:14px 0}
+  .tut-faq summary{cursor:pointer;font-weight:600}
+  .tut-faq p{margin:10px 0 0;opacity:.9}
+  code{font-size:.92em}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Convertire RAW in JPEG in batch — guida passo per passo",
+  "description": "Guida pratica per convertire una cartella di RAW in JPEG con Franchetti Raw Converter Pro: profili Velocità/Bilanciato/Massima qualità, ridimensionamento Lanczos-3, scrittura atomica, log e problemi comuni.",
+  "inLanguage": "it",
+  "mainEntityOfPage": "https://franchettibiagio.github.io/franchetti-raw-converter-site/tutorial-raw-jpeg-batch.html",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Franchetti Raw Converter Pro",
+    "url": "https://franchettibiagio.github.io/franchetti-raw-converter-site/"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Biagio Franchetti",
+    "url": "https://github.com/FranchettiBiagio"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "Franchetti Raw Converter Pro",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Windows 10, Windows 11, Linux",
+    "softwareVersion": "2.59.0"
+  }
+}
+</script>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap nav__inner">
+    <a class="brand" href="index.html">
+      <img src="assets/logo.png" alt="Franchetti Raw Converter Pro" width="30" height="30">
+      Franchetti <span>Raw Converter Pro</span>
+    </a>
+    <nav class="nav__links" aria-label="Sezioni">
+      <a href="index.html#motore">Motore</a>
+      <a href="index.html#funzioni">Funzioni</a>
+      <a href="confronto.html">Confronto</a>
+      <a href="index.html#scarica">Download</a>
+      <a href="en.html">English</a>
+    </nav>
+    <a class="nav__cta" href="https://github.com/FranchettiBiagio/raw-converter-pro/releases/download/v2.59.0/Franchetti_Raw_Converter_Setup_v2.59.0.exe">Scarica</a>
+  </div>
+</header>
+
+<main>
+<section class="section">
+  <div class="wrap tut-wrap">
+    <span class="eyebrow">Guida</span>
+    <h1>Convertire RAW in JPEG in batch, senza aprire un editor per ogni foto</h1>
+    <p class="lead">
+      Questa guida porta una cartella di RAW a JPEG pronti con Franchetti Raw Converter Pro.
+      Non serve un catalogo e non si toccano gli originali: il programma legge le cartelle in
+      sola lettura e scrive solo i JPEG di destinazione. Tutto gira in locale, su CPU.
+    </p>
+
+    <div class="tut-note">
+      <strong>Prima di iniziare.</strong> Serve Windows 10/11 x64. L'installer non è firmato con
+      un certificato commerciale: SmartScreen può chiedere conferma. Verifica l'hash prima di
+      eseguirlo. SHA-256 dell'installer 2.59.0:
+      <code>E662B65FB60DFE60A99652FFF1243503366581EC4CFE0F3B6938D1F2E9432F60</code>.
+      In PowerShell: <code>Get-FileHash .\Franchetti_Raw_Converter_Setup_v2.59.0.exe -Algorithm SHA256</code>.
+    </div>
+
+    <figure class="tut-fig">
+      <img src="assets/ui-batch.jpg" alt="La finestra del batch: cartella sorgente, destinazione, profilo e coda dei file" loading="lazy" width="1600" height="900">
+      <figcaption>La schermata del batch: a sinistra la cartella sorgente, a destra la destinazione e il profilo di elaborazione.</figcaption>
+    </figure>
+
+    <div class="tut-step">
+      <span class="n">Passo 1</span>
+      <h2>Scegli la cartella sorgente e quella di destinazione</h2>
+      <p>
+        Indica la cartella che contiene i RAW. Il programma la apre in sola lettura e include
+        anche le sottocartelle, se attivi l'opzione ricorsiva. Scegli una destinazione diversa
+        dalla sorgente: così è evidente cosa è stato prodotto e cosa è originale.
+      </p>
+      <p>
+        Se nella cartella ci sono JPEG, PNG, TIFF o WebP oltre ai RAW, puoi decidere se
+        includerli. I formati RAW supportati sono oltre 25 tramite LibRaw 0.21+ (ARW, CR2, CR3,
+        NEF, RAF, ORF, RW2, DNG, PEF, SRW, X3F e altri).
+      </p>
+    </div>
+
+    <div class="tut-step">
+      <span class="n">Passo 2</span>
+      <h2>Scegli il profilo: Veloce, Bilanciato o Massima qualità</h2>
+      <p>
+        I tre profili cambiano quanto tempo il programma dedica a ogni file, non cosa produce
+        in termini di formato. <strong>Veloce</strong> lavora con denoise non-locale a metà
+        risoluzione e stima del rumore campionata; <strong>Bilanciato</strong> e
+        <strong>Massima qualità</strong> restano più lenti, per scelta.
+      </p>
+      <p class="tut-note">
+        Sul nostro RAW di prova da 24 MP ridotto a 3000 px, il profilo Veloce è passato da
+        8,8 a 5,4 secondi (−39%) dopo due modifiche. È un dato misurato su una macchina e un
+        file di prova: non è un confronto con altri programmi e non promette gli stessi tempi
+        sul tuo computer.
+      </p>
+    </div>
+
+    <div class="tut-step">
+      <span class="n">Passo 3</span>
+      <h2>Imposta dimensione, qualità JPEG e metadati</h2>
+      <p>
+        Il ridimensionamento usa Lanczos-3 e avviene <em>prima</em> di denoise e nitidezza:
+        i filtri lavorano sui pixel che consegnerai, non su un'anteprima. Scegli il lato lungo
+        in pixel e la qualità JPEG; per la stampa conviene restare alti, per il web si può
+        scendere senza toccare la nitidezza percepita.
+      </p>
+      <p>
+        EXIF e IPTC vengono conservati. Se ti servono, puoi aggiungere un testo di copyright
+        nei metadati e un watermark leggibile.
+      </p>
+    </div>
+
+    <div class="tut-step">
+      <span class="n">Passo 4</span>
+      <h2>Avvia il batch e controlla il log</h2>
+      <p>
+        Premi «Avvia conversione batch». Ogni file viene analizzato a metà risoluzione
+        (istogramma, clipping reale, contrasto, colore, incarnati, rumore, ISO) e riceve una
+        correzione distinta e reversibile. Il piano si può rivedere prima di applicarlo.
+      </p>
+      <p>
+        La scrittura è atomica: il programma scrive un file temporaneo e poi lo sostituisce.
+        Se un file fallisce, non lascia un JPEG corrotto e non ferma la coda. Il log dice
+        quale file ha fallito e perché.
+      </p>
+    </div>
+
+    <div class="tut-step">
+      <span class="n">Se qualcosa non torna</span>
+      <h2>Problemi comuni, in ordine di frequenza</h2>
+      <ul>
+        <li><strong>SmartScreen blocca l'installer.</strong> È atteso: l'installer non è firmato. Verifica l'hash e scegli «Ulteriori informazioni» → «Esegui comunque».</li>
+        <li><strong>Un RAW non viene letto.</strong> Può essere un formato o una variante non ancora coperta da LibRaw. Il log lo segnala; il batch prosegue sugli altri file.</li>
+        <li><strong>Il colore non convince.</strong> Il programma usa LibRaw con la matrice colore della fotocamera, non l'SDK del produttore: non promette la resa del software Nikon/Canon/Sony. Il confronto va fatto sullo stesso file, non a memoria.</li>
+        <li><strong>Il batch è lento.</strong> Prova il profilo Veloce e riduci il lato lungo. Non c'è accelerazione GPU: tutto gira su CPU.</li>
+        <li><strong>La cartella di destinazione è piena.</strong> Il programma non cancella gli originali e non comprime la destinazione: libera spazio prima di un batch grande.</li>
+      </ul>
+    </div>
+
+    <h2>Domande frequenti</h2>
+    <div class="tut-faq">
+      <details>
+        <summary>I miei RAW vengono modificati?</summary>
+        <p>No. Le cartelle sorgente sono aperte in sola lettura; vengono scritti solo i JPEG di destinazione.</p>
+      </details>
+      <details>
+        <summary>Serve un account o una connessione?</summary>
+        <p>No. Nessun account, nessuna telemetria, nessun cloud obbligatorio. La connessione serve solo per scaricare il programma.</p>
+      </details>
+      <details>
+        <summary>Posso usarlo per lavoro?</summary>
+        <p>Sì. La licenza è MIT: uso personale e commerciale, senza abbonamento.</p>
+      </details>
+      <details>
+        <summary>Gestisce un catalogo o livelli?</summary>
+        <p>No. Non è un editor: lavora su cartelle, non ha catalogo, maschere o correzioni locali. Per quello servono darktable, RawTherapee o un editor dedicato.</p>
+      </details>
+      <details>
+        <summary>Perché l'installer non è firmato?</summary>
+        <p>La firma con un certificato commerciale ha un costo annuale che il progetto non sostiene ancora. Gli hash SHA-256 sono pubblicati nella release e in <code>SHA256SUMS.txt</code>; il sorgente è pubblico.</p>
+      </details>
+    </div>
+
+    <p style="margin-top:34px">
+      <a class="btn btn--primary" href="https://github.com/FranchettiBiagio/raw-converter-pro/releases/download/v2.59.0/Franchetti_Raw_Converter_Setup_v2.59.0.exe">Scarica per Windows</a>
+      <a class="btn btn--ghost" href="index.html#scarica">Hash e requisiti</a>
+    </p>
+    <p class="tut-note">
+      Installer non firmato con certificato commerciale. SHA-256:
+      <code>E662B65FB60DFE60A99652FFF1243503366581EC4CFE0F3B6938D1F2E9432F60</code>.
+      Portatile: 100.315.450 byte, SHA-256
+      <code>11CD7498035A37727A90F6EEC4EADCDD71C39BFDC4B4A6EF95503CA5D609D6D8</code>.
+    </p>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <div>
+      <strong>Franchetti Raw Converter Pro</strong><br>
+      Convertitore RAW per Windows e Linux — versione 2.59.0 (build Linux compilata: 2.58.2)
+    </div>
+    <div>
+      <strong>Supporto</strong><br>
+      <a href="mailto:reportage@libero.it">reportage@libero.it</a>
+    </div>
+    <div class="footer__credits">
+      <strong>Guida</strong><br>
+      Passaggi verificati sul programma 2.59.0. I tempi citati sono misurati su un file di prova, non su altri programmi.
+    </div>
+    <div>
+      <strong>© 2026 Franchetti</strong><br>
+      Tutti i diritti riservati.
+    </div>
+  </div>
+</footer>
+
+<script src="os.js"></script>
+</body>
+</html>
