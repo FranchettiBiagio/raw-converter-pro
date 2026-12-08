@@ -53,6 +53,19 @@ The Windows installer is **not code-signed** with a commercial certificate. A SH
 | **Watermark and copyright** | Proportional watermark, EXIF/IPTC copyright written into the output |
 | **English and Italian UI** | Complete English interface, chosen automatically from the Windows language |
 
+### Nikon NEF compression
+
+Not every `.nef` is the same file, and the difference matters here:
+
+| NEF type | Opens? |
+| --- | --- |
+| Uncompressed, or lossless compressed | Yes |
+| **HE / HE\*** (High Efficiency, lossy) | **No, not in this version** |
+
+HE and HE\* are Nikon's own lossy compression (Z6 III, Z8, Z9, Z50 II, Z5 II and others). The application reads RAW files through `rawpy`, which wraps LibRaw, and no **stable** LibRaw release decodes them. The support exists only in the LibRaw 202611 development snapshot, for four bodies (Z6 III, Z8, Z9, Zf), and `rawpy` builds its stable releases only against stable LibRaw releases.
+
+If your camera writes HE or HE\*, convert those files to standard NEF with Nikon NX Studio first, or set the camera to NEF standard or lossless compressed. Every other NEF opens normally.
+
 ### Supported RAW formats
 
 The application accepts **27 RAW extensions** through `rawpy`/LibRaw:
@@ -75,6 +88,7 @@ JPEG, PNG, TIFF and WebP. Since version 2.59.0, `0 = original` writes at the ful
 Said up front, so nobody is surprised:
 
 - It is **not a layered editor**: no masks, brushes or compositing.
+- It does **not open Nikon NEF HE / HE\*** (high-efficiency compression). See [Nikon NEF compression](#nikon-nef-compression).
 - It does **not manage a library or catalogue**: it works on folders.
 - There is **no cloud sync** and no mobile app.
 - The **macOS package is source with an assisted launcher**, not a native build tested on Apple hardware. It is not advertised as a macOS release.

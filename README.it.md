@@ -264,6 +264,8 @@ Telegram e Dropbox vengono eseguiti al completamento di ogni elaborazione; i can
 | **Universale** | DNG |
 | **Altri** | PEF, SRW, X3F, 3FR, FFF, RWL, DCR, K25, KDC, MOS, MRW |
 
+> **NEF HE / HE\* (alta efficienza): non supportati in questa versione.** Non tutti i `.nef` sono uguali. I file HE e HE\* usano una compressione lossy proprietaria Nikon (Z6 III, Z8, Z9, Z50 II, Z5 II e altre) che nessuna release **stabile** di LibRaw decodifica: il supporto esiste solo nello snapshot di sviluppo LibRaw 202611, per quattro corpi (Z6 III, Z8, Z9, Zf). Nel frattempo vanno convertiti con Nikon NX Studio, oppure si scatta in NEF standard o lossless compresso. Tutti gli altri NEF si aprono normalmente.
+
 *Basato su **rawpy/LibRaw 0.21+**: usa **AHD** (qualità 3) per i sensori Bayer e **AAHD** (qualità 12) per Fujifilm X-Trans; WB e matrice colore vengono letti dalla fotocamera. Il Log indica algoritmo e fallback usati.*
 
 ---

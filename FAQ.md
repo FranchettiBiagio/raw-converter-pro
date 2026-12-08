@@ -40,6 +40,13 @@ Tk, poi `pip install -r requirements.txt` e `python3 main.py`. Istruzioni:
 - Adobe/Universale: DNG
 - Pentax: PEF, Samsung: SRW, Sigma: X3F, Hasselblad: 3FR, Imacon: FFF, Leica: RWL, Kodak: DCR/K25/KDC, Leaf: MOS, Minolta: MRW
 
+### D: Perché i miei NEF HE / HE\* non si aprono?
+**R:** Perché non tutti i `.nef` sono lo stesso formato. Nikon scrive i NEF in tre modi: non compresso, compresso senza perdita e **HE / HE\*** (*High Efficiency*, compressione lossy proprietaria usata da Z6 III, Z8, Z9, Z50 II, Z5 II e altre).
+
+I file HE e HE\* non sono decodificati da **nessuna release stabile di LibRaw**, la libreria che il programma usa tramite `rawpy`. Il supporto esiste solo nello snapshot di sviluppo LibRaw 202611, limitato a quattro corpi (Z6 III, Z8, Z9, Zf), e `rawpy` compila le proprie release stabili solo contro release stabili di LibRaw: quindi non è attivabile senza consegnare un binario compilato a mano.
+
+Nel frattempo: converti i file HE / HE\* in NEF standard con **Nikon NX Studio**, oppure imposta la fotocamera su NEF standard o lossless compresso. Tutti gli altri NEF si aprono normalmente.
+
 ### D: Come vengono calibrati i colori delle diverse fotocamere?
 **R:** rawpy/LibRaw legge **bilanciamento del bianco** e **matrice colore** dalla fotocamera e converte in sRGB. Con Fujifilm viene usato **AAHD 12**; con gli altri marchi **AHD 3**. Se la versione di rawpy non espone il flag `use_camera_matrix`, LibRaw applica comunque il profilo camera predefinito quando il WB camera è attivo.
 
