@@ -47,6 +47,7 @@ from i18n import (
     salva_lingua,
     set_lingua,
     t,
+    traduci_log,
     valore_interno,
 )
 
@@ -7059,6 +7060,7 @@ class FranchettiApp(ctk.CTk):
 
     # ============================================================ EVENTI UI
     def scrivi_log(self, messaggio):
+        messaggio = traduci_log(messaggio)
         riga = f"[{time.strftime('%H:%M:%S')}] {messaggio}\n"
         try:
             self.txt_log.configure(state="normal")

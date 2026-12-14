@@ -15,6 +15,7 @@ from __future__ import annotations
 import json
 import logging
 import os
+import re
 import sys
 
 LINGUE_SUPPORTATE = ("it", "en")
@@ -534,6 +535,48 @@ CATALOGO_EN: dict[str, str] = {
         "Careful: highlights that are completely burnt contain no detail and cannot be recovered.",
     "Analisi non riuscita su {nome}: {errore}":
         "Analysis failed on {nome}: {errore}",
+    "Elaborazione sequenziale: batch piccolo, il pool multi-processo costerebbe piu' del lavoro risparmiato.":
+        "Sequential processing: small batch, a multi-process pool would cost more than the work it saves.",
+    "Elaborazione sequenziale.": "Sequential processing.",
+    "Il batch usa i thread invece di processi separati: su Linux l'eseguibile impacchettato non e' affidabile con il multiprocessing.":
+        "The batch uses threads instead of separate processes: on Linux the packaged executable is not reliable with multiprocessing.",
+    "Batch annullato dall'utente.": "Batch cancelled by the user.",
+    "Smart Batch: nessuna analisi valida per i file selezionati; uso le impostazioni globali.":
+        "Smart Batch: no valid analysis for the selected files; using the global settings.",
+    "Bilanciamento automatico della luminosita' e vividezza applicati":
+        "Automatic brightness and vividness applied",
+    "LUT rimossa.": "LUT removed.",
+    "Wi-Fi FTP: copyright attivo.": "Wi-Fi FTP: copyright on.",
+    "Wi-Fi FTP: copyright disattivato.": "Wi-Fi FTP: copyright off.",
+    "Copyright nei metadati EXIF/IPTC attivo.":
+        "Copyright in EXIF/IPTC metadata on.",
+    "Copyright nei metadati EXIF/IPTC disattivato.":
+        "Copyright in EXIF/IPTC metadata off.",
+    "Galleria cliente attiva.": "Client gallery on.",
+    "Galleria cliente disattivata.": "Client gallery off.",
+    "Invio automatico ai cloud attivo.": "Automatic cloud dispatch on.",
+    "Invio automatico ai cloud disattivato.": "Automatic cloud dispatch off.",
+    "Dati Wi-Fi FTP copiati negli appunti.":
+        "Wi-Fi FTP details copied to the clipboard.",
+    "Correzioni rapide annullate: parametri ripristinati.":
+        "Quick corrections reset: parameters restored.",
+    "Nessuna correzione rapida da annullare.": "No quick correction to reset.",
+    "Protezione luci attiva.": "Highlight protection on.",
+    "Protezione luci disattivata.": "Highlight protection off.",
+    "Parametri di sviluppo ripristinati ai valori di default.":
+        "Development parameters restored to defaults.",
+    "Processi: automatici (RAM e core).": "Processes: automatic (RAM and cores).",
+    "Monitoraggio cartella disattivato.": "Folder monitoring off.",
+    "Richiesto annullamento dell'analisi...": "Analysis cancellation requested...",
+    "Richiesto annullamento del batch...": "Batch cancellation requested...",
+    "Sony: ricerca della fotocamera in corso...": "Sony: searching for the camera...",
+    "Sony: connessione riuscita. Usa SCATTA E SCARICA.":
+        "Sony: connected. Use SHOOT AND DOWNLOAD.",
+    "Sony: la fotocamera e' raggiungibile ma non e' in modalita' remota. Sulla A7S apri Smart Remote Control e premi di nuovo CONNETTI.":
+        "Sony: the camera is reachable but not in remote mode. On the A7S open Smart Remote Control and press CONNECT again.",
+    "Sony: controlla di essere collegato al Wi-Fi DIRECT-xxxx:ILCE-7S e che l'app Smart Remote Control sia aperta sulla fotocamera.":
+        "Sony: check that you are connected to Wi-Fi DIRECT-xxxx:ILCE-7S and that the Smart Remote Control app is open on the camera.",
+    "Sony: scatto in corso...": "Sony: shooting...",
 }
 
 
@@ -677,3 +720,94 @@ def t(testo: str, **valori) -> str:
             # dentro un dialogo d'errore.
             logging.warning("Segnaposto non valido nella traduzione: %s", testo[:80])
     return valore
+
+
+# ---------------------------------------------------------------------------
+# Log
+# ---------------------------------------------------------------------------
+# I messaggi di log sono testo libero, costruito con percorsi, nomi di file e
+# numeri: non si possono tradurre per chiave esatta come le etichette. Prima
+# si cerca la corrispondenza esatta nel catalogo (per i messaggi fissi), poi
+# si prova qualche schema. Gli schemi sono ancorati all'inizio e alla fine,
+# così un nome di file non può essere scambiato per un messaggio.
+SCHEMI_LOG: tuple[tuple[str, str], ...] = (
+    (r"^Cloud (.+): inviato$", "Cloud {0}: sent"),
+    (r"^Cloud (.+): saltato$", "Cloud {0}: skipped"),
+    (r"^Cloud: errore di invio \((.*)\)$", "Cloud: send error ({0})"),
+    (r"^Saltato \(esiste\): (.+)$", "Skipped (exists): {0}"),
+    (r"^Smart Batch: correzioni per-file applicate a (\d+) file\.$",
+     "Smart Batch: per-file corrections applied to {0} files."),
+    (r"^Smart Batch: uso il piano per-file su (\d+) file\.$",
+     "Smart Batch: using the per-file plan for {0} files."),
+    (r"^Elaborazione parallela: (\d+) processi \(profilo (.+), (\d+) core fisici / (\d+) logici\)\.$",
+     "Parallel processing: {0} processes (profile {1}, {2} physical cores / {3} logical)."),
+    (r"^Elaborazione parallela: (\d+) thread \(profilo (.+), (\d+) core fisici / (\d+) logici\)\.$",
+     "Parallel processing: {0} threads (profile {1}, {2} physical cores / {3} logical)."),
+    (r"^ERRORE su (.+?): (.*)$", "ERROR on {0}: {1}"),
+    (r"^OK: (.+)$", "OK: {0}"),
+    (r"^Batch avviato: (\d+) file -> (.+)$", "Batch started: {0} files -> {1}"),
+    (r"^Sorgente: (.+)$", "Source: {0}"),
+    (r"^Destinazione: (.+)$", "Destination: {0}"),
+    (r"^Selezionati (\d+) file\.$", "Selected {0} files."),
+    (r"^Anteprima non disponibile: (.*)$", "Preview unavailable: {0}"),
+    (r"^Avvio sviluppo: (.+)$", "Development start: {0}"),
+    (r"^Ridimensionato a (\d+)x(\d+) px$", "Resized to {0}x{1} px"),
+    (r"^Salvato: (.+)$", "Saved: {0}"),
+    (r"^Preset XMP importato: (.+) \((\d+) voci\)$",
+     "XMP preset imported: {0} ({1} entries)"),
+    (r"^Preset importati: (.+)$", "Presets imported: {0}"),
+    (r"^Preset applicato: (.+)$", "Preset applied: {0}"),
+    (r"^Preset salvato: (.+)$", "Preset saved: {0}"),
+    (r"^Preset esportato: (.+)$", "Preset exported: {0}"),
+    (r"^Preset eliminato: (.+)$", "Preset deleted: {0}"),
+    (r"^LUT selezionata: (.+)$", "LUT selected: {0}"),
+    (r"^Configurazione salvata: (.+)$", "Configuration saved: {0}"),
+    (r"^Configurazione caricata: (.+)$", "Configuration loaded: {0}"),
+    (r"^Log salvato in (.+)$", "Log saved to {0}"),
+    (r"^Logo caricato: (.+)$", "Logo loaded: {0}"),
+    (r"^Hot-folder Wi-Fi: (.+)$", "Wi-Fi hot folder: {0}"),
+    (r"^Wi-Fi FTP non avviato: (.*)$", "Wi-Fi FTP not started: {0}"),
+    (r"^Profilo prestazioni: (.+)\. Denoise e nitidezza aggiornati; il numero di processi resta adattivo\.$",
+     "Performance profile: {0}. Denoise and sharpening updated; the number of processes stays adaptive."),
+    (r"^Processi: (\d+) scelti a mano\.$", "Processes: {0} chosen manually."),
+    (r"^Benchmark completato\. (.*)$", "Benchmark completed. {0}"),
+    (r"^Benchmark non riuscito: (.*)$", "Benchmark failed: {0}"),
+    (r"^Benchmark: (.+) elaborato in ([\d.]+)s \((.+)\)$",
+     "Benchmark: {0} processed in {1}s ({2})"),
+    (r"^Monitoraggio cartella attivo su (.+)\. Output: (.+)$",
+     "Folder monitoring on {0}. Output: {1}"),
+    (r"^Sony: connessione fallita - (.*)$", "Sony: connection failed - {0}"),
+    (r"^Sony: (\d+) file ricevuti in (.+)$", "Sony: {0} files received in {1}"),
+    (r"^Sony: scatto non riuscito - (.*)$", "Sony: shot failed - {0}"),
+)
+
+_schemi_log_compilati = None
+
+
+def traduci_log(messaggio: str) -> str:
+    """Traduce una riga di log per la lingua attiva.
+
+    Usa il catalogo per i messaggi fissi e ``SCHEMI_LOG`` per quelli che
+    contengono percorsi e numeri. Se non riconosce il messaggio lo lascia
+    com'è: meglio una riga in italiano che una riga vuota.
+    """
+    global _schemi_log_compilati
+
+    testo = str(messaggio)
+    if _lingua == "it":
+        return testo
+    esatto = CATALOGO_EN.get(testo)
+    if esatto is not None:
+        return esatto
+    if _schemi_log_compilati is None:
+        _schemi_log_compilati = tuple(
+            (re.compile(schema), tradotto) for schema, tradotto in SCHEMI_LOG
+        )
+    for schema, tradotto in _schemi_log_compilati:
+        trovato = schema.match(testo)
+        if trovato:
+            try:
+                return tradotto.format(*trovato.groups())
+            except (IndexError, KeyError):
+                return testo
+    return testo
