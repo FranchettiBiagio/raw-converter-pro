@@ -3614,14 +3614,37 @@ def genera_galleria_cliente(
         )
     if not schede:
         schede.append(
-            '<p class="vuoto">Le anteprime compariranno qui appena la '
-            "fotocamera invia i primi scatti.</p>"
+            '<p class="vuoto">'
+            + html_lib.escape(
+                t("Le anteprime compariranno qui appena la fotocamera invia i primi scatti.")
+            )
+            + "</p>"
         )
 
-    titolo_html = html_lib.escape(str(titolo or "Selezione cliente"))
+    titolo_html = html_lib.escape(t(str(titolo or "Selezione cliente")))
     sottotitolo_html = html_lib.escape(str(sottotitolo or ""))
+
+    def _per_js(testo):
+        return (
+            testo.replace("\\", "\\\\")
+            .replace("'", "\\'")
+            .replace("\n", "\\n")
+        )
+
+    testi_galleria = {
+        "__LANG__": "en" if lingua_attuale() == "en" else "it",
+        "__SEL_TUTTE__": html_lib.escape(t("Seleziona tutte")),
+        "__DESELEZIONA__": html_lib.escape(t("Deseleziona")),
+        "__COPIA__": html_lib.escape(t("Copia selezione")),
+        "__SCARICA__": html_lib.escape(t("Scarica elenco .txt")),
+        "__SELEZIONATE__": html_lib.escape(t("selezionate")),
+        "__COPIA_FALLITA__": _per_js(t("Copia non riuscita. Elenco:")),
+        "__NESSUNA__": _per_js(t("Nessuna foto selezionata.")),
+        "__COPIATI__": _per_js(t("nomi copiati negli appunti.")),
+        "__NOME_FILE__": _per_js(t("selezione_foto.txt")),
+    }
     modello = """<!DOCTYPE html>
-<html lang="it">
+<html lang="__LANG__">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -3662,11 +3685,11 @@ def genera_galleria_cliente(
   <h1>__TITOLO__</h1>
   <div class="sotto">__SOTTOTITOLO__</div>
   <div class="barra">
-    <button onclick="tutte(true)">Seleziona tutte</button>
-    <button class="secondario" onclick="tutte(false)">Deseleziona</button>
-    <button onclick="copiaSelezione()">Copia selezione</button>
-    <button class="secondario" onclick="scaricaElenco()">Scarica elenco .txt</button>
-    <span id="contatore">0 selezionate</span>
+    <button onclick="tutte(true)">__SEL_TUTTE__</button>
+    <button class="secondario" onclick="tutte(false)">__DESELEZIONA__</button>
+    <button onclick="copiaSelezione()">__COPIA__</button>
+    <button class="secondario" onclick="scaricaElenco()">__SCARICA__</button>
+    <span id="contatore">0 __SELEZIONATE__</span>
   </div>
   <div id="esito"></div>
 </header>
@@ -3681,7 +3704,7 @@ const contatore = document.getElementById('contatore');
 const esito = document.getElementById('esito');
 function aggiorna() {
   const n = caselle.filter(function (c) { return c.checked; }).length;
-  contatore.textContent = n + ' selezionate';
+  contatore.textContent = n + ' __SELEZIONATE__';
 }
 function tutte(valore) {
   caselle.forEach(function (c) { c.checked = valore; });
@@ -3698,14 +3721,14 @@ function copiaVecchio(testo, fatto) {
   document.body.appendChild(area);
   area.select();
   try { document.execCommand('copy'); fatto(); }
-  catch (e) { alert('Copia non riuscita. Elenco:\\n\\n' + testo); }
+  catch (e) { alert('__COPIA_FALLITA__\\n\\n' + testo); }
   document.body.removeChild(area);
 }
 function copiaSelezione() {
   const nomi = nomiSelezionati();
-  if (!nomi.length) { alert('Nessuna foto selezionata.'); return; }
+  if (!nomi.length) { alert('__NESSUNA__'); return; }
   const testo = nomi.join('\\n');
-  function fatto() { esito.textContent = nomi.length + ' nomi copiati negli appunti.'; }
+  function fatto() { esito.textContent = nomi.length + ' __COPIATI__'; }
   if (navigator.clipboard && window.isSecureContext) {
     navigator.clipboard.writeText(testo).then(fatto).catch(function () { copiaVecchio(testo, fatto); });
   } else {
@@ -3714,11 +3737,11 @@ function copiaSelezione() {
 }
 function scaricaElenco() {
   const nomi = nomiSelezionati();
-  if (!nomi.length) { alert('Nessuna foto selezionata.'); return; }
+  if (!nomi.length) { alert('__NESSUNA__'); return; }
   const blob = new Blob([nomi.join('\\n')], { type: 'text/plain;charset=utf-8' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = 'selezione_foto.txt';
+  a.download = '__NOME_FILE__';
   a.click();
   URL.revokeObjectURL(a.href);
 }
@@ -3733,6 +3756,8 @@ aggiorna();
         .replace("__SOTTOTITOLO__", sottotitolo_html)
         .replace("__SCHEDE__", "\n    ".join(schede))
     )
+    for chiave, valore in testi_galleria.items():
+        documento = documento.replace(chiave, valore)
     temporaneo = percorso_html + ".tmp"
     with open(temporaneo, "w", encoding="utf-8") as file_galleria:
         file_galleria.write(documento)
@@ -3978,9 +4003,9 @@ class RicevitoreFTP:
                 self.cartella_anteprime,
                 self.percorso_galleria,
                 titolo="Selezione cliente",
-                sottotitolo=(
-                    "Spunta le foto che vuoi e premi «Copia selezione». "
-                    f"Sessione {self.sessione}."
+                sottotitolo=t(
+                    "Spunta le foto che vuoi e premi «Copia selezione». Sessione {sessione}.",
+                    sessione=self.sessione,
                 ),
             )
         except Exception as errore:

@@ -490,6 +490,20 @@ CATALOGO_EN: dict[str, str] = {
     "Sony Wi-Fi": "Sony Wi-Fi",
     "Prima premi CONNETTI FOTOCAMERA e attendi la conferma di connessione.":
         "First press CONNECT CAMERA and wait for the connection confirmation.",
+    "Selezione cliente": "Client selection",
+    "Spunta le foto che vuoi e premi «Copia selezione». Sessione {sessione}.":
+        "Tick the photos you want and press «Copy selection». Session {sessione}.",
+    "Seleziona tutte": "Select all",
+    "Deseleziona": "Deselect",
+    "Copia selezione": "Copy selection",
+    "Scarica elenco .txt": "Download list .txt",
+    "selezionate": "selected",
+    "Copia non riuscita. Elenco:": "Copy failed. List:",
+    "Nessuna foto selezionata.": "No photos selected.",
+    "nomi copiati negli appunti.": "names copied to the clipboard.",
+    "selezione_foto.txt": "selection.txt",
+    "Le anteprime compariranno qui appena la fotocamera invia i primi scatti.":
+        "Thumbnails will appear here as soon as the camera sends the first shots.",
 }
 
 
