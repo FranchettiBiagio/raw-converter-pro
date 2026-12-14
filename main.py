@@ -1739,7 +1739,13 @@ def analizza_batch(files, log=None, progresso=None, cancel_event=None, max_worke
                 ok += 1
             else:
                 errori += 1
-                nota(f"Analisi non riuscita su {os.path.basename(percorso)}: {risultato.get('errore', '')}")
+                nota(
+                    t(
+                        "Analisi non riuscita su {nome}: {errore}",
+                        nome=os.path.basename(percorso),
+                        errore=risultato.get("errore", ""),
+                    )
+                )
             risultati[percorso] = risultato
             if progresso:
                 try:
@@ -8314,7 +8320,10 @@ class FranchettiApp(ctk.CTk):
         )
         self.lbl_stato.configure(text=t("Analisi file in corso..."))
         self.scrivi_log(
-            f"Analisi Smart Batch avviata: {len(files)} file. Nessun file verrà modificato."
+            t(
+                "Analisi Smart Batch avviata: {numero} file. Nessun file verrà modificato.",
+                numero=len(files),
+            )
         )
 
         threading.Thread(
@@ -8333,7 +8342,7 @@ class FranchettiApp(ctk.CTk):
                 files, log=log, progresso=progresso, cancel_event=self._cancel_event
             )
         except Exception as errore:
-            log(f"Analisi Smart Batch non riuscita: {errore}")
+            log(t("Analisi Smart Batch non riuscita: {errore}", errore=errore))
             risultati = {}
         finally:
             self._coda.put(("analisi_done", risultati, list(files)))
@@ -8407,8 +8416,10 @@ class FranchettiApp(ctk.CTk):
             self.scrivi_log(testo)
             if critici:
                 self.scrivi_log(
-                    "Attenzione: le alte luci già completamente bruciate non "
-                    "contengono dettaglio e non possono essere recuperate."
+                    t(
+                        "Attenzione: le alte luci già completamente bruciate non "
+                        "contengono dettaglio e non possono essere recuperate."
+                    )
                 )
 
         if risultati:
@@ -8493,6 +8504,10 @@ class FranchettiApp(ctk.CTk):
             except (TypeError, ValueError):
                 return str(suggerimenti[chiave])
 
+        def motivo_tradotto(motivo):
+            parti = [parte.strip() for parte in str(motivo or "").split(",")]
+            return ", ".join(t(parte) for parte in parti if parte)
+
         riga = 1
         for percorso in files:
             risultato = risultati.get(percorso)
@@ -8508,8 +8523,8 @@ class FranchettiApp(ctk.CTk):
             suggerimenti = risultato.get("suggerimenti") or {}
             valori = (
                 risultato.get("nome", os.path.basename(percorso)),
-                stato,
-                risultato.get("motivo", ""),
+                t(stato),
+                motivo_tradotto(risultato.get("motivo", "")),
                 valore(suggerimenti, "esposizione", "{:+.2f}"),
                 valore(suggerimenti, "luci"),
                 valore(suggerimenti, "ombre", "{:+.0f}"),

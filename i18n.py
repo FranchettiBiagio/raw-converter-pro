@@ -504,6 +504,36 @@ CATALOGO_EN: dict[str, str] = {
     "selezione_foto.txt": "selection.txt",
     "Le anteprime compariranno qui appena la fotocamera invia i primi scatti.":
         "Thumbnails will appear here as soon as the camera sends the first shots.",
+    "File": "File",
+    "Stato": "Status",
+    "Motivo": "Reason",
+    "EV": "EV",
+    "Contr.": "Contrast",
+    "Colore": "Color",
+    "Rumore": "Noise",
+    "CORREGGI": "FIX",
+    "CRITICO": "CRITICAL",
+    "ERRORE": "ERROR",
+    "OK": "OK",
+    "sottoesposta": "underexposed",
+    "sovraesposta": "overexposed",
+    "luci da proteggere": "highlights to protect",
+    "ombre chiuse": "clipped shadows",
+    "contrasto basso": "low contrast",
+    "contrasto alto": "high contrast",
+    "colore spento": "flat colour",
+    "colore migliorabile": "colour can be improved",
+    "rumore alto": "high noise",
+    "Già bilanciata": "Already balanced",
+    "Analisi non disponibile": "Analysis unavailable",
+    "Analisi Smart Batch avviata: {numero} file. Nessun file verrà modificato.":
+        "Smart Batch analysis started: {numero} files. No file will be modified.",
+    "Analisi Smart Batch non riuscita: {errore}":
+        "Smart Batch analysis failed: {errore}",
+    "Attenzione: le alte luci già completamente bruciate non contengono dettaglio e non possono essere recuperate.":
+        "Careful: highlights that are completely burnt contain no detail and cannot be recovered.",
+    "Analisi non riuscita su {nome}: {errore}":
+        "Analysis failed on {nome}: {errore}",
 }
 
 
