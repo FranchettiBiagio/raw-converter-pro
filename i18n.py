@@ -492,6 +492,8 @@ CATALOGO_EN: dict[str, str] = {
     "Prima premi CONNETTI FOTOCAMERA e attendi la conferma di connessione.":
         "First press CONNECT CAMERA and wait for the connection confirmation.",
     "Selezione cliente": "Client selection",
+    "Spunta le foto che vuoi e premi «Copia selezione». Il fotografo ricevera' l'elenco dei nomi.":
+        "Tick the photos you want and press «Copy selection». The photographer will receive the list of names.",
     "Spunta le foto che vuoi e premi «Copia selezione». Sessione {sessione}.":
         "Tick the photos you want and press «Copy selection». Session {sessione}.",
     "Seleziona tutte": "Select all",

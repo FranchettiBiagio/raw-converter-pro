@@ -22,6 +22,7 @@ import time
 import queue
 import shutil
 import socket
+import subprocess
 import hashlib
 import logging
 import tempfile
@@ -3537,6 +3538,25 @@ class CloudDispatcher:
 # ================================================================================
 # 3b. RICEZIONE FTP DIRETTA DALLA FOTOCAMERA
 # ================================================================================
+def apri_percorso_sistema(percorso):
+    """Apre un file o una cartella con il programma predefinito del sistema.
+
+    Su Windows basta os.startfile; su Linux e macOS serve il comando del
+    desktop (xdg-open / open), altrimenti la galleria non si apre nel browser.
+    """
+    percorso = str(percorso)
+    if os.name == "nt":
+        os.startfile(percorso)
+        return
+    comando = ["open", percorso] if sys.platform == "darwin" else ["xdg-open", percorso]
+    subprocess.Popen(
+        comando,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+        start_new_session=True,
+    )
+
+
 def cartella_tethering_predefinita():
     """Cartella stabile e facile da trovare per originali e anteprime."""
     immagini = os.path.join(os.path.expanduser("~"), "Pictures")
@@ -3629,7 +3649,7 @@ def genera_galleria_cliente(
         )
 
     titolo_html = html_lib.escape(t(str(titolo or "Selezione cliente")))
-    sottotitolo_html = html_lib.escape(str(sottotitolo or ""))
+    sottotitolo_html = html_lib.escape(t(str(sottotitolo or "")))
 
     def _per_js(testo):
         return (
@@ -4730,11 +4750,19 @@ class FranchettiApp(ctk.CTk):
 
     def _apri_recensione_store(self):
         """Apre la scheda dello Store, dove si lascia la recensione."""
+        pagina = "https://apps.microsoft.com/detail/XP9CJZTBCW6VS7"
+        if os.name != "nt":
+            # Fuori da Windows lo Store non esiste: si apre la pagina web.
+            try:
+                apri_percorso_sistema(pagina)
+            except Exception as errore:
+                logging.info("Pagina Store non disponibile: %s", errore)
+            return
         try:
             os.startfile("ms-windows-store://review/?ProductId=XP9CJZTBCW6VS7")
         except OSError:
             try:
-                os.startfile("https://apps.microsoft.com/detail/XP9CJZTBCW6VS7")
+                os.startfile(pagina)
             except OSError as errore:
                 logging.info("Pagina Store non disponibile: %s", errore)
 
@@ -6765,7 +6793,7 @@ class FranchettiApp(ctk.CTk):
     def _apri_cartella_tethering(self, percorso):
         try:
             os.makedirs(percorso, exist_ok=True)
-            os.startfile(percorso)
+            apri_percorso_sistema(percorso)
         except Exception as errore:
             messagebox.showinfo(
                 t("Cartella"),
@@ -6803,7 +6831,7 @@ class FranchettiApp(ctk.CTk):
             )
             return
         try:
-            os.startfile(html)
+            apri_percorso_sistema(html)
         except Exception as errore:
             messagebox.showinfo(
                 t("Galleria"),
@@ -7174,7 +7202,7 @@ class FranchettiApp(ctk.CTk):
             messagebox.showwarning(t("Attenzione"), t("Seleziona prima una cartella di destinazione valida."))
             return
         try:
-            os.startfile(cartella)  # Windows
+            apri_percorso_sistema(cartella)
         except Exception:
             messagebox.showinfo(t("Cartella output"), cartella)
 
@@ -7493,14 +7521,7 @@ class FranchettiApp(ctk.CTk):
         cartella = self._preset_store.cartella
         try:
             os.makedirs(cartella, exist_ok=True)
-            if os.name == "nt":
-                os.startfile(cartella)
-            elif sys.platform == "darwin":
-                import subprocess
-                subprocess.Popen(["open", cartella])
-            else:
-                import subprocess
-                subprocess.Popen(["xdg-open", cartella])
+            apri_percorso_sistema(cartella)
         except Exception as errore:
             messagebox.showerror(
                 t("Cartella preset"),
