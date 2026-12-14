@@ -1992,7 +1992,7 @@ def esegui_batch(
     if compiti and (cancel_event is None or not cancel_event.is_set()):
         percorsi = [compito[1] for compito in compiti]
         processi = processi_per_batch(percorsi, params)
-        profilo = str(params.get("profilo_prestazioni", "Bilanciato"))
+        profilo = t(str(params.get("profilo_prestazioni", "Bilanciato")))
         if processi > 1:
             nota(
                 f"Elaborazione parallela: {processi} "
@@ -4780,15 +4780,22 @@ class FranchettiApp(ctk.CTk):
             text=t("FRANCHETTI RAW CONVERTER PRO"),
             font=ctk.CTkFont(size=18, weight="bold"),
         ).grid(row=0, column=0, padx=(20, 6), pady=10, sticky="w")
-        self.link_recensione = ctk.CTkLabel(
-            header,
-            text=t("Ti è utile? Lascia una recensione nello Store - grazie!"),
-            font=ctk.CTkFont(size=10, underline=True),
-            text_color="#9aa0a6",
-            cursor="hand2",
-        )
-        self.link_recensione.grid(row=0, column=1, padx=(0, 14), pady=(22, 4), sticky="w")
-        self.link_recensione.bind("<Button-1>", lambda _evento: self._apri_recensione_store())
+        self.link_recensione = None
+        if os.name == "nt":
+            # La recensione nello Store ha senso solo per la build Windows.
+            self.link_recensione = ctk.CTkLabel(
+                header,
+                text=t("Ti è utile? Lascia una recensione nello Store - grazie!"),
+                font=ctk.CTkFont(size=10, underline=True),
+                text_color="#9aa0a6",
+                cursor="hand2",
+            )
+            self.link_recensione.grid(
+                row=0, column=1, padx=(0, 14), pady=(22, 4), sticky="w"
+            )
+            self.link_recensione.bind(
+                "<Button-1>", lambda _evento: self._apri_recensione_store()
+            )
         ctk.CTkLabel(
             header,
             text=t(
