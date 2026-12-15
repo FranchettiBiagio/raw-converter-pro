@@ -22,7 +22,7 @@ Built for photographers who deliver hundreds of files per shoot and do not want 
 | --- | --- |
 | **Installer (Windows 10/11 x64)** | [Franchetti_Raw_Converter_Setup_v2.59.0.exe](https://github.com/FranchettiBiagio/raw-converter-pro/releases/download/v2.59.0/Franchetti_Raw_Converter_Setup_v2.59.0.exe) |
 | **Portable executable** | [FranchettiRawConverterPro.exe](https://github.com/FranchettiBiagio/raw-converter-pro/releases/download/v2.59.0/FranchettiRawConverterPro.exe) |
-| **Linux 2.58.2 (experimental)** | [Franchetti_Raw_Converter_2.58.2_Linux_x86_64.tar.gz](https://github.com/FranchettiBiagio/raw-converter-pro/releases/download/linux-2.58.2/Franchetti_Raw_Converter_2.58.2_Linux_x86_64.tar.gz) |
+| **Linux 2.59.0 (experimental)** | [Franchetti_Raw_Converter_2.59.0_Linux_x86_64.tar.gz](https://github.com/FranchettiBiagio/raw-converter-pro/releases/download/linux-2.59.0/Franchetti_Raw_Converter_2.59.0_Linux_x86_64.tar.gz) |
 | **Source code 2.59.0** | [Franchetti_Raw_Converter_Sorgente_2.59.0.zip](https://github.com/FranchettiBiagio/raw-converter-pro/releases/download/v2.59.0/Franchetti_Raw_Converter_Sorgente_2.59.0.zip) |
 | **macOS source / assisted launcher** | [Franchetti_Raw_Converter_macOS_sorgente_2.59.0.zip](https://github.com/FranchettiBiagio/raw-converter-pro/releases/download/v2.59.0/Franchetti_Raw_Converter_macOS_sorgente_2.59.0.zip) |
 | **Preset pack** | [presets_pack.zip](https://github.com/FranchettiBiagio/raw-converter-pro/releases/download/v2.59.0/presets_pack.zip) |
@@ -109,7 +109,7 @@ Said up front, so nobody is surprised:
 
 No .NET Framework, no VC++ redistributables, no administrator rights.
 
-Linux: compiled package 2.58.2, built on Ubuntu 22.04 LTS with glibc 2.35, tested on Ubuntu 22.04, Debian 12 and Linux Mint 22.3 by **Sergio Pedone**. The 2.59.0 source builds the same program with the English interface.
+Linux: compiled package 2.59.0, built on Linux Mint 22.3 Xfce x86_64 with glibc 2.39, so it runs on Mint 22.x and Ubuntu 24.04 or newer; it needs glibc 2.39 and does **not** run on Ubuntu 22.04 or Debian 12. The 2.58.2 package was built and tested on Ubuntu 22.04, Debian 12 and Linux Mint 22.3 by **Sergio Pedone**.
 
 ---
 
@@ -136,11 +136,18 @@ The portable `FranchettiRawConverterPro.exe` does not need installation.
 ### Linux (experimental)
 
 ```bash
-tar xzf Franchetti_Raw_Converter_2.58.2_Linux_x86_64.tar.gz
+tar xzf Franchetti_Raw_Converter_2.59.0_Linux_x86_64.tar.gz
+cd FranchettiRawConverterPro
 ./FranchettiRawConverterPro
 ```
 
-The compiled Linux package is still **2.58.2**. The 2.59.0 source builds the same program with the English interface.
+The package needs **glibc 2.39**: Linux Mint 22.x or Ubuntu 24.04 and newer. On Ubuntu 22.04 or Debian 12 the executable stops with a glibc error; build from source there, or use the 2.58.2 package. Expected SHA-256:
+
+```
+83edcc447a009b9f0fb8dd7b539dbe0f7c61bf75898456f408bd2786090c5998
+```
+
+The interface follows the system language: English on an English system, Italian on an Italian one. You can change it later in **ADVANCED → Language / Lingua**; it applies at the next start. The 2.59.0 source also builds the same program with the English interface, including the client gallery page and the log.
 
 ### macOS (source / assisted launcher)
 
@@ -190,6 +197,7 @@ The Windows installer is not signed with a commercial certificate, and this is s
 ## Documentation
 
 - [FAQ.md](FAQ.md) — common questions and limits.
+- [User Manual (English)](USER_MANUAL.md) — workflow, options, watermark, batch processing and client gallery, written for 2.59.0.
 - [Illustrated guide (Italian, HTML)](https://franchettibiagio.github.io/raw-converter-pro/guida_illustrata/guida.html) — every screen explained field by field, with numbered procedures.
 - [Illustrated guide (Italian, PDF)](https://franchettibiagio.github.io/raw-converter-pro/guida_illustrata/Guida_Illustrata_2.58.0.pdf) — print-ready A4 version.
 - [GUIDA_COMPLETA.md](GUIDA_COMPLETA.md) — complete Italian guide, every function explained.

@@ -117,8 +117,28 @@ corrette non sono byte-identiche.
 - **Portable**: `FranchettiRawConverterPro.exe`
 - **Installer**: `Franchetti_Raw_Converter_Setup_v2.59.0.exe`
 - **Pack preset**: `presets_pack.zip`
+- **Linux x86_64**: `Franchetti_Raw_Converter_2.59.0_Linux_x86_64.tar.gz`
 
 Gli hash SHA-256 sono pubblicati nella pagina della release.
+
+---
+
+## Pacchetto Linux 2.59.0
+
+Il pacchetto compilato per Linux porta lo stesso numero di versione di Windows,
+**2.59.0**, e contiene il programma con l'interfaccia inglese completa: finestre
+avanzate, analisi file, log e pagina della galleria cliente.
+
+- Costruito su **Linux Mint 22.3 Xfce x86_64**, quindi richiede **glibc 2.39**:
+  funziona su Mint 22.x e Ubuntu 24.04 o successivi. Su Ubuntu 22.04 e Debian 12
+  l'eseguibile non parte: lì si compila dal sorgente.
+- Archivio `--onedir` da scompattare, senza installazione e senza Python di
+  sistema: `tar xzf`, si entra nella cartella e si lancia `./FranchettiRawConverterPro`.
+- SHA-256: `83edcc447a009b9f0fb8dd7b539dbe0f7c61bf75898456f408bd2786090c5998`
+- Non firmato: nessun certificato commerciale, come per Windows.
+- Il pacchetto **2.58.2** era stato costruito e provato su Ubuntu 22.04, Debian 12
+  e Linux Mint 22.3 da **Sergio Pedone**: le prove su quelle distribuzioni
+  restano sue, e il ringraziamento resta nel README e nel sito.
 
 ---
 

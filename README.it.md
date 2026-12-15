@@ -417,7 +417,7 @@ Vedi [PRIVACY.md](PRIVACY.md) e [SECURITY.md](SECURITY.md) per dettagli.
 | [Guida Completa in HTML](docs/guida.html) | Versione web della guida, stampabile |
 | [Guida Illustrata 2.58.0](docs/guida_illustrata/guida.html) | **Ogni schermata reale, campo per campo, con 18 figure e procedure numerate** |
 | [Guida Illustrata in PDF](docs/guida_illustrata/Guida_Illustrata_2.58.0.pdf) | Versione A4 pronta da stampare e condividere |
-| [Manuale Utente](USER_MANUAL.md) | Guida completa con screenshot |
+| [Manuale Utente](USER_MANUAL.md) | Manuale completo, **in inglese** (flusso di lavoro, opzioni, watermark, batch, galleria cliente) |
 | [Linux e macOS](LINUX_MACOS.md) | Avvio da sorgente, Tk, build e limiti dichiarati (sperimentale) |
 | [Specifiche Tecniche](TECHNICAL_SPECS.md) | Architettura, algoritmi, formati |
 | [Guida Installazione](INSTALLATION_GUIDE.md) | Deployment enterprise (GPO, Intune) |
@@ -474,6 +474,13 @@ python3 build_exe.py               # cartella dist/FranchettiRawConverterPro/
 
 Istruzioni complete (Tk per ogni distribuzione, primo avvio su macOS, log,
 limiti): **[LINUX_MACOS.md](LINUX_MACOS.md)**.
+
+Il pacchetto compilato per Linux è **2.59.0**, costruito su Linux Mint 22.3
+Xfce x86_64 con glibc 2.39: gira su Mint 22.x e Ubuntu 24.04 o successivi,
+**non** su Ubuntu 22.04 né su Debian 12. SHA-256:
+`83edcc447a009b9f0fb8dd7b539dbe0f7c61bf75898456f408bd2786090c5998`.
+Il pacchetto 2.58.2 era stato costruito e provato su Ubuntu 22.04, Debian 12
+e Linux Mint 22.3 da **Sergio Pedone**.
 
 In sintesi: Python **3.11/3.12** consigliate, `python3-tk` installato, log in
 `~/.local/share/FranchettiRawConverterPro/` (Linux) o
