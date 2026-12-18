@@ -537,6 +537,21 @@ serve a confermare che il binario è quello uscito dalla build.
 
 ---
 
+## 📰 Stampa e comunità
+
+Copertura indipendente e discussione pubblica, in ordine cronologico:
+
+- **8 ottobre 2026 — JuzaPhoto** (forum fotografico italiano): thread pubblico di sei pagine, con test degli utenti e critiche tecniche — <https://www.juzaphoto.com/topic2.php?l=it&t=5375836>
+- **3 dicembre 2026 — JuzaPhoto**: secondo thread sulla versione 2.59.0, sezione software, con domande tecniche e resoconti degli utenti — <https://www.juzaphoto.com/topic2.php?l=it&t=5409354>
+- **4 dicembre 2026 — Nikonland**: presentazione dello sviluppatore e [scheda nel catalogo software](https://www.nikonland.it/index.php?app=nlsoftware&controller=index&do=view&id=11&module=catalog) aggiornata alla 2.59.0 l'8 dicembre 2026 — <https://www.nikonland.it/index.php?/blogs/entry/2777-franchetti-raw-converter-pro-presentazione-dello-sviluppatore/>
+- **9 dicembre 2026 — FOTOnow!/FOTO HITS** (Germania): articolo, incluso anche nella newsletter — <https://www.foto-now.de/news/artikel/kostenloser-raw-konverter-raw-converter-pro-verarbeitet-rohdaten-und-wendet-luts-an/>
+- **14 dicembre 2026 — WindowsForum** (testata in inglese): articolo sulla 2.59.0, che riporta anche i limiti dichiarati — <https://windowsforum.com/news/franchetti-raw-converter-pro-2-59-0-free-windows-batch-editor-adds-english-interface-but-check-copyright-settings.456943/>
+- **15 dicembre 2026 — Photo Review** (Australia): articolo sulla 2.59.0 con la pipeline di elaborazione — <https://www.photoreview.com.au/news/products/new-free-raw-file-converter-released/>
+
+FOTO HITS fa parte di fivemonkeys.group, l'editore di CHIP, DigitalPHOTO e fotocommunity.de. Per l'articolo di FOTO HITS non è stato pagato nulla e il testo non è un comunicato ripreso parola per parola.
+
+---
+
 ## 📄 Licenza
 
 Distribuito sotto licenza **MIT**. Vedi [LICENSE](LICENSE) per testo completo.

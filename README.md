@@ -207,6 +207,21 @@ The Windows installer is not signed with a commercial certificate, and this is s
 
 ---
 
+## Press & community
+
+Independent coverage and public discussion, in chronological order:
+
+- **8 October 2026 — JuzaPhoto** (Italian photography forum): public thread, six pages, with user tests and technical criticism — <https://www.juzaphoto.com/topic2.php?l=it&t=5375836>
+- **3 December 2026 — JuzaPhoto**: second thread on version 2.59.0, software section, with technical questions and user reports — <https://www.juzaphoto.com/topic2.php?l=it&t=5409354>
+- **4 December 2026 — Nikonland**: developer presentation and [software catalogue entry](https://www.nikonland.it/index.php?app=nlsoftware&controller=index&do=view&id=11&module=catalog) updated to 2.59.0 on 8 December 2026 — <https://www.nikonland.it/index.php?/blogs/entry/2777-franchetti-raw-converter-pro-presentazione-dello-sviluppatore/>
+- **9 December 2026 — FOTOnow!/FOTO HITS** (Germany): article, also included in its newsletter — <https://www.foto-now.de/news/artikel/kostenloser-raw-konverter-raw-converter-pro-verarbeitet-rohdaten-und-wendet-luts-an/>
+- **14 December 2026 — WindowsForum** (English-language): article on 2.59.0, including the stated limitations — <https://windowsforum.com/news/franchetti-raw-converter-pro-2-59-0-free-windows-batch-editor-adds-english-interface-but-check-copyright-settings.456943/>
+- **15 December 2026 — Photo Review** (Australia): article on 2.59.0 with the processing pipeline — <https://www.photoreview.com.au/news/products/new-free-raw-file-converter-released/>
+
+FOTOnow!/FOTO HITS is part of fivemonkeys.group, the publisher of CHIP, DigitalPHOTO and fotocommunity.de. No payment was made for the FOTO HITS article, and its text is not a press release reprinted word for word.
+
+---
+
 ## License
 
 MIT — see [LICENSE](LICENSE). Third-party components are listed in [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
