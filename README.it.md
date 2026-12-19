@@ -513,14 +513,16 @@ Contributi benvenuti! Leggi [CONTRIBUTING.md](CONTRIBUTING.md) per linee guida.
 Il progetto ha presentato domanda al programma di firma gratuita di
 **SignPath Foundation** per i progetti open source
 ([SignPath.io](https://signpath.io) · [SignPath Foundation](https://signpath.org)).
-La domanda è in valutazione: **nessuna release è firmata oggi**.
+La domanda **non è stata accolta** (19 dicembre 2026): il programma richiede una
+visibilità pubblica che il progetto non ha ancora. **Nessuna release è firmata
+oggi.**
 
-Se e quando la domanda sarà approvata, le build Windows ufficiali (eseguibile e
-installer) saranno firmate con il certificato di SignPath Foundation, e solo in
-CI, con il workflow
+Le build Windows ufficiali (eseguibile e installer) sono pubblicate non firmate,
+con il loro SHA-256. Se in futuro sarà disponibile un certificato di firma, la
+firma avverrà solo in CI, con il workflow
 [`.github/workflows/windows-release.yml`](.github/workflows/windows-release.yml):
-il binario verrebbe compilato dal sorgente pubblico, inviato a SignPath, firmato
-e poi impacchettato nell'installer.
+il binario verrebbe compilato dal sorgente pubblico, firmato e poi impacchettato
+nell'installer.
 
 - **Politica completa:** [CODE_SIGNING_POLICY.md](CODE_SIGNING_POLICY.md) (italiano e inglese)
 - **Stato attuale:** release **non firmate**. Ogni file pubblicato è

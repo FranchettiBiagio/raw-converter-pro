@@ -161,7 +161,9 @@ indipendenti) che il progetto non ha ancora.
 
 Su indicazione di SignPath (18 dicembre 2026), il 19 dicembre 2026 la domanda è
 stata ripresentata tramite il modulo ufficiale `https://signpath.org/apply`.
-L'esito non è ancora noto.
+Lo stesso 19 dicembre 2026 SignPath ha comunicato che **la domanda non è stata
+accolta**: il programma richiede segnali di adozione esterna che il progetto non
+ha ancora.
 
 **Le release Windows restano non firmate** e nessuna pagina dichiara il
 contrario: ogni file è pubblicato con il proprio hash SHA-256, che ne verifica
@@ -307,7 +309,9 @@ discussions) that the project does not have yet.
 
 Following SignPath's instructions (18 December 2026), the application was
 resubmitted on 19 December 2026 through the official form
-`https://signpath.org/apply`. The outcome is not known yet.
+`https://signpath.org/apply`. On the same day, 19 December 2026, SignPath
+informed us that **the application was not accepted**: the programme requires
+evidence of external adoption that the project does not have yet.
 
 **Windows releases remain unsigned** and no page claims otherwise: every file
 is published with its own SHA-256 hash, which verifies its integrity. This
