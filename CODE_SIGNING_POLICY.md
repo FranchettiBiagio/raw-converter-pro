@@ -167,9 +167,9 @@ il giorno dell'approvazione non servirà modificare nulla.
 
 ## 9. Segnalazioni
 
-- Vulnerabilità o sospetto di manomissione: `security@franchetti.dev`
+- Vulnerabilità o sospetto di manomissione: `reportage@libero.it`
   (vedi [SECURITY.md](SECURITY.md)).
-- Dubbi sulla firma o sull'origine di un binario: `support@franchetti.dev`.
+- Dubbi sulla firma o sull'origine di un binario: `reportage@libero.it`.
 - Modifiche a questa politica: pull request pubblica, con approvazione del
   manutentore e aggiornamento della data in testa al documento.
 
@@ -310,8 +310,8 @@ on the day of approval.
 
 ## 9. Reporting
 
-- Vulnerabilities or suspected tampering: `security@franchetti.dev`
+- Vulnerabilities or suspected tampering: `reportage@libero.it`
   (see [SECURITY.md](SECURITY.md)).
-- Questions about a signature or a binary's origin: `support@franchetti.dev`.
+- Questions about a signature or a binary's origin: `reportage@libero.it`.
 - Changes to this policy: public pull request, maintainer approval, date at the
   top of this document updated.

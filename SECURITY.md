@@ -17,7 +17,7 @@ Only the latest minor version of the current major version receives security upd
 
 ### Responsible Disclosure Process
 
-1. **Email**: `security@franchetti.dev`
+1. **Email**: `reportage@libero.it`
 2. **Subject**: `[SECURITY] Brief description`
 3. **Include**:
    - Detailed description of the vulnerability
@@ -181,12 +181,12 @@ python build_exe.py
 ### If You Suspect Compromise
 1. **Stop using** the application
 2. **Delete** the executable and any downloaded copies
-3. **Report** to `security@franchetti.dev`
+3. **Report** to `reportage@libero.it`
 4. **Monitor** official channels for advisory
 
 ### Official Channels
 - **GitHub Releases**: https://github.com/franchetti/raw-converter-pro/releases
-- **Website**: https://franchetti.dev/raw-converter-pro
+- **Website**: https://franchettibiagio.github.io/franchetti-raw-converter-site/
 - **uptodown.dev**: https://www.uptodown.dev/apps/franchetti-raw-converter-pro
 
 **Verify SHA-256** before running any downloaded file.
@@ -201,13 +201,13 @@ We recognize responsible disclosure:
 |------------|---------------|------|--------|
 | — | — | — | — |
 
-*Be the first! Report to security@franchetti.dev*
+*Be the first! Report to reportage@libero.it*
 
 ---
 
 ## Contact
 
-**Security Team**: `security@franchetti.dev`  
+**Security Team**: `reportage@libero.it`  
 **PGP Key**: [Available on request]  
 **Response SLA**: 48 hours acknowledgment
 

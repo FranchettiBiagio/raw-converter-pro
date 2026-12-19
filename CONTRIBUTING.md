@@ -251,7 +251,7 @@ python build_exe.py
 
 - **GitHub Discussions**: General questions, ideas
 - **GitHub Issues**: Bugs, feature requests
-- **Email**: `dev@franchetti.dev` (maintainer contact)
+- **Email**: `reportage@libero.it` (maintainer contact)
 
 ---
 

@@ -139,7 +139,7 @@ Version=3.5
 Name=Franchetti Raw Converter Pro
 AppID=FranchettiRawConverterPro
 Publisher=Franchetti
-Homepage=https://franchetti.dev/raw-converter-pro
+Homepage=https://franchettibiagio.github.io/franchetti-raw-converter-site/
 Category=PhotoVideo
 Description=RAW to JPEG converter with watermark
 Language=Italian
@@ -214,7 +214,7 @@ Poi ricompila: `python build_exe.py`
 
 ## 📞 Supporto Deployment
 
-- **Email IT**: `enterprise@franchetti.dev`
+- **Email IT**: `reportage@libero.it`
 - **Documentazione**: Questo file + `TECHNICAL_SPECS.md`
 - **Custom build**: Pre-impostazioni aziendali su richiesta
 

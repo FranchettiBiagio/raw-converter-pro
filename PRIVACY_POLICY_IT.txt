@@ -1,7 +1,7 @@
 # Informativa sulla Privacy - Franchetti Raw Converter Pro
 
 **Titolare del trattamento:** Franchetti
-**Email:** privacy@franchetti.dev
+**Email:** reportage@libero.it
 **Ultimo aggiornamento:** 1 Dicembre 2026
 **Versione:** 2.59.0
 
@@ -150,8 +150,8 @@ Eventuali aggiornamenti saranno pubblicati:
 ## 12. Contatti
 
 **Titolare del trattamento:** Franchetti
-**Email privacy:** privacy@franchetti.dev
-**Email supporto:** support@franchetti.dev
+**Email privacy:** reportage@libero.it
+**Email supporto:** reportage@libero.it
 **Repository:** https://github.com/FranchettiBiagio/raw-converter-pro
 
 ---

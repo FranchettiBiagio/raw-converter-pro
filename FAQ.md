@@ -178,7 +178,7 @@ I formati dipendono da **LibRaw** (upstream). Aggiorna `rawpy`/`LibRaw` alla ver
 |--------|-------|
 | **GitHub Issues** | Bug reports, crash, feature request |
 | **GitHub Discussions** | Domande, workflow, tips |
-| **Email** | `support@franchetti.dev` (security, licensing) |
+| **Email** | `reportage@libero.it` (security, licensing) |
 
 ---
 

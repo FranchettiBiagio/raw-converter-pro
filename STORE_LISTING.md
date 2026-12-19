@@ -283,7 +283,7 @@ Attribuzione apprezzata: *"Franchetti Raw Converter Pro by Franchetti"*
 - **Itch.io**: https://franchetti.itch.io/franchetti-raw-converter-pro
 - **SourceForge**: https://sourceforge.net/projects/franchetti-raw-converter-pro/
 - **Segnalazione bug**: https://github.com/FranchettiBiagio/raw-converter-pro/issues
-- **Sicurezza**: security@franchetti.dev
+- **Sicurezza**: reportage@libero.it
 
 ---
 

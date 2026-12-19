@@ -178,7 +178,7 @@
 © John Doe Photography
 Photo by Jane Smith | www.janesmith.photo
 Franchetti Studio • All Rights Reserved
-© 2024 Franchetti | franchetti.dev
+© 2024 Franchetti | <https://franchettibiagio.github.io/franchetti-raw-converter-site/>
 ```
 
 #### Font Size Guide
@@ -427,7 +427,7 @@ A: License requires keeping copyright notice. Attribution appreciated but not ma
 |---------|----------|
 | **GitHub Issues** | Bugs, crashes, feature requests |
 | **GitHub Discussions** | Questions, tips, workflows |
-| **Email** | `support@franchetti.dev` (licensing, security) |
+| **Email** | `reportage@libero.it` (licensing, security) |
 
 When reporting issues, include:
 - Windows version (`winver`)

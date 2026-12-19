@@ -510,21 +510,23 @@ Contributi benvenuti! Leggi [CONTRIBUTING.md](CONTRIBUTING.md) per linee guida.
 
 ## Code signing policy / Firma del codice
 
-**Firma gratuita fornita da SignPath.io, certificato di SignPath Foundation.**
-*Free code signing provided by SignPath.io, certificate by SignPath Foundation.*
-([SignPath.io](https://signpath.io) · [SignPath Foundation](https://signpath.org))
+Il progetto ha presentato domanda al programma di firma gratuita di
+**SignPath Foundation** per i progetti open source
+([SignPath.io](https://signpath.io) · [SignPath Foundation](https://signpath.org)).
+La domanda è in valutazione: **nessuna release è firmata oggi**.
 
-Le build Windows ufficiali (eseguibile e installer) sono firmate con il
-certificato di **SignPath Foundation**, il programma di firma gratuito per i
-progetti open source. La firma avviene solo in CI, con il workflow
+Se e quando la domanda sarà approvata, le build Windows ufficiali (eseguibile e
+installer) saranno firmate con il certificato di SignPath Foundation, e solo in
+CI, con il workflow
 [`.github/workflows/windows-release.yml`](.github/workflows/windows-release.yml):
-il binario viene compilato dal sorgente pubblico, inviato a SignPath, firmato e
-poi impacchettato nell'installer.
+il binario verrebbe compilato dal sorgente pubblico, inviato a SignPath, firmato
+e poi impacchettato nell'installer.
 
 - **Politica completa:** [CODE_SIGNING_POLICY.md](CODE_SIGNING_POLICY.md) (italiano e inglese)
-- **Stato:** domanda a SignPath Foundation in corso. Fino all'approvazione le
-  release restano **non firmate** e nessuna pagina dichiara il contrario.
-- **Verifica di un binario firmato:**
+- **Stato attuale:** release **non firmate**. Ogni file pubblicato è
+  accompagnato dal suo SHA-256, che permette di verificare che il binario sia
+  quello uscito dalla build.
+- **Verifica di un binario firmato** (istruzioni valide dopo l'approvazione):
 
 ```powershell
 Get-AuthenticodeSignature .\FranchettiRawConverterPro.exe | Format-List Status, SignerCertificate
@@ -555,8 +557,9 @@ FOTO HITS fa parte di fivemonkeys.group, l'editore di CHIP, DigitalPHOTO e fotoc
 ## 📄 Licenza
 
 Distribuito sotto licenza **MIT**. Vedi [LICENSE](LICENSE) per testo completo.
-Le licenze dei componenti inclusi (rawpy, LibRaw, Pillow, NumPy, Python) sono
-in [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
+Le licenze dei componenti inclusi (Python/Tk, rawpy/LibRaw, Pillow, NumPy,
+scikit-image, SciPy, customtkinter, watchdog, piexif, requests, pyftpdlib,
+OpenCV e altri) sono in [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
 
 ```
 Copyright (c) 2024-2026 Franchetti
@@ -586,7 +589,7 @@ in the Software without restriction...
 |--------|-------|
 | **GitHub Issues** | Bug reports, crash, feature request |
 | **GitHub Discussions** | Domande, workflow, tips |
-| **Email** | `support@franchetti.dev` (security, licensing) |
+| **Email** | `reportage@libero.it` (security, licensing) |
 
 ---
 

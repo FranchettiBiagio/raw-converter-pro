@@ -176,8 +176,8 @@ Future changes will be posted here and in the application's About dialog. Materi
 
 ## Contact
 
-**Data Protection Officer**: `privacy@franchetti.dev`  
-**General Contact**: `support@franchetti.dev`  
+**Data Protection Officer**: `reportage@libero.it`  
+**General Contact**: `reportage@libero.it`  
 **Postal**: Franchetti, [Address], Italy
 
 ---
@@ -214,4 +214,4 @@ You can verify our claims:
 
 ---
 
-*This policy reflects the actual behavior of Franchetti Raw Converter Pro v2.59.0. If you observe any discrepancy, please contact privacy@franchetti.dev immediately.*
+*This policy reflects the actual behavior of Franchetti Raw Converter Pro v2.59.0. If you observe any discrepancy, please contact reportage@libero.it immediately.*
